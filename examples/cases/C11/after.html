@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C11 — بعد — صورتان متباعدتان لترميم واجهة محل</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","IBM Plex Sans Arabic",sans-serif;background:#f6f4ef;color:#17202b;line-height:1.7;font-size:15px;padding:18px}
+h1,h2,h3,p,figure{margin-top:0}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+button,input{font:inherit}
+.tafi-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1040px;margin:0 auto 14px;font-size:12.5px;color:#46515f}
+.tafi-bar b{background:#17202b;color:#fff;padding:2px 10px;border-radius:999px}
+.tafi-bar .bad{border:1px solid #d8a49e;color:#8a1c13;background:#fdf1ef;padding:1px 8px;border-radius:6px}
+.tafi-bar .good{border:1px solid #8ebfa6;color:#0c5a3c;background:#eef7f1;padding:1px 8px;border-radius:6px}
+.tafi-frame{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #d8d3c7;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+.row{display:flex;gap:12px;align-items:flex-start}.row figure{flex:1;margin:0}.pic{height:170px;border-radius:10px}.before{background:linear-gradient(135deg,#b9c0c7,#6f7b87)}.after{background:linear-gradient(135deg,#e7d7c3,#b08a5e)}figcaption{font-size:12px;color:#46515f;margin-top:5px}.muted{color:#5b6675}.cmp{margin:0;max-width:720px}.stage{position:relative;height:220px;border-radius:12px;overflow:hidden}.stage .pic{height:220px;border-radius:0;position:absolute;inset:0}.before{clip-path:inset(0 50% 0 0)}.ctl{display:flex;flex-direction:column;gap:4px;margin-top:10px}label{font-weight:700;font-size:13px}input[type=range]{min-height:44px;width:100%}input[type=range]:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}</style>
+</head>
+<body data-case="C11" data-phase="after" data-version="0.2.2">
+<div class="tafi-bar"><b>TAFi C11</b><span class="good">بعد الإصلاح</span><span>مثال أصلي محلي — بيانات اصطناعية</span></div>
+<main class="tafi-frame"><h2>ترميم واجهة المحل</h2><figure class="cmp"><div class="stage"><div class="pic after" role="img" aria-label="الواجهة بعد الترميم: خشب فاتح ونوافذ زجاجية"></div><div class="pic before" id="clip" role="img" aria-label="الواجهة قبل الترميم: طلاء باهت وحواف متآكلة"></div></div><div class="ctl"><label for="rng">اسحب أو استخدم مفاتيح الأسهم للمقارنة</label><input id="rng" type="range" min="0" max="100" value="50"></div><figcaption class="muted">الجهة اليسرى: قبل الترميم · الجهة اليمنى: بعد الترميم (رسمان توضيحيان أصليان).</figcaption></figure></main>
+<script>const r=document.getElementById('rng'),c=document.getElementById('clip');function upd(){c.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';}r.addEventListener('input',upd);</script>
+</body>
+</html>

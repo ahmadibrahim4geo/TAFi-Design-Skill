@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAFi Design Skill v0.2.3 — Interactive Invocation Workbench &amp; Guide</title>
+<meta name="description" content="Task-First Interface Design (TAFi v0.2.3): interactive bilingual invocation workbench, layout rules, examples, and honest verification status.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #142026;
+  --muted: #46565e;
+  --line: #d2cdc1;
+  --line-strong: #858d8a;
+  --accent: #0d5c55;
+  --accent-2: #08423d;
+  --accent-soft: #e4f1ef;
+  --accent-ink: #ffffff;
+  --ok: #135c36;
+  --ok-bg: #e7f4ec;
+  --warn: #6e4200;
+  --warn-bg: #fdf1d9;
+  --err: #8a1d14;
+  --err-bg: #fcebe9;
+  --focus: #0b57d0;
+  --radius: 12px;
+  --pad-x: clamp(16px, 2.2vw, 32px);
+  --measure: 72ch;
+  --font: "Segoe UI", system-ui, -apple-system, Tahoma, "Noto Sans Arabic", sans-serif;
+  --mono: ui-monospace, Consolas, "Cascadia Mono", monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+p { margin: 0 0 10px; max-width: var(--measure); }
+code, kbd { font-family: var(--mono); font-size: .88em; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; direction: ltr; unicode-bidi: isolate; }
+pre { margin: 0; background: #142026; color: #f2f4f3; padding: 14px 16px; border-radius: 10px; overflow-x: auto; direction: ltr; text-align: left; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; }
+pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+
+.skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 40; min-height: 44px; padding: 10px 16px; display: inline-flex; align-items: center; background: var(--ink); color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.skip:focus { top: 10px; }
+
+/* Full-viewport container shared cleanly across header, main, and footer */
+.container { width: 100%; padding-inline: var(--pad-x); margin-inline: auto; }
+
+/* Compact sticky utility header — no bloated hero */
+header.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-in { display: flex; align-items: center; gap: 8px 18px; min-height: 60px; flex-wrap: wrap; padding-block: 6px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 17px; white-space: nowrap; min-height: 44px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: none; }
+.ver-badge { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid #a9d0cb; border-radius: 999px; padding: 2px 9px; direction: ltr; unicode-bidi: isolate; }
+nav.main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-inline-start: 6px; }
+nav.main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+nav.main-nav a:hover { background: var(--surface-2); }
+.topbar-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 15px; border-radius: 9px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { background: var(--accent-2); border-color: var(--accent-2); }
+.btn.sec { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn.sec:hover { background: var(--surface-2); }
+.btn.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.quiet:hover { background: var(--surface-2); }
+
+main { padding-block: 18px 48px; display: grid; gap: 24px; }
+
+/* Intro strip — single concise line, immediately yields to the workbench */
+.intro-strip { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.intro-strip h1 { margin: 0; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+.intro-strip .subtitle { margin: 0; color: var(--muted); font-size: 15px; max-width: 78ch; }
+.status-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid #d9b673; background: var(--warn-bg); color: var(--warn); white-space: nowrap; }
+
+/* Primary Split-Pane Workbench — fills 100% viewport width immediately above the fold */
+.workbench { display: grid; grid-template-columns: minmax(360px, 460px) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.pane-head h2 { margin: 0; font-size: 17.5px; line-height: 1.3; font-weight: 800; }
+.pane-head small { color: var(--muted); font-size: 12.5px; }
+
+.field-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.field select, .field textarea, .field input[type="text"] {
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px;
+  border: 1.5px solid var(--line-strong); border-radius: 9px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 14.5px; line-height: 1.45;
+}
+.field textarea { min-height: 104px; resize: vertical; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 44px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: start; }
+.chip:hover { background: var(--surface-2); }
+.chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+.preview-box { flex: 1; min-height: 220px; background: #142026; color: #f2f4f3; border-radius: 10px; padding: 16px; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #1e313b; direction: ltr; text-align: left; }
+.preview-box .prompt-task { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); font-family: var(--font); font-size: 14.5px; }
+.preview-actions { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; justify-content: space-between; }
+.live-status { font-size: 13px; font-weight: 700; color: var(--ok); min-height: 20px; }
+.honest-note { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin: 0; max-width: none; }
+
+.matched-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.rule-tag { background: var(--bg); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); border-radius: 9px; padding: 9px 12px; min-width: 0; }
+.rule-tag strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.rule-tag span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+/* Section blocks — full-width adaptive grids */
+section.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; min-width: 0; }
+section.block > h2 { margin: 0 0 6px; font-size: 20px; font-weight: 800; line-height: 1.3; }
+section.block > .lead { color: var(--muted); margin: 0 0 16px; }
+
+/* Visual Comparison: Reading Measure vs Full-Viewport Workbench vs Cramped Anti-Pattern */
+.spatial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.diagram-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.diagram-card.good { border-color: #8ebfa6; }
+.diagram-card.bad { border-color: #d9a09a; }
+.diagram-card h3 { margin: 0; font-size: 15px; font-weight: 800; }
+.diagram-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.mini-screen { height: 108px; border: 1.5px solid var(--line-strong); border-radius: 8px; background: #fff; padding: 8px; display: flex; gap: 6px; }
+.mini-screen .bar { border-radius: 5px; background: #d8e5e3; border: 1px solid #9dc0ba; }
+.mini-screen .bar.ctrl { width: 30%; background: var(--accent-soft); border-color: var(--accent); }
+.mini-screen .bar.live { flex: 1; background: #ebf3f2; border-color: #6ea59d; }
+.mini-screen.prose { justify-content: center; }
+.mini-screen.prose .bar { width: 52%; background: #eef1f3; border-color: #b5bfc4; }
+.mini-screen.bad-half .bar.half { width: 48%; background: var(--err-bg); border-color: #c9867f; }
+.mini-screen.bad-half .bar.void { flex: 1; background: repeating-linear-gradient(45deg, #fff, #fff 6px, #f7ebe9 6px, #f7ebe9 12px); border: 1px dashed #c9867f; }
+
+/* Responsive tables */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14.5px; }
+caption { text-align: start; font-weight: 700; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+th, td { padding: 10px 12px; border-top: 1px solid #e6e2d8; text-align: start; vertical-align: top; }
+thead th { background: #f8f6f1; font-size: 13px; color: var(--ink); white-space: nowrap; }
+tbody tr:first-child th, tbody tr:first-child td { border-top: 0; }
+.badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid; white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); border-color: #9ecfb2; }
+.badge.warn { background: var(--warn-bg); color: var(--warn); border-color: #dcbb7c; }
+.badge.err { background: var(--err-bg); color: var(--err); border-color: #dfa7a1; }
+
+/* Examples grid — fills viewport naturally */
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.ex-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ex-card .kind { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+html[dir="rtl"] .ex-card .kind { text-transform: none; letter-spacing: 0; }
+.ex-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.ex-card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+.ex-card a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 14px; }
+
+/* Accessible Tabs for Install & CLI */
+.tablist { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+.tab { min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tabpanel[hidden] { display: none; }
+.tabpanel p { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); }
+
+footer.foot { border-top: 1px solid var(--line); background: var(--surface); padding-block: 18px 28px; font-size: 13.5px; color: var(--muted); }
+.foot-in { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.foot-links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+
+@media (max-width: 960px) {
+  .workbench { grid-template-columns: 1fr; }
+  .field-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  header.topbar { position: static; }
+  nav.main-nav a { padding: 4px 8px; font-size: 13.5px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 15.5px; }
+  section.block, .pane { padding: 14px; }
+  .topbar-actions { margin-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#main">
+      <span class="brand-mark" aria-hidden="true">TF</span>
+      <span>TAFi Design Skill</span>
+      <span class="ver-badge">v0.2.3</span>
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#workbench" data-i18n="nav_workbench">Workbench</a>
+      <a href="#rules" data-i18n="nav_rules">Layout Rules</a>
+      <a href="#modes" data-i18n="nav_modes">Scope Modes</a>
+      <a href="#examples" data-i18n="nav_examples">Examples</a>
+      <a href="#install" data-i18n="nav_install">Install &amp; CLI</a>
+      <a href="#status" data-i18n="nav_status">Status &amp; Limits</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="btn sec" id="lang-toggle" aria-label="Switch language">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container" tabindex="-1">
+  <div class="intro-strip">
+    <div>
+      <h1 data-i18n="h1">Task-First Interface Design — Invocation Workbench</h1>
+      <p class="subtitle" data-i18n="subtitle">Build an exact prompt, pick the screen archetype and agent runtime, and inspect the spatial rules before touching code. No bloated hero; the tool starts here.</p>
+    </div>
+    <span class="status-pill" data-i18n="pill">Local candidate · Not independently certified</span>
+  </div>
+
+  <!-- Primary Full-Viewport Split-Pane Workbench -->
+  <section id="workbench" class="workbench" aria-label="Invocation prompt workbench">
+    <div class="pane">
+      <div class="pane-head">
+        <h2 data-i18n="wb_controls_title">1. Configure your request</h2>
+        <small data-i18n="wb_controls_hint">Updates live</small>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="opt-mode" data-i18n="lbl_mode">Request mode</label>
+          <select id="opt-mode">
+            <option value="build" data-en="Build (new screen/flow)" data-ar="بناء (شاشة/تدفق جديد)">Build (new screen/flow)</option>
+            <option value="redesign" data-en="Redesign (preserve assets)" data-ar="إعادة تصميم (حفظ الأصول)">Redesign (preserve assets)</option>
+            <option value="critique" data-en="Critique (zero file edits)" data-ar="نقد (صفر تعديل)">Critique (zero file edits)</option>
+            <option value="suggestion" data-en="Suggestion (separate preview)" data-ar="اقتراح (معاينة منفصلة)">Suggestion (separate preview)</option>
+            <option value="touch" data-en="Touch (single focused edit)" data-ar="لمسة (تعديل موضعي واحد)">Touch (single focused edit)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="opt-archetype" data-i18n="lbl_archetype">Screen archetype</label>
+          <select id="opt-archetype">
+            <option value="workbench" data-en="Tool / Map / Editor (full viewport)" data-ar="أداة / خريطة / محرر (كامل الشاشة)">Tool / Map / Editor (full viewport)</option>
+            <option value="dashboard" data-en="Dashboard / Table (full width)" data-ar="لوحة عمل / جدول (عرض كامل)">Dashboard / Table (full width)</option>
+            <option value="gallery" data-en="Gallery / Explorer (canvas grid)" data-ar="معرض / استكشاف (شبكة مرنة)">Gallery / Explorer (canvas grid)</option>
+            <option value="portfolio" data-en="Portfolio / CV (evidence-first)" data-ar="ملف أعمال / سيرة (الدليل أولًا)">Portfolio / CV (evidence-first)</option>
+            <option value="reading" data-en="Docs / Article (60–75ch prose)" data-ar="توثيق / مقال (60–75ch للنص)">Docs / Article (60–75ch prose)</option>
+            <option value="booking" data-en="Booking / Checkout flow" data-ar="حجز / إتمام طلب">Booking / Checkout flow</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="opt-runtime" data-i18n="lbl_runtime">Agent runtime</label>
+          <select id="opt-runtime">
+            <option value="antigravity">Google Antigravity</option>
+            <option value="codex">OpenAI Codex</option>
+            <option value="claude">Claude Code</option>
+            <option value="opencode">OpenCode CLI</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="opt-dir" data-i18n="lbl_dir">Output language &amp; direction</label>
+          <select id="opt-dir">
+            <option value="en-ltr" data-en="English (LTR)" data-ar="الإنجليزية (LTR)">English (LTR)</option>
+            <option value="ar-rtl" data-en="Arabic (RTL)" data-ar="العربية (RTL)">Arabic (RTL)</option>
+            <option value="bilingual" data-en="Bilingual (AR RTL + EN LTR)" data-ar="ثنائي اللغة (AR RTL + EN LTR)">Bilingual (AR RTL + EN LTR)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="opt-task" data-i18n="lbl_task">What should the user accomplish?</label>
+          <textarea id="opt-task" dir="auto" placeholder="Example: Full-viewport panorama map tool with controls on one side and live preview filling the rest."></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label data-i18n="lbl_presets">Quick scenarios</label>
+        <div class="presets" id="presets">
+          <button type="button" class="chip" data-preset="map" aria-pressed="true" data-i18n="pre_map">Map / panorama tool</button>
+          <button type="button" class="chip" data-preset="ops" aria-pressed="false" data-i18n="pre_ops">Delayed-orders ops table</button>
+          <button type="button" class="chip" data-preset="cv" aria-pressed="false" data-i18n="pre_cv">Portfolio / CV without hero bias</button>
+          <button type="button" class="chip" data-preset="critique" aria-pressed="false" data-i18n="pre_critique">Read-only layout critique</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <h2 data-i18n="wb_preview_title">2. Ready-to-copy invocation prompt</h2>
+        <small id="meta-skill-path"><code>.agents/skills/tafi-design-skill/</code></small>
+      </div>
+
+      <div id="prompt-output" class="preview-box" role="region" aria-label="Generated invocation prompt" tabindex="0"></div>
+
+      <div class="preview-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" id="copy-btn" data-i18n="btn_copy">Copy prompt</button>
+          <button type="button" class="btn quiet" id="reset-btn" data-i18n="btn_reset">Reset</button>
+        </div>
+        <span id="copy-status" class="live-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px" data-i18n="matched_heading">Active TAFi rules applied to this request</div>
+        <div id="matched-rules" class="matched-rules"></div>
+      </div>
+
+      <p class="honest-note" data-i18n="honest_note">Generated locally in your browser. This page does not call any AI API, read your files, or store anything on a server.</p>
+    </div>
+  </section>
+
+  <!-- Core Spatial & Anti-Template Rules -->
+  <section id="rules" class="block" aria-labelledby="h-rules">
+    <h2 id="h-rules" data-i18n="rules_h">Core spatial &amp; layout rules (added in 0.2.3)</h2>
+    <p class="lead" data-i18n="rules_lead">Separate continuous reading measure from interactive workspace width, and stop defaulting every project to a marketing landing page.</p>
+    <div class="spatial-grid">
+      <article class="diagram-card good">
+        <h3 data-i18n="diag1_h">Tool / Map / Editor — Full Viewport (100%)</h3>
+        <div class="mini-screen" aria-hidden="true"><div class="bar ctrl"></div><div class="bar live"></div></div>
+        <p data-i18n="diag1_p">Split-Pane stretches across 1440×900 and 1920×1080: fixed-comfortable controls + live preview/map filling the remainder with zero clipped selects.</p>
+      </article>
+      <article class="diagram-card good">
+        <h3 data-i18n="diag2_h">Docs / Long Prose — 60–75ch Measure</h3>
+        <div class="mini-screen prose" aria-hidden="true"><div class="bar"></div></div>
+        <p data-i18n="diag2_p">Constrain continuous paragraphs only for eye comfort, while allowing tables, code blocks, and diagrams to expand wider when needed.</p>
+      </article>
+      <article class="diagram-card bad">
+        <h3 data-i18n="diag3_h">Avoid: Half-Screen / Dead Margins</h3>
+        <div class="mini-screen bad-half" aria-hidden="true"><div class="bar half"></div><div class="bar void"></div></div>
+        <p data-i18n="diag3_p">Never wrap an interactive workbench in a narrow 980–1160px box or pin it to one side while leaving &gt;25–30% dead white space and scrolling previews.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Scope Control Table -->
+  <section id="modes" class="block" aria-labelledby="h-modes">
+    <h2 id="h-modes" data-i18n="modes_h">Scope control — six explicit request modes</h2>
+    <p class="lead" data-i18n="modes_lead">TAFi classifies every request first so critique never edits code and small tweaks never spiral into unsolicited redesigns.</p>
+    <div class="table-scroll" role="region" aria-label="Scope modes table" tabindex="0">
+      <table>
+        <caption data-i18n="modes_cap">Allowed mutations and deliverables by mode (SKILL.md §1)</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="th_mode">Mode</th>
+            <th scope="col" data-i18n="th_when">When it triggers</th>
+            <th scope="col" data-i18n="th_deliver">Deliverable</th>
+            <th scope="col" data-i18n="th_forbid">Must NOT do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="m_crit">Critique</th><td data-i18n="m_crit_w">“What’s wrong?”, “review this”</td><td data-i18n="m_crit_d">3–5 issues ranked by impact + fix suggestions</td><td data-i18n="m_crit_f">Modify any file</td></tr>
+          <tr><th scope="row" data-i18n="m_sug">Suggestion</th><td data-i18n="m_sug_w">“Give me ideas / directions”</td><td data-i18n="m_sug_d">2–3 visual directions in a separate preview file</td><td data-i18n="m_sug_f">Overwrite the original</td></tr>
+          <tr><th scope="row" data-i18n="m_tch">Touch</th><td data-i18n="m_tch_w">Single color, spacing, label, or control fix</td><td data-i18n="m_tch_d">Localized change + affected check only</td><td data-i18n="m_tch_f">Redesign or run reference sweeps</td></tr>
+          <tr><th scope="row" data-i18n="m_bld">Build</th><td data-i18n="m_bld_w">New page, tool, dashboard, or flow</td><td data-i18n="m_bld_d">Working UI with states + test evidence</td><td data-i18n="m_bld_f">Expand beyond the task</td></tr>
+          <tr><th scope="row" data-i18n="m_red">Redesign</th><td data-i18n="m_red_w">Existing site or workflow</td><td data-i18n="m_red_d">Pre-edit inventory + working UI + protected-asset parity</td><td data-i18n="m_red_f">Replace brand/logo/links unasked</td></tr>
+          <tr><th scope="row" data-i18n="m_non">Non-design</th><td data-i18n="m_non_w">SQL query, backend logic, general code</td><td data-i18n="m_non_d">Answer directly without activating TAFi</td><td data-i18n="m_non_f">Force design workflow</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Examples Explorer -->
+  <section id="examples" class="block" aria-labelledby="h-examples">
+    <h2 id="h-examples" data-i18n="ex_h">Offline reference examples &amp; Visual Atlas</h2>
+    <p class="lead" data-i18n="ex_lead">Every example opens locally with zero network dependencies and demonstrates a distinct screen archetype — no repeated landing-page template.</p>
+    <div class="ex-grid">
+      <article class="ex-card"><span class="kind">Gallery · 48 Cards</span><h3>Visual Atlas</h3><p data-i18n="ex_atlas">Search, filter, and compare 48 pattern cards across 8 axes with sandboxed good/counter previews.</p><a href="../examples/visual-atlas/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">Workbench · Full Width</span><h3>Operations Dashboard</h3><p data-i18n="ex_ops">Returning-user delayed-orders triage table with filters, stale banner, retry, and undo toast.</p><a href="../examples/ops-dashboard/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">React 18 · Offline Bundle</span><h3>Framework Calculator</h3><p data-i18n="ex_fw">Config-driven engineering workbench with validation, presets, unit toggle, and session log.</p><a href="../examples/framework-app/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">Lookup Tool</span><h3>SKU Compatibility (Store B)</h3><p data-i18n="ex_stb">Part-number search first, specs/stock evidence right before the order button.</p><a href="../examples/two-lamps/store-b/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">Visual Store</span><h3>Room Preview Store (Store A)</h3><p data-i18n="ex_sta">Interactive lighting tone preview paired with cart state and variant switching.</p><a href="../examples/two-lamps/store-a/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">Multi-Step Flow</span><h3>Clinic Booking</h3><p data-i18n="ex_book">Empty-day alternatives, preserved input on error, conflict recovery, and cancel flow.</p><a href="../examples/booking/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">Multi-Page IA</span><h3>Cultural Center Site</h3><p data-i18n="ex_mp">Distinct page roles, deep links, bilingual state preservation, and 404 recovery.</p><a href="../examples/multipage/index.html" data-i18n="open_example">Open example →</a></article>
+      <article class="ex-card"><span class="kind">Protected Asset</span><h3>Scientific Banner Portal</h3><p data-i18n="ex_sci">Preserves an approved banner while comparing task shortcuts vs. subject index.</p><a href="../examples/scientific-banner/index.html" data-i18n="open_example">Open example →</a></article>
+    </div>
+  </section>
+
+  <!-- Install & CLI Tabs -->
+  <section id="install" class="block" aria-labelledby="h-install">
+    <h2 id="h-install" data-i18n="inst_h">Installation &amp; local CLI</h2>
+    <p class="lead" data-i18n="inst_lead">Copy only the runtime files listed in <code>runtime-manifest.json</code> into your agent’s skills folder, preserving relative paths.</p>
+
+    <div class="tablist" role="tablist" aria-label="Agent runtime installation instructions">
+      <button type="button" class="tab" role="tab" id="tab-ag" aria-selected="true" aria-controls="panel-ag">Antigravity / Codex</button>
+      <button type="button" class="tab" role="tab" id="tab-cl" aria-selected="false" aria-controls="panel-cl" tabindex="-1">Claude Code</button>
+      <button type="button" class="tab" role="tab" id="tab-oc" aria-selected="false" aria-controls="panel-oc" tabindex="-1">OpenCode CLI</button>
+      <button type="button" class="tab" role="tab" id="tab-cli" aria-selected="false" aria-controls="panel-cli" tabindex="-1">Retrieve &amp; Verify CLI</button>
+    </div>
+
+    <div id="panel-ag" class="tabpanel" role="tabpanel" aria-labelledby="tab-ag">
+      <p data-i18n="inst_ag">Place the runtime files under <code>.agents/skills/tafi-design-skill/</code> (workspace or global skills directory). No npm install is needed.</p>
+      <pre><code>git clone https://github.com/ahmadibrahim4geo/TAFi-Design-Skill.git
+# Copy runtime files into your agent skills directory
+# .agents/skills/tafi-design-skill/SKILL.md</code></pre>
+    </div>
+    <div id="panel-cl" class="tabpanel" role="tabpanel" aria-labelledby="tab-cl" hidden>
+      <p data-i18n="inst_cl">Place the runtime files under <code>.claude/skills/tafi-design-skill/</code>. Auto-invocation inside fresh Claude Code sessions remains pending verification.</p>
+      <pre><code># Target layout:
+.claude/skills/tafi-design-skill/
+  SKILL.md
+  references/
+  knowledge/
+  schemas/
+  scripts/retrieve.mjs
+  examples/</code></pre>
+    </div>
+    <div id="panel-oc" class="tabpanel" role="tabpanel" aria-labelledby="tab-oc" hidden>
+      <p data-i18n="inst_oc">Place the runtime files under <code>.opencode/skills/tafi-design-skill/</code>.</p>
+      <pre><code># Target layout:
+.opencode/skills/tafi-design-skill/SKILL.md
+# Note: prior exploratory OpenCode loads observed; isolated v0.2.3 cohort pending.</code></pre>
+    </div>
+    <div id="panel-cli" class="tabpanel" role="tabpanel" aria-labelledby="tab-cli" hidden>
+      <p data-i18n="inst_cli">Optional zero-dependency scripts (Node 18+) for local knowledge retrieval and CI integrity checks.</p>
+      <pre><code># Retrieve top 3 relevant pattern cards (Arabic or English)
+node scripts/retrieve.mjs --text "interactive map workbench without landing page" --limit 3
+node scripts/retrieve.mjs --text "نموذج عربي ورسالة الخطأ بعيدة عن الحقل" --limit 3
+
+# Run repository verification checks (same checks used in GitHub Actions)
+node scripts/verify-repo.mjs</code></pre>
+    </div>
+  </section>
+
+  <!-- Honest Verification Status & Disclosed Limits -->
+  <section id="status" class="block" aria-labelledby="h-status">
+    <h2 id="h-status" data-i18n="stat_h">Verification status &amp; disclosed limits</h2>
+    <p class="lead" data-i18n="stat_lead">TAFi v0.2.3 is a local candidate (<code>not_adopted</code>). Automated checks never substitute for human visual review, real devices, or isolated multi-arm comparisons.</p>
+    <div class="table-scroll" role="region" aria-label="Verification status table" tabindex="0">
+      <table>
+        <caption data-i18n="stat_cap">Observed evidence as of 2026-12-22</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="th_area">Area</th>
+            <th scope="col" data-i18n="th_state">Status</th>
+            <th scope="col" data-i18n="th_note">Observed detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="st_local">Local automated suite (7 suites)</th><td><span class="badge ok">PASS</span></td><td>388 passed, 0 failed, 10 disclosed blocked limits (<bdi>structure, knowledge, routing, ui, a11y, visual, evaluation</bdi>).</td></tr>
+          <tr><th scope="row" data-i18n="st_browsers">Windows browsers &amp; zoom</th><td><span class="badge ok">Verified locally</span></td><td>Chrome 159, Edge 159 (native 200% zoom 7/7), Firefox 159 (BiDi Enter/Space 8/8 each + native 200% page &amp; text zoom 14/14).</td></tr>
+          <tr><th scope="row" data-i18n="st_compare">Isolated multi-arm comparisons</th><td><span class="badge warn">Pending</span></td><td><code>isolated-v2</code>: 0/120 official, 0/16 retrospective <code>A01–A08</code>, 0/9 stability (OpenCode free tier hit HTTP 429 cooldown; multi-runtime exporter added for Antigravity/Codex/Claude).</td></tr>
+          <tr><th scope="row" data-i18n="st_human">Independent human &amp; visual review</th><td><span class="badge warn">Pending</span></td><td>28 automated previews prepared across 7 samples; no independent human rater has signed off yet.</td></tr>
+          <tr><th scope="row" data-i18n="st_devices">Physical devices / WebKit / AT / HC</th><td><span class="badge warn">Blocked</span></td><td>Android/iOS hardware, Safari/WebKit, spoken screen readers (Narrator/NVDA/VoiceOver/TalkBack), and real Windows High Contrast remain untested.</td></tr>
+          <tr><th scope="row" data-i18n="st_pin">Runtime fingerprint</th><td><span class="badge ok">Pinned</span></td><td><code>49e79b1b8e1cbd97d3577c1d610ab9181cd69106ff9a70c9fceb757fef9f74fc</code> (112 pinned runtime files before docs update).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-in">
+    <span data-i18n="foot_text">TAFi Design Skill v0.2.3 · Self-contained offline documentation workbench (dogfoods TAFi layout rules).</span>
+    <div class="foot-links">
+      <a href="../SKILL.md">SKILL.md</a>
+      <a href="../README.md">README.md</a>
+      <a href="../CHANGELOG.md">CHANGELOG.md</a>
+      <a href="../examples/visual-atlas/index.html" data-i18n="foot_atlas">Visual Atlas</a>
+      <a href="https://github.com/ahmadibrahim4geo/TAFi-Design-Skill" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var I18N = {
+    en: {
+      skip: "Skip to main content",
+      nav_workbench: "Workbench", nav_rules: "Layout Rules", nav_modes: "Scope Modes",
+      nav_examples: "Examples", nav_install: "Install & CLI", nav_status: "Status & Limits",
+      h1: "Task-First Interface Design — Invocation Workbench",
+      subtitle: "Build an exact prompt, pick the screen archetype and agent runtime, and inspect the spatial rules before touching code. No bloated hero; the tool starts here.",
+      pill: "Local candidate · Not independently certified",
+      wb_controls_title: "1. Configure your request", wb_controls_hint: "Updates live",
+      lbl_mode: "Request mode", lbl_archetype: "Screen archetype", lbl_runtime: "Agent runtime",
+      lbl_dir: "Output language & direction", lbl_task: "What should the user accomplish?",
+      lbl_presets: "Quick scenarios",
+      pre_map: "Map / panorama tool", pre_ops: "Delayed-orders ops table",
+      pre_cv: "Portfolio / CV without hero bias", pre_critique: "Read-only layout critique",
+      wb_preview_title: "2. Ready-to-copy invocation prompt",
+      btn_copy: "Copy prompt", btn_reset: "Reset",
+      matched_heading: "Active TAFi rules applied to this request",
+      honest_note: "Generated locally in your browser. This page does not call any AI API, read your files, or store anything on a server.",
+      rules_h: "Core spatial & layout rules (added in 0.2.3)",
+      rules_lead: "Separate continuous reading measure from interactive workspace width, and stop defaulting every project to a marketing landing page.",
+      diag1_h: "Tool / Map / Editor — Full Viewport (100%)",
+      diag1_p: "Split-Pane stretches across 1440×900 and 1920×1080: fixed-comfortable controls + live preview/map filling the remainder with zero clipped selects.",
+      diag2_h: "Docs / Long Prose — 60–75ch Measure",
+      diag2_p: "Constrain continuous paragraphs only for eye comfort, while allowing tables, code blocks, and diagrams to expand wider when needed.",
+      diag3_h: "Avoid: Half-Screen / Dead Margins",
+      diag3_p: "Never wrap an interactive workbench in a narrow 980–1160px box or pin it to one side while leaving >25–30% dead white space and scrolling previews.",
+      modes_h: "Scope control — six explicit request modes",
+      modes_lead: "TAFi classifies every request first so critique never edits code and small tweaks never spiral into unsolicited redesigns.",
+      modes_cap: "Allowed mutations and deliverables by mode (SKILL.md §1)",
+      th_mode: "Mode", th_when: "When it triggers", th_deliver: "Deliverable", th_forbid: "Must NOT do",
+      m_crit: "Critique", m_crit_w: "“What’s wrong?”, “review this”", m_crit_d: "3–5 issues ranked by impact + fix suggestions", m_crit_f: "Modify any file",
+      m_sug: "Suggestion", m_sug_w: "“Give me ideas / directions”", m_sug_d: "2–3 visual directions in a separate preview file", m_sug_f: "Overwrite the original",
+      m_tch: "Touch", m_tch_w: "Single color, spacing, label, or control fix", m_tch_d: "Localized change + affected check only", m_tch_f: "Redesign or run reference sweeps",
+      m_bld: "Build", m_bld_w: "New page, tool, dashboard, or flow", m_bld_d: "Working UI with states + test evidence", m_bld_f: "Expand beyond the task",
+      m_red: "Redesign", m_red_w: "Existing site or workflow", m_red_d: "Pre-edit inventory + working UI + protected-asset parity", m_red_f: "Replace brand/logo/links unasked",
+      m_non: "Non-design", m_non_w: "SQL query, backend logic, general code", m_non_d: "Answer directly without activating TAFi", m_non_f: "Force design workflow",
+      ex_h: "Offline reference examples & Visual Atlas",
+      ex_lead: "Every example opens locally with zero network dependencies and demonstrates a distinct screen archetype — no repeated landing-page template.",
+      ex_atlas: "Search, filter, and compare 48 pattern cards across 8 axes with sandboxed good/counter previews.",
+      ex_ops: "Returning-user delayed-orders triage table with filters, stale banner, retry, and undo toast.",
+      ex_fw: "Config-driven engineering workbench with validation, presets, unit toggle, and session log.",
+      ex_stb: "Part-number search first, specs/stock evidence right before the order button.",
+      ex_sta: "Interactive lighting tone preview paired with cart state and variant switching.",
+      ex_book: "Empty-day alternatives, preserved input on error, conflict recovery, and cancel flow.",
+      ex_mp: "Distinct page roles, deep links, bilingual state preservation, and 404 recovery.",
+      ex_sci: "Preserves an approved banner while comparing task shortcuts vs. subject index.",
+      open_example: "Open example →",
+      inst_h: "Installation & local CLI",
+      inst_lead: "Copy only the runtime files listed in runtime-manifest.json into your agent’s skills folder, preserving relative paths.",
+      inst_ag: "Place the runtime files under .agents/skills/tafi-design-skill/ (workspace or global skills directory). No npm install is needed.",
+      inst_cl: "Place the runtime files under .claude/skills/tafi-design-skill/. Auto-invocation inside fresh Claude Code sessions remains pending verification.",
+      inst_oc: "Place the runtime files under .opencode/skills/tafi-design-skill/.",
+      inst_cli: "Optional zero-dependency scripts (Node 18+) for local knowledge retrieval and CI integrity checks.",
+      stat_h: "Verification status & disclosed limits",
+      stat_lead: "TAFi v0.2.3 is a local candidate (not_adopted). Automated checks never substitute for human visual review, real devices, or isolated multi-arm comparisons.",
+      stat_cap: "Observed evidence as of 2026-12-22",
+      th_area: "Area", th_state: "Status", th_note: "Observed detail",
+      st_local: "Local automated suite (7 suites)", st_browsers: "Windows browsers & zoom",
+      st_compare: "Isolated multi-arm comparisons", st_human: "Independent human & visual review",
+      st_devices: "Physical devices / WebKit / AT / HC", st_pin: "Runtime fingerprint",
+      foot_text: "TAFi Design Skill v0.2.3 · Self-contained offline documentation workbench (dogfoods TAFi layout rules).",
+      foot_atlas: "Visual Atlas",
+      copied: "Prompt copied to clipboard.",
+      copy_fail: "Clipboard unavailable — select the prompt text and copy manually.",
+      reset_done: "Reset to default scenario.",
+      toggle_label: "العربية"
+    },
+    ar: {
+      skip: "تخطَّ إلى المحتوى الرئيسي",
+      nav_workbench: "موجّه الطلبات", nav_rules: "قواعد المساحة", nav_modes: "أوضاع النطاق",
+      nav_examples: "الأمثلة", nav_install: "التثبيت والأوامر", nav_status: "الحالة والحدود",
+      h1: "تصميم الواجهات من المهمة — موجّه استدعاء تافي",
+      subtitle: "جهّز طلبك بدقة، واختر نوع الشاشة والوكيل، وراجع قواعد توزيع المساحة قبل كتابة أي كود. لا بانر تسويقي ضخم؛ الأداة تبدأ هنا.",
+      pill: "مرشح محلي · غير معتمد مستقلًا بعد",
+      wb_controls_title: "1. إعداد الطلب", wb_controls_hint: "يتحدث فورًا",
+      lbl_mode: "نوع الطلب", lbl_archetype: "نوع الشاشة", lbl_runtime: "بيئة الوكيل",
+      lbl_dir: "لغة المخرج والاتجاه", lbl_task: "ما الذي يجب أن ينجزه المستخدم؟",
+      lbl_presets: "سيناريوهات جاهزة",
+      pre_map: "أداة خريطة / بانوراما", pre_ops: "لوحة طلبات متأخرة",
+      pre_cv: "ملف أعمال / CV بلا قالب هبوط", pre_critique: "نقد تخطيط بلا تعديل",
+      wb_preview_title: "2. أمر الاستدعاء الجاهز للنسخ",
+      btn_copy: "نسخ الأمر", btn_reset: "إعادة ضبط",
+      matched_heading: "قواعد تافي المطبّقة على هذا الطلب",
+      honest_note: "يُبنى الأمر محليًا داخل المتصفح. هذه الصفحة لا تتصل بأي نموذج ذكاء اصطناعي ولا تقرأ ملفاتك ولا ترسل أي بيانات.",
+      rules_h: "قواعد المساحة والتوزيع الأساسية (مضافة في 0.2.3)",
+      rules_lead: "افصل بين عرض القراءة للنص المتصل وعرض مساحة العمل التفاعلية، وتوقف عن تحويل كل مشروع إلى Landing Page تلقائيًا.",
+      diag1_h: "أداة / خريطة / محرر — كامل الشاشة (100%)",
+      diag1_p: "تخطيط Split-Pane يمتد على 1440×900 و1920×1080: لوحة تحكّم مريحة + معاينة أو خريطة تملأ المساحة المتبقية دون قصّ القوائم.",
+      diag2_h: "توثيق / نص طويل — عرض قراءة 60–75ch",
+      diag2_p: "قيّد فقرات القراءة المتصلة فقط لراحة العين، بينما تمتد الجداول والأكواد والمخططات بعرض أوسع عند الحاجة.",
+      diag3_h: "ممنوع: نصف شاشة أو هوامش ميتة",
+      diag3_p: "لا تحصر أداة عمل في حاوية ضيقة (980–1160px) ولا تثبتها في جانب واحد مع ترك >25–30% فراغًا أبيض ومعاينة مقصوصة.",
+      modes_h: "التحكم في النطاق — ستة أوضاع صريحة",
+      modes_lead: "يصنّف تافي كل طلب أولًا حتى لا يعدّل النقد أي ملف ولا تتحول اللمسة الصغيرة إلى إعادة تصميم غير مطلوبة.",
+      modes_cap: "الصلاحيات والمخرجات حسب الوضع (SKILL.md §1)",
+      th_mode: "الوضع", th_when: "متى يُفعَّل", th_deliver: "المخرج", th_forbid: "الممنوع",
+      m_crit: "نقد", m_crit_w: "«إيه المشاكل؟»، «راجع الواجهة»", m_crit_d: "3–5 مشاكل مرتبة بالأثر + إصلاحات مقترحة", m_crit_f: "تعديل أي ملف",
+      m_sug: "اقتراح", m_sug_w: "«إعطني أفكار / اتجاهات»", m_sug_d: "2–3 اتجاهات بصرية في ملف معاينة منفصل", m_sug_f: "الكتابة فوق الأصل",
+      m_tch: "لمسة", m_tch_w: "لون/مسافة/تسمية/عنصر واحد", m_tch_d: "التعديل الموضعي + فحص الجزء المتأثر", m_tch_f: "إعادة تصميم أو بحث مراجع",
+      m_bld: "بناء", m_bld_w: "صفحة أو أداة أو لوحة أو تدفق جديد", m_bld_d: "واجهة عاملة بحالاتها + دليل اختبار", m_bld_f: "التوسع خارج الطلب",
+      m_red: "إعادة تصميم", m_red_w: "موقع أو تدفق قائم", m_red_d: "جرد قبل التعديل + واجهة عاملة + سلامة الأصول", m_red_f: "تغيير الشعار/الروابط بلا إذن",
+      m_non: "غير تصميمي", m_non_w: "استعلام SQL، منطق خادم، برمجة عامة", m_non_d: "إجابة مباشرة بلا تفعيل تافي", m_non_f: "فرض مراحل تصميم",
+      ex_h: "الأمثلة المرجعية والأطلس البصري (دون اتصال)",
+      ex_lead: "كل مثال يعمل محليًا بلا إنترنت ويجسّد نوع شاشة مختلفًا — بلا تكرار لقالب Landing Page واحد.",
+      ex_atlas: "ابحث وصفّ وقارن 48 بطاقة عبر 8 محاور بمعاينات أصلية ومضادة داخل إطار معزول.",
+      ex_ops: "لوحة طلبات متأخرة للمستخدم العائد مع مرشحات وتنبيه قِدم وإعادة محاولة وتراجع.",
+      ex_fw: "تطبيق عمل React 18 محزوم محليًا بتحقق وإعدادات مسبقة وتبديل وحدات وسجل جلسة.",
+      ex_stb: "بحث برقم القطعة أولًا، مع إظهار التوافق والمخزون قبل زر الطلب.",
+      ex_sta: "معاينة درجة الإضاءة في الغرفة مع سلة ومتغيرات متطابقة.",
+      ex_book: "بدائل اليوم الفارغ، حفظ المدخلات عند الخطأ، تعافي من التعارض، وإلغاء الحجز.",
+      ex_mp: "أغراض صفحات مختلفة، روابط عميقة، حفظ الحالة عند تبديل اللغة، وصفحة 404.",
+      ex_sci: "حفظ البانر المعتمد مع مقارنة التنقل حسب المهمة مقابل الفهرس الموضوعي.",
+      open_example: "افتح المثال ←",
+      inst_h: "التثبيت والأوامر المحلية",
+      inst_lead: "انسخ ملفات التشغيل المدرجة في runtime-manifest.json فقط إلى مجلد مهارات الوكيل مع الحفاظ على المسارات النسبية.",
+      inst_ag: "ضع ملفات التشغيل في .agents/skills/tafi-design-skill/ دون الحاجة لأي npm install.",
+      inst_cl: "ضع ملفات التشغيل في .claude/skills/tafi-design-skill/. لم يُختبر الاستدعاء التلقائي في جلسة جديدة بعد.",
+      inst_oc: "ضع ملفات التشغيل في .opencode/skills/tafi-design-skill/.",
+      inst_cli: "سكربتات اختيارية دون اعتماديات (Node 18+) لاسترجاع المعرفة وفحوص CI المحلية.",
+      stat_h: "حالة التحقق والحدود المعلَنة",
+      stat_lead: "تافي 0.2.3 مرشح محلي (not_adopted). نجاح الفحوص الآلية لا يغني عن المراجعة البشرية أو الأجهزة الفعلية أو المقارنات المعزولة.",
+      stat_cap: "الأدلة المرصودة حتى 2026-12-22",
+      th_area: "المجال", th_state: "الحالة", th_note: "التفاصيل المرصودة",
+      st_local: "المجموعة الآلية المحلية (7 مجموعات)", st_browsers: "متصفحات Windows والتكبير",
+      st_compare: "جولات المقارنة المعزولة", st_human: "المراجعة البشرية البصرية المستقلة",
+      st_devices: "الأجهزة الفعلية / WebKit / قارئ الشاشة / HC", st_pin: "بصمة ملفات التشغيل",
+      foot_text: "TAFi Design Skill v0.2.3 · صفحة تعريف وموجّه استدعاء محلي (يطبّق قواعد تافي فعليًا).",
+      foot_atlas: "الأطلس البصري",
+      copied: "تم نسخ الأمر إلى الحافظة.",
+      copy_fail: "تعذّر الوصول إلى الحافظة — حدّد النص وانسخه يدويًا.",
+      reset_done: "تمت إعادة الضبط إلى السيناريو الافتراضي.",
+      toggle_label: "English"
+    }
+  };
+
+  var PRESETS = {
+    map: { mode: "build", archetype: "workbench", dir: "en-ltr", task: "Build an interactive panorama/map web tool where controls sit in a clean side panel and the map + live preview fill the remaining viewport width without dead white margins or horizontal scrolling." },
+    ops: { mode: "redesign", archetype: "dashboard", dir: "ar-rtl", task: "رتّب لوحة عمليات الطلبات المتأخرة لتعرض الحالة والإجراء التالي مباشرة بعرض الشاشة الكامل على سطح المكتب مع أولوية واضحة على الهاتف." },
+    cv: { mode: "build", archetype: "portfolio", dir: "bilingual", task: "Design a bilingual GIS & engineering portfolio/CV that leads with filterable project evidence and interactive case links instead of a generic dark hero + KPI strip." },
+    critique: { mode: "critique", archetype: "workbench", dir: "ar-rtl", task: "راجع الواجهة الحالية وحدّد أسباب الفراغ الجانبي الميت أو قصّ القوائم أو تغليف الأداة بـ Landing Page نمطية — بدون تعديل أي ملف." }
+  };
+
+  var RUNTIME_PATHS = {
+    antigravity: ".agents/skills/tafi-design-skill/",
+    codex: ".agents/skills/tafi-design-skill/",
+    claude: ".claude/skills/tafi-design-skill/",
+    opencode: ".opencode/skills/tafi-design-skill/"
+  };
+
+  var RULES_DB = {
+    workbench: [
+      { id: "axis3-column-span", en: "Full-Viewport Split-Pane (100%)", ar: "توزيع كامل الشاشة Split-Pane", noteEn: "Controls 320–380px + preview minmax(0,1fr); no narrow max-width wrapper.", noteAr: "لوحة تحكم 320–380px + معاينة تملأ الباقي بلا حاوية ضيقة." },
+      { id: "axis2-data-over-decoration", en: "Tool-First Entry (No Hero Bias)", ar: "الأداة أولًا (بلا Hero افتراضي)", noteEn: "Open directly on the working surface above the fold.", noteAr: "ابدأ بمساحة العمل فوق الطية مباشرة." },
+      { id: "axis1-whitespace-structure", en: "Zero Dead Side Margins", ar: "صفر فراغ جانبي ميت", noteEn: "Diagnose and eliminate >25–30% unused horizontal space on 1440/1920px.", noteAr: "أزل الفراغ الأفقي غير المبرّر (>25–30%) على الشاشات الواسعة." }
+    ],
+    dashboard: [
+      { id: "axis2-data-over-decoration", en: "Actionable Rows First", ar: "الصفوف القابلة للتصرف أولًا", noteEn: "Status + next action before charts or decorative KPI cards.", noteAr: "الحالة والإجراء قبل الرسوم أو عدّادات الزينة." },
+      { id: "axis3-column-span", en: "Full-Width Data Container", ar: "حاوية بيانات بعرض كامل", noteEn: "Expand tables cleanly at 1440×900 & 1920×1080; scroll region on mobile.", noteAr: "مدّد الجدول على سطح المكتب مع حاوية تمرير للهاتف." },
+      { id: "axis2-status-first-rows", en: "Status + Freshness First", ar: "الحالة ووقت التحديث أولًا", noteEn: "Non-color status cue + last-updated timestamp.", noteAr: "تمييز لا يعتمد على اللون وحده مع وقت التحديث." }
+    ],
+    gallery: [
+      { id: "axis3-column-span", en: "Adaptive Canvas Grid", ar: "شبكة Canvas متكيّفة", noteEn: "repeat(auto-fit, minmax(260px, 1fr)) across the full screen.", noteAr: "شبكة مرنة تملأ العرض بالكامل." },
+      { id: "axis7-safe-crop", en: "Safe Image Crop & Aspect", ar: "قص آمن وأبعاد صريحة", noteEn: "Reserve dimensions and keep faces/subjects unclipped.", noteAr: "حجز الأبعاد وعدم قصّ الوجوه أو العناصر الأساسية." },
+      { id: "axis6-filters-query-summary", en: "Visible Filter Summary", ar: "ملخص مرشحات ظاهر", noteEn: "Keep search/filters accessible with clear reset state.", noteAr: "أبقِ البحث والمرشحات واضحة مع زر مسح." }
+    ],
+    portfolio: [
+      { id: "axis2-data-over-decoration", en: "Evidence Over Template Hero", ar: "دليل الأعمال قبل قالب الهبوط", noteEn: "Lead with real projects/index rather than dark hero + 4 KPI counters.", noteAr: "ابدأ بفهرس المشاريع والدليل بدل قالب هبوط داكن نمطي." },
+      { id: "axis7-safe-crop", en: "Portrait & Asset Integrity", ar: "سلامة الصور والقص", noteEn: "Use object-position so portraits and logos are never sliced.", noteAr: "اضبط object-position لمنع قص الوجوه أو الشعارات." },
+      { id: "axis3-column-span", en: "Balanced Full-Width Grid", ar: "شبكة متوازنة كاملة العرض", noteEn: "Use desktop width without squeezing cards into a narrow column.", noteAr: "استغل عرض الشاشة دون تكديس البطاقات في عمود ضيق." }
+    ],
+    reading: [
+      { id: "axis3-measure", en: "Readable Prose Measure (60–75ch)", ar: "طول سطر مريح (60–75ch)", noteEn: "Restrict long prose paragraphs only; keep tables/code wider.", noteAr: "قيّد الفقرات المتصلة فقط وأبقِ الجداول والأكواد أوسع." },
+      { id: "axis4-line-height-arabic", en: "Generous Arabic/Latin Rhythm", ar: "ارتفاع سطر مريح للعربية", noteEn: "Consistent headings, bdi isolation, and zero Arabic italics.", noteAr: "عزل bdi، تسلسل واضح، وبلا خط مائل للعربية." },
+      { id: "axis1-whitespace-structure", en: "Structural Whitespace", ar: "فراغ بنيوي مقصود", noteEn: "Spacing groups sections cleanly without extra borders.", noteAr: "المسافات تفصل الأقسام بوضوح دون حدود مزدحمة." }
+    ],
+    booking: [
+      { id: "axis2-single-primary-action", en: "Single Primary Action", ar: "إجراء رئيسي واحد", noteEn: "One clear next-step button per step; secondary actions stay quiet.", noteAr: "زر رئيسي واحد في كل خطوة والباقي ثانوي." },
+      { id: "axis3-proximity-grouping", en: "Linked Field Errors", ar: "ربط الأخطاء بالحقول", noteEn: "Preserve valid inputs on error; connect errors via aria-describedby.", noteAr: "احفظ المدخلات عند الخطأ واربط الرسالة بالحقل." },
+      { id: "axis2-evidence-before-cta", en: "Availability Before Confirm", ar: "التوافر والسعر قبل التأكيد", noteEn: "Handle empty days, slot conflicts, and safe undo/cancel.", noteAr: "غطّ اليوم الفارغ والتعارض وإلغاء/تعديل الحجز." }
+    ]
+  };
+
+  var els = {
+    mode: document.getElementById("opt-mode"),
+    archetype: document.getElementById("opt-archetype"),
+    runtime: document.getElementById("opt-runtime"),
+    dir: document.getElementById("opt-dir"),
+    task: document.getElementById("opt-task"),
+    output: document.getElementById("prompt-output"),
+    rules: document.getElementById("matched-rules"),
+    skillPath: document.getElementById("meta-skill-path"),
+    copyBtn: document.getElementById("copy-btn"),
+    resetBtn: document.getElementById("reset-btn"),
+    copyStatus: document.getElementById("copy-status"),
+    langBtn: document.getElementById("lang-toggle")
+  };
+
+  var currentLang = new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en";
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    var dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll("option[data-en][data-ar]").forEach(function (opt) {
+      opt.textContent = opt.getAttribute(lang === "ar" ? "data-ar" : "data-en");
+    });
+    els.langBtn.textContent = dict.toggle_label;
+    try {
+      var p = new URLSearchParams(location.search);
+      if (lang === "ar") p.set("lang", "ar"); else p.delete("lang");
+      var qs = p.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+    } catch (e) {}
+    render();
+  }
+
+  function render() {
+    var mode = els.mode.value;
+    var arch = els.archetype.value;
+    var rt = els.runtime.value;
+    var dir = els.dir.value;
+    var taskText = els.task.value.trim() || PRESETS.map.task;
+    var path = RUNTIME_PATHS[rt];
+    els.skillPath.innerHTML = "<code>" + path + "</code>";
+
+    var modeRule = mode === "critique"
+      ? "Mode: critique (ZERO file edits; return 3–5 impact-ranked findings with fixes)."
+      : mode === "suggestion"
+        ? "Mode: suggestion (2–3 directions in a separate preview file; do not overwrite the original)."
+        : mode === "touch"
+          ? "Mode: touch (localized change only; no full redesign or reference sweep)."
+          : mode === "redesign"
+            ? "Mode: redesign (inventory protected assets before editing and verify parity afterwards)."
+            : "Mode: build (deliver working UI with empty/loading/error/success states + test evidence).";
+
+    var layoutRule = arch === "reading"
+      ? "Layout: reading measure (60–75ch for continuous prose only; let tables/code expand wider)."
+      : "Layout: full-viewport adaptive workspace (100% width / Split-Pane / auto-fit grid; avoid narrow centered containers and >25–30% dead side margins; no clipped <select> or header text; no default landing-page hero).";
+
+    var header = [
+      "Invoke TAFi Design Skill v0.2.3 (tafi-design-skill) from " + path + "SKILL.md",
+      "",
+      "- " + modeRule,
+      "- Screen archetype: " + arch,
+      "- " + layoutRule,
+      "- Language / direction: " + dir + " (logical CSS properties, bdi isolation for mixed tokens)",
+      "- Verify viewports: 1440×900, 1920×1080 (wide tools), 1366×700, 390×844, and 320px reflow",
+      "- Report what was actually tested vs. not tested (no claimed human/device verification)",
+      "",
+      "Task:"
+    ].join("\n");
+
+    els.output.innerHTML = "";
+    var headEl = document.createElement("div");
+    headEl.dir = "ltr";
+    headEl.textContent = header;
+    var taskEl = document.createElement("div");
+    taskEl.className = "prompt-task";
+    taskEl.dir = "auto";
+    taskEl.textContent = taskText;
+    els.output.appendChild(headEl);
+    els.output.appendChild(taskEl);
+    els.output.dataset.plainText = header + "\n" + taskText;
+
+    var cards = RULES_DB[arch] || RULES_DB.workbench;
+    els.rules.innerHTML = "";
+    cards.forEach(function (c) {
+      var div = document.createElement("div");
+      div.className = "rule-tag";
+      var strong = document.createElement("strong");
+      strong.textContent = currentLang === "ar" ? c.ar : c.en;
+      var span = document.createElement("span");
+      span.textContent = currentLang === "ar" ? c.noteAr : c.noteEn;
+      var code = document.createElement("code");
+      code.style.marginTop = "4px";
+      code.textContent = c.id;
+      div.appendChild(strong);
+      div.appendChild(span);
+      div.appendChild(code);
+      els.rules.appendChild(div);
+    });
+  }
+
+  function selectPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    els.mode.value = p.mode;
+    els.archetype.value = p.archetype;
+    els.dir.value = p.dir;
+    els.task.value = p.task;
+    document.querySelectorAll("#presets .chip").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === key));
+    });
+    render();
+  }
+
+  [els.mode, els.archetype, els.runtime, els.dir, els.task].forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  document.querySelectorAll("#presets .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      selectPreset(b.getAttribute("data-preset"));
+      els.copyStatus.textContent = "";
+    });
+  });
+
+  els.copyBtn.addEventListener("click", function () {
+    var text = els.output.dataset.plainText || els.output.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        els.copyStatus.textContent = I18N[currentLang].copied;
+      }).catch(function () {
+        els.copyStatus.textContent = I18N[currentLang].copy_fail;
+      });
+    } else {
+      els.copyStatus.textContent = I18N[currentLang].copy_fail;
+    }
+  });
+
+  els.resetBtn.addEventListener("click", function () {
+    selectPreset("map");
+    els.runtime.value = "antigravity";
+    els.copyStatus.textContent = I18N[currentLang].reset_done;
+  });
+
+  els.langBtn.addEventListener("click", function () {
+    applyLang(currentLang === "ar" ? "en" : "ar");
+  });
+
+  // Accessible tablist with Left/Right arrow navigation
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function activateTab(tab) {
+    tabs.forEach(function (t) {
+      var active = t === tab;
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { activateTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var dir = document.documentElement.dir === "rtl" ? -1 : 1;
+        var delta = (e.key === "ArrowRight" ? 1 : -1) * dir;
+        var next = tabs[(i + delta + tabs.length) % tabs.length];
+        activateTab(next);
+        next.focus();
+      }
+    });
+  });
+
+  els.task.value = PRESETS.map.task;
+  applyLang(currentLang);
+})();
+</script>
+</body>
+</html>

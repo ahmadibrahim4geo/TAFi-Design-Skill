@@ -1,0 +1,90 @@
+{
+  "version": "0.2.2",
+  "updated": "2026-12-20",
+  "note": "نموذج مقارنة صغير بين حل مألوف وبديل. يفصل ما تم قياسه آليًا أو بعدّه من الحكم البصري الذاتي. كل النماذج بمحتوى وبيانات اصطناعية.",
+  "entries": [
+    {
+      "id": "ALT-01",
+      "decision": "المدخل الأول لمتجر يبيع مصابيح LED",
+      "familiar": { "label": "بطاقات منتجات بصرية + معاينة درجة اللون", "note": "المتجر أ — نور المنزل", "href": "../two-lamps/store-a/index.html" },
+      "alternative": { "label": "بحث برقم القطعة + جدول توافق + تحقق قبل الطلب", "note": "المتجر ب — الأنوار الصناعية", "href": "../two-lamps/store-b/index.html" },
+      "heldConstant": "نفس المنتجات والأسعار التقريبية، لغة عربية RTL، بيانات اصطناعية ثابتة، لا دفع حقيقي.",
+      "contentBasis": "المستخدم يتغير: زائر يشتري لمبة لمنزله مقابل فني يطلب 20 وحدة بالجملة بعد التأكد من التوافق.",
+      "measured": [
+        { "metric": "تبديل درجة الإضاءة يغيّر وصف المشهد والمنتج المقترح", "familiar": "يعمل (3 درجات: 2700K / 3000K / 4000K)", "alternative": "غير منطبق — المتجر ب لا يعرض مشهد غرفة", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "منع طلب قطعة غير متوافقة", "familiar": "غير منطبق", "alternative": "زر الطلب معطّل حتى نجاح التحقق؛ F-OUT-60 مع LX-4420 يُظهر عدم توافق", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "تمرير أفقي على 390px", "familiar": "0 بكسل", "alternative": "0 بكسل", "method": "Playwright · tests/ui.test.mjs" }
+      ],
+      "visualJudgement": "المتجر أ أكثر دفئًا بصريًا لأن المشهد والمنتجات يحملان القرار؛ المتجر ب أكثر كثافة معلوماتية ويبدو «أداة عمل». الحكم هنا ذاتي ومبني على فحص اللقطات.",
+      "verdict": "يُختار حسب الدور لا حسب المنتج: أ للزائر، ب للفني.",
+      "whyDefensible": "حتى لو بدت بطاقات المتجر أ أسهل لعميل عادي، فإن الفني الذي يعرف رقم القطعة يخسر وقتًا في تصفح لا يحتاجه؛ والقرار قابل للدفاع لأن ترتيب الصفحة يتبع ترتيب القرار.",
+      "artifacts": ["examples/two-lamps/README.md", "examples/two-lamps/store-a/index.html", "examples/two-lamps/store-b/index.html"]
+    },
+    {
+      "id": "ALT-02",
+      "decision": "تنقل موقع علمي ببانر معتمد",
+      "familiar": { "label": "فهرس حسب أبواب المحتوى", "note": "?nav=index — المياه الجوفية والآبار / التحلية / جودة المياه", "href": "../scientific-banner/index.html?nav=index" },
+      "alternative": { "label": "اختصارات حسب ما يريد الزائر إنجازه", "note": "?nav=shortcuts — أريد فهم المياه الجوفية / أريد مقارنة…", "href": "../scientific-banner/index.html?nav=shortcuts" },
+      "heldConstant": "صورة البانر الأصلية، العنوان والوصف فوقها، الأدلة الثلاثة ومحتواها، المسافة أسفل البانر (32–40px).",
+      "contentBasis": "البانر أصل أصلي SVG محلي؛ الفراغ تحته مقصود وليس أصلًا مفقودًا، وتم فحص أبعاد الصورة والحاوية قبل تركه.",
+      "measured": [
+        { "metric": "الوصول إلى دليل محدد من الصفحة الرئيسية", "familiar": "نقرة واحدة", "alternative": "نقرة واحدة", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "الوصول إلى دليل من صفحة فرعية", "familiar": "نقرة واحدة من التنقل", "alternative": "نقرة واحدة من التنقل", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "صورة البانر محمّلة بأبعاد صحيحة بعد تبديل النمط", "familiar": "نعم (naturalWidth > 0)", "alternative": "نعم (naturalWidth > 0)", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "نص الرابط يعكس سؤال الزائر", "familiar": "لأ — أسماء أبواب", "alternative": "نعم — جمل بصيغة «أريد…»", "method": "مراجعة نصية" }
+      ],
+      "visualJudgement": "الفهرس المختصر أقرب للباحث المتكرر، والاختصارات أوضح للزائر الجديد. البانر والصورة لا يتغيران في النمطين، والفرق محصور في نص الروابط وترتيبها.",
+      "verdict": "يبقى النمطان متاحين عبر ?nav= مع افتراضي «اختصارات المهمة» للزائر الجديد.",
+      "whyDefensible": "لم نستبدل الفهرس المألوف لأنه أنسب للمستخدم العائد؛ أضفنا نمطًا ثانيًا قابلًا للمقارنة بدل فرض بديل واحد.",
+      "artifacts": ["examples/scientific-banner/index.html", "examples/scientific-banner/site.js", "examples/scientific-banner/assets/banner.svg"]
+    },
+    {
+      "id": "ALT-03",
+      "decision": "أول ما تراه العين في لوحة الطلبات المتأخرة",
+      "familiar": { "label": "بطاقات مؤشرات ورسم دائري ثم جدول الطلبات", "note": "قبل — C02", "href": "../cases/C02/before.html" },
+      "alternative": { "label": "جدول الطلبات القابل للتصرف أولًا ثم ملخص قابل للطيّ", "note": "بعد — C02", "href": "../cases/C02/after.html" },
+      "heldConstant": "نفس الطلبين 1042 و1039 ونفس الأرقام (128 طلبًا، 14 متأخرة، رضا 92٪) ونفس الإجراءات.",
+      "contentBasis": "المستخدم مشرف يعود يوميًا ليجد المتأخر ويتصرف فيه؛ الإجراء اليومي يجب أن يظهر دون تمرير.",
+      "measured": [
+        { "metric": "ظهور زر «أعد الإرسال» للطلب 1042 داخل أول 900px على 1440×900", "familiar": "لا — يقع أسفل المؤشرات والرسم", "alternative": "نعم — ضمن الشاشة الأولى", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "بقاء الملخص التحليلي متاحًا", "familiar": "نعم", "alternative": "نعم داخل عنصر قابل للطيّ", "method": "Playwright · tests/ui.test.mjs" }
+      ],
+      "visualJudgement": "البديل أقل «جاذبية» للعرض التقديمي لكنه أوضح للمستخدم اليومي؛ الرسم في الأعلى يبدو كخلفية زخرفية لا تُقرأ.",
+      "verdict": "يُعتمد البديل للوحة عمل يومية؛ يبقى المألوف إذا كان المستخدم مديرًا يراقب الاتجاهات أسبوعيًا فقط.",
+      "whyDefensible": "الرقم 14 المتأخر لا يفيد إن لم يظهر الطلب المتأخر نفسه؛ نقل التحليل إلى الأسفل لا يحذف معلومة.",
+      "artifacts": ["examples/cases/C02/before.html", "examples/cases/C02/after.html", "knowledge/cases.jsonl"]
+    },
+    {
+      "id": "ALT-04",
+      "decision": "إظهار حالة التصفية في نتائج متجر",
+      "familiar": { "label": "لوحة مرشحات مغلقة وعدد نتائج فقط", "note": "قبل — C15", "href": "../cases/C15/before.html" },
+      "alternative": { "label": "شرائح ظاهرة للمرشحات المطبقة مع إزالة فردية ومسح الكل", "note": "بعد — C15", "href": "../cases/C15/after.html" },
+      "heldConstant": "نفس المنتجات الثلاثة (365 / 545 / 690 ر.س) ونفس عدد النتائج المعروض.",
+      "contentBasis": "المستخدم يحتاج أن يعرف لماذا تظهر النتائج التي أمامه ويعدّلها دون فتح لوحة جانبية.",
+      "measured": [
+        { "metric": "إزالة «القسم: إضاءة» تحدّث عدد الشرائح والنتائج", "familiar": "غير متاح — لا شرائح", "alternative": "نعم + تحديث query string", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "عدد النتائج يُعلن في منطقة حية", "familiar": "لا (نص ثابت)", "alternative": "نعم role=status aria-live=polite", "method": "فحص DOM + axe" }
+      ],
+      "visualJudgement": "الشرائح تضيف ازدحامًا بصريًا بسيطًا أعلى الشبكة لكنها تفسّر الفرق بين 7 نتائج والكتالوج الكامل.",
+      "verdict": "يُعتمد البديل عند وجود تصفية فعلية؛ لا داعي للشرائح إذا كان المعيار واحدًا أو النتائج قصيرة.",
+      "whyDefensible": "البديل يحوّل حالة خفية إلى حالة مرئية قابلة للتعديل بجزء واحد، والأثر يُعلن نصيًا لا بصريًا فقط.",
+      "artifacts": ["examples/cases/C15/before.html", "examples/cases/C15/after.html"]
+    },
+    {
+      "id": "ALT-05",
+      "decision": "شكل الإجراء في شاشة تأكيد موعد",
+      "familiar": { "label": "ثلاثة أزرار مصمتة بنفس الوزن", "note": "قبل — C05", "href": "../cases/C05/before.html" },
+      "alternative": { "label": "إجراء أساسي واحد مصمت + بديل ثانوي بحدود واضحة", "note": "بعد — C05", "href": "../cases/C05/after.html" },
+      "heldConstant": "نفس الموعد والنص (الخميس 24 ديسمبر · 9:00–11:00 · حي النرجس) ونفس الخيارات المتاحة.",
+      "contentBasis": "شاشة نهاية مهمة: على المستخدم أن يعرف أي زر ينهي الحجز.",
+      "measured": [
+        { "metric": "عدد الأزرار المصمتة البارزة في شاشة التأكيد", "familiar": "3", "alternative": "1", "method": "Playwright · tests/ui.test.mjs" },
+        { "metric": "نقرة واحدة على الإجراء الأساسي تعرض رسالة نجاح", "familiar": "غير محدد — أي زر؟", "alternative": "نعم role=status", "method": "Playwright · tests/ui.test.mjs" }
+      ],
+      "visualJudgement": "الزر الواحد يجعل نهاية المسار واضحة؛ الأزرار الثلاثة المتساوية تبدو خطأً في النظام اللوني أكثر من كونها خيارات.",
+      "verdict": "يُعتمد البديل لشاشات نهاية المهمة؛ لا يُطبّق على أشرطة الأدوات متعددة الإجراءات المتكافئة.",
+      "whyDefensible": "حتى لو فضّل صاحب مشروع ألوانًا أكثر، فإن تعدد الأزرار المصمتة بنفس الوزن يخفي الإجراء الذي ينهي المهمة.",
+      "artifacts": ["examples/cases/C05/before.html", "examples/cases/C05/after.html"]
+    }
+  ]
+}

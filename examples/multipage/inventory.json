@@ -1,0 +1,151 @@
+{
+  "version": "0.2.2",
+  "updated": "2026-12-20",
+  "note": "قالب جرد لموقع قائم (P02-04). يوثّق الصفحات والروابط الداخلية والأصول المشتركة والمحمية قبل أي تعديل. المسارات نسبةً إلى جذر المشروع. النموذج هنا يصف العرض التجريبي روافد نفسه، ويمكن نسخه لأي موقع.",
+  "site": {
+    "name": "روافد — عرض متعدد الصفحات",
+    "root": "examples/multipage/",
+    "languages": ["ar-RTL", "en-LTR"],
+    "framework": "HTML ثابت + JavaScript محلي بلا اعتماديات"
+  },
+  "items": [
+    {
+      "id": "page-index",
+      "kind": "page",
+      "path": "examples/multipage/index.html",
+      "language": "ar/en",
+      "purpose": "الصفحة الرئيسية: ثلاث نقاط بداية حسب حال الزائر",
+      "entry_points": ["رابط مباشر", "الشعار", "قائمة التنقل"],
+      "protected": false
+    },
+    {
+      "id": "page-services",
+      "kind": "page",
+      "path": "examples/multipage/services.html",
+      "language": "ar/en",
+      "purpose": "مقارنة الخدمات بالمدة ونطاق السعر ولمن تناسب",
+      "entry_points": ["رابط مباشر", "قائمة التنقل", "روابط من الرئيسية"],
+      "protected": false
+    },
+    {
+      "id": "page-guides",
+      "kind": "page",
+      "path": "examples/multipage/guides.html",
+      "language": "ar/en",
+      "purpose": "قائمة الأدلة مع بحث وتصفية",
+      "entry_points": ["رابط مباشر", "قائمة التنقل"],
+      "protected": false
+    },
+    {
+      "id": "page-guide-detail",
+      "kind": "page",
+      "path": "examples/multipage/guide-detail.html",
+      "language": "ar/en",
+      "purpose": "دليل تفصيلي بأقسام قابلة للربط المباشر (#damp-signs, #drawing-review, #cost-questions)",
+      "entry_points": ["رابط مباشر", "رابط عميق بقسم", "من قائمة الأدلة"],
+      "protected": false
+    },
+    {
+      "id": "page-booking",
+      "kind": "page",
+      "path": "examples/multipage/booking.html",
+      "language": "ar/en",
+      "purpose": "نموذج طلب زيارة (محاكاة محلية) مع preselection من الرابط ?service=",
+      "entry_points": ["رابط مباشر", "?service=safety|light|review", "من الخدمات"],
+      "protected": false
+    },
+    {
+      "id": "page-404",
+      "kind": "page",
+      "path": "examples/multipage/404.html",
+      "language": "ar/en",
+      "purpose": "صفحة خطأ 404 مع روابط عودة وبدائل",
+      "entry_points": ["رابط مباشر", "رابط مكسور"],
+      "protected": false
+    },
+    {
+      "id": "shared-styles",
+      "kind": "shared-style",
+      "path": "examples/multipage/site.css",
+      "purpose": "رموز التصميم والترويسة والتذييل والأزرار المشتركة",
+      "protected": false
+    },
+    {
+      "id": "shared-language",
+      "kind": "shared-script",
+      "path": "examples/multipage/site.js",
+      "purpose": "تبديل اللغة مع الحفاظ على الصفحة ومعاملات الرابط",
+      "protected": true,
+      "reason": "يضمن بقاء اللغة الحالية عند التنقل وعدم فقد معاملات مثل ?service=light"
+    },
+    {
+      "id": "shared-guides-filter",
+      "kind": "page-script",
+      "path": "examples/multipage/guides.js",
+      "purpose": "بحث وتصفية الأدلة",
+      "protected": false
+    },
+    {
+      "id": "shared-booking",
+      "kind": "page-script",
+      "path": "examples/multipage/booking.js",
+      "purpose": "تحقق النموذج مع حفظ المدخلات وإعلان النتيجة",
+      "protected": true,
+      "reason": "وظيفة النموذج الأساسية"
+    },
+    {
+      "id": "brand-logo",
+      "kind": "logo",
+      "path": "examples/multipage/assets/logo.svg",
+      "purpose": "شعار روافد",
+      "protected": true,
+      "reason": "أصل هوية معتمد — لا يُستبدل ولا يُعاد رسمه ولا يُعكس اتجاهه"
+    },
+    {
+      "id": "brand-name",
+      "kind": "brand-content",
+      "path": "examples/multipage/index.html",
+      "selector": ".brand-text",
+      "purpose": "اسم «روافد» ووصفه «استشارات هندسية بلغة واضحة»",
+      "protected": true,
+      "reason": "نص الهوية المعتمد"
+    },
+    {
+      "id": "brand-colors",
+      "kind": "design-tokens",
+      "path": "examples/multipage/site.css",
+      "tokens": ["--brand: #0f5c55", "--brand-deep: #0a3f3a", "--gold: #e6b566", "--bg: #f6f3ec"],
+      "purpose": "لوحة ألوان الهوية",
+      "protected": true,
+      "reason": "تغييرها يغيّر هوية العميل"
+    },
+    {
+      "id": "synthetic-contact",
+      "kind": "content",
+      "path": "examples/multipage/index.html",
+      "selector": ".site-footer",
+      "purpose": "رقم الهاتف التجريبي 000 000 0000 وبيان أن الموقع عرض محلي",
+      "protected": true,
+      "reason": "بيان الصدق: لا أرقام حقيقية ولا ادعاء خدمة فعلية"
+    },
+    {
+      "id": "header-footer",
+      "kind": "shared-element",
+      "path": "examples/multipage/site.css",
+      "selector": ".site-header, .site-footer",
+      "purpose": "ترويسة وتذييل مشتركان في الصفحات الست",
+      "protected": true,
+      "reason": "اتساق التسلسل البصري بين الصفحات"
+    }
+  ],
+  "links": {
+    "internal_checked": [
+      "index.html", "services.html", "guides.html", "guide-detail.html", "booking.html", "404.html"
+    ],
+    "deep_links": ["guide-detail.html#damp-signs", "guide-detail.html#drawing-review", "guide-detail.html#cost-questions", "booking.html?service=safety"],
+    "language_state": "?lang=en يحافظ على الصفحة والمعاملات الأخرى؛ مبدّل اللغة يبدّل بين ?lang=en وبدونه",
+    "external_links": ["../../SKILL.md (ملف محلي في المستودع، يُفحص محليًا)"],
+    "known_limit": "لا شبكة خارجية ولا خادم؛ كل الروابط ملفات محلية"
+  },
+  "protected_summary": ["brand-logo", "brand-name", "brand-colors", "synthetic-contact", "header-footer", "shared-language", "shared-booking"]
+}

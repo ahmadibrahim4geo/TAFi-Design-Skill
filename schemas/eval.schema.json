@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tafi.local/schemas/eval.schema.json",
+  "title": "TAFi Functional and Visual Score Sheet v2",
+  "description": "Current v2 evaluation record. Historical records (v1) are preserved verbatim in evaluation/history/ and intentionally do not satisfy these required v2 identity/evidence fields. Legacy rater_type=independent is ambiguous and is never treated as independent evidence.",
+  "type": "object",
+  "required": [
+    "case_id", "arm", "rater_type", "functional", "visual", "blockers", "evidence_notes",
+    "candidate_fingerprint", "session_id", "attempt_id", "attempt_number", "rater_id",
+    "output_fingerprint", "protocol_version", "completion_status", "task_outcome",
+    "evaluation_round_id", "conditions", "coverage"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "arm": {"enum": ["none", "v0.1.0", "candidate"]},
+    "rater_type": {"enum": ["self", "automated", "independent_agent", "independent_human"]},
+    "rater_id": {"type": "string", "minLength": 1},
+    "candidate_fingerprint": {"type": "string", "minLength": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "attempt_id": {"type": "string", "minLength": 1},
+    "attempt_number": {"type": "integer", "minimum": 1},
+    "evaluation_round_id": {"type": "string", "minLength": 1},
+    "output_fingerprint": {"type": "string", "minLength": 1},
+    "protocol_version": {"type": "string", "minLength": 1},
+    "completion_status": {"enum": ["complete", "partial", "failed_run", "external_blocker", "missing"]},
+    "task_outcome": {"enum": ["completed", "not_completed", "failed", "unknown"]},
+    "conditions": {"type": "object"},
+    "coverage": {"type": "object"},
+    "functional": {
+      "type": "object",
+      "required": ["ratings", "not_applicable"],
+      "properties": {
+        "ratings": {
+          "type": "object",
+          "required": ["task_correctness", "role_domain_fit", "visual_design_quality", "ia_consistency", "accessibility_language", "responsive_layout", "failure_recovery", "performance_interaction"],
+          "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 4},
+          "description": "visual_design_quality is accepted for backward-compatible layout but IGNORED by calculator v2; it is derived from the detailed visual section (weight 20, contribution 0.2 * visual score, no rounding to 0..4)."
+        },
+        "not_applicable": {"type": "array", "items": {"type": "string"}},
+        "na_reasons": {"type": "object", "additionalProperties": {"type": "string", "minLength": 3}}
+      }
+    },
+    "visual": {
+      "type": "object",
+      "required": ["ratings", "not_applicable"],
+      "properties": {
+        "ratings": {
+          "type": "object",
+          "required": ["composition_rhythm", "hierarchy_clarity", "type_color", "identity_distinction", "detail_media_quality", "interaction_motion"],
+          "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 4}
+        },
+        "not_applicable": {"type": "array", "items": {"type": "string"}},
+        "na_reasons": {"type": "object", "additionalProperties": {"type": "string", "minLength": 3}}
+      }
+    },
+    "blockers": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "evidence_notes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "additionalProperties": true
+}

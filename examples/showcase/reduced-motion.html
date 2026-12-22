@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقليل الحركة — المعرض البصري</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.stage{max-width:640px}
+.task{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:12px}
+.task-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.task-head b{font-size:17px}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:999px;padding:2px 11px;border:1px solid}
+.state.run{background:#eef4fb;border-color:#b9cfe8;color:#1f4f8f}
+.state.done{background:#e8f4ec;border-color:#a9d4b9;color:#125c38}
+.state.wait{background:#fdf1d8;border-color:#e4c58c;color:#6e4600}
+.pulse{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block;animation:pulse .9s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2;transform:scale(.7)}}
+@media(prefers-reduced-motion:no-preference){
+  .pbar>i{transition:width .45s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  .pulse{animation:none}
+}
+/* Named .pbar, not .bar: header.site .bar is the demo site's top bar layout class. */
+.pbar{height:10px;border-radius:999px;background:#e7e3d9;overflow:hidden;margin:6px 0 8px}
+.pbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a3b12,#d99a3e);border-radius:999px}
+.pbar>i[style*="width: 100%"]{background:#1d6f42}
+.motion-flag{font-family:Consolas,ui-monospace,monospace;font-size:12.5px;direction:ltr;unicode-bidi:isolate;background:#eef1f4;border:1px solid #cfd6dd;border-radius:8px;padding:3px 9px;display:inline-block;margin-bottom:8px}
+.status{min-height:24px;font-weight:700;color:#14532d;margin:8px 0 0;font-size:14px}
+</style>
+</head>
+<body data-example="showcase" data-page="reduced-motion" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html"><i aria-hidden="true">ع</i> المعرض البصري</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html">نظرة عامة</a></li>
+    <li><a href="rtl-mixed.html">نص مختلط</a></li>
+    <li><a href="reduced-motion.html" aria-current="page">تقليل الحركة</a></li>
+    <li><a href="missing-asset.html">أصل مفقود</a></li>
+    <li><a href="long-content.html">محتوى طويل</a></li>
+    <li><a href="inner.html">صفحة داخلية</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <span class="tag">حركة · حالة</span>
+  <h1>تقدم مفهوم بالحركة وبدونها</h1>
+  <p class="lead">نفس المكوّن يعمل في الحالتين: عند السماح بالحركة يظهر شريط يتقدم ونبض بجانب الحالة، وعند تفضيل تقليل الحركة يتوقف كل شيء بصريًا ويبقى النص وحده حاملًا للمعنى. جرّب الزرين ثم أعد الفتح مع تغيير إعداد النظام.</p>
+  <div class="stage">
+    <p class="motion-flag" id="flag">prefers-reduced-motion: …</p>
+    <div class="task" id="task">
+      <div class="task-head">
+        <b>رفع الملفات</b>
+        <span class="state wait" id="state"><span class="pulse" aria-hidden="true"></span><span id="state-text">جاهز</span></span>
+      </div>
+      <div class="pbar" role="progressbar" aria-label="تقدم رفع الملفات" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+      <p class="meta" id="detail" style="margin:0">لم يبدأ الرفع بعد.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" type="button" id="start">ابدأ الرفع التجريبي</button>
+        <button class="btn sec" type="button" id="reset">إعادة الضبط</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <p class="note">الحركة هنا مرتبطة بتغيّر الحالة فقط: تقدّم الملفات. لا توجد حركة زخرفية، والنص <code>role="status"</code> يعلن كل خطوة.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">TAFi Design Skill v0.2.3 — المعرض البصري · <a href="index.html">نظرة عامة</a> · <a href="../visual-atlas/index.html">الأطلس المرئي</a></div></footer>
+<script>
+(function(){
+  var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var fill=document.getElementById('fill'),bar=document.getElementById('bar'),state=document.getElementById('state'),stateText=document.getElementById('state-text'),detail=document.getElementById('detail'),status=document.getElementById('status'),flag=document.getElementById('flag');
+  var timer=null,pct=0,running=false;
+  function reduce(){return !!(mq&&mq.matches);}
+  function paintFlag(){flag.textContent='prefers-reduced-motion: '+(reduce()?'reduce':'no-preference');}
+  function setState(kind,text){
+    state.className='state '+kind;stateText.textContent=text;
+    state.querySelector('.pulse').style.display=(kind==='run'&&!reduce())?'inline-block':'none';
+  }
+  function render(){
+    fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(pct));
+    if(pct<100){fill.style.background=reduce()?'#7a3b12':'linear-gradient(90deg,#7a3b12,#d99a3e)';}
+  }
+  function stop(){clearInterval(timer);timer=null;running=false;}
+  function tick(){
+    var step=reduce()?25:10;
+    pct=Math.min(100,pct+step);render();
+    var f=Math.min(3,Math.max(1,Math.ceil(pct/34)));
+    detail.textContent='الملف '+f+' من 3 — '+pct+'٪'+(reduce()?' (تحديث فوري بلا انتقال)':'');
+    stateText.textContent=pct<100?'جارٍ الرفع '+pct+'٪':'تم الرفع';
+    if(pct>=100){
+      stop();setState('done','تم الرفع');
+      fill.style.background='#1d6f42';
+      status.textContent='اكتمل رفع 3 ملفات (محاكاة محلية).';
+    }
+  }
+  document.getElementById('start').addEventListener('click',function(){
+    if(running)return;stop();running=true;pct=0;status.textContent='';setState('run','جارٍ الرفع 0٪');render();
+    detail.textContent='الملف 1 من 3 — 0٪';
+    timer=setInterval(tick,reduce()?160:420);
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    stop();pct=0;render();setState('wait','جاهز');detail.textContent='لم يبدأ الرفع بعد.';status.textContent='أُعيد الضبط.';
+    fill.style.background='';
+  });
+  if(mq&&mq.addEventListener)mq.addEventListener('change',function(){paintFlag();render();});
+  paintFlag();render();
+  window.TAFI_MOTION={progress:function(){return pct;},running:function(){return running;},reduced:reduce};
+})();
+</script>
+</body>
+</html>

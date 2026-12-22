@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نص مختلط — المعرض البصري</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.col{max-width:44em}
+.eyebrow{font-size:12.5px;font-weight:700;color:#7a4b10}
+h1{font-size:clamp(26px,3.3vw,34px);line-height:1.5;font-weight:800}
+.spec{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
+.spec th,.spec td{padding:10px 12px;border-top:1px solid #ece8df;text-align:start}
+.spec th{width:170px;color:var(--ink-2);font-weight:600;background:#faf8f3}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.delta{color:#8a1c13;font-weight:700}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.copyout{font-family:Consolas,ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;background:#eef1f4;border:1px solid #cfd6dd;border-radius:8px;padding:4px 10px;min-height:34px;display:inline-flex;align-items:center}
+.status{min-height:24px;color:#14532d;font-weight:700;margin:4px 0 0;font-size:14px}
+.arrow-list{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.arrow-list li{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+.measure{background:#fff;border:1px dashed #9aa5b1;border-radius:10px;padding:6px 12px;font-family:Consolas,ui-monospace,monospace;font-size:12.5px;direction:ltr;unicode-bidi:isolate;color:#3b4754;overflow-x:auto}
+</style>
+</head>
+<body data-example="showcase" data-page="rtl-mixed" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html"><i aria-hidden="true">ع</i> المعرض البصري</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html">نظرة عامة</a></li>
+    <li><a href="rtl-mixed.html" aria-current="page">نص مختلط</a></li>
+    <li><a href="reduced-motion.html">تقليل الحركة</a></li>
+    <li><a href="missing-asset.html">أصل مفقود</a></li>
+    <li><a href="long-content.html">محتوى طويل</a></li>
+    <li><a href="inner.html">صفحة داخلية</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="col">
+    <span class="eyebrow">RTL · مختلط</span>
+    <h1>دليل <span lang="en" dir="ltr">Design Tokens</span> العملي: الرمز <code dir="ltr">--space-4</code> والفرق بين <code dir="ltr">12.50</code> و<code dir="ltr">12,500</code></h1>
+    <p>عند مزج العربية بمصطلح إنجليزي أو رمز برمجي، نعزل الجزء اللاتيني اتجاهيًا ونترك النص العربي في سياقه الطبيعي. جرّب نسخ الأمر أدناه: يجب أن تحصل على النص نفسه بلا انعكاس.</p>
+    <div class="copyrow">
+      <code id="cmd" dir="ltr">npm.cmd run build:knowledge -- --check</code>
+      <button class="btn sec" type="button" id="copy">انسخ الأمر</button>
+    </div>
+    <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+
+    <h2>قيم مختلطة في جدول واحد</h2>
+    <table class="spec">
+      <caption style="text-align:start;padding:10px 12px;font-weight:700;color:#46515f;font-size:13px">أمثلة على العزل الاتجاهي الصحيح</caption>
+      <tbody>
+        <tr><th scope="row">السعر بعد الخصم</th><td class="num">365.00 ر.س</td></tr>
+        <tr><th scope="row">فرق السعر</th><td><span class="num delta">−12.5٪</span> عن السعر السابق</td></tr>
+        <tr><th scope="row">رقم القطعة</th><td><bdi dir="ltr">SP-4412-A</bdi> · متوفر</td></tr>
+        <tr><th scope="row">البريد</th><td><bdi dir="ltr">sara@example.com</bdi></td></tr>
+        <tr><th scope="row">الهاتف</th><td><bdi dir="ltr">+966 5X 000 0000</bdi> (تجريبي)</td></tr>
+        <tr><th scope="row">النطاق</th><td>من <bdi dir="ltr">45–75</bdi> حرفًا في السطر</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ترتيب القراءة في القوائم</h2>
+    <ul class="arrow-list">
+      <li>الخطوة 1 ← الخطوة 2 ← الخطوة 3 (السهم يشير إلى التالي في اتجاه القراءة العربية)</li>
+      <li>المجلد <bdi dir="ltr">docs/api/v2</bdi> يحتوي ملف <bdi dir="ltr">README.md</bdi></li>
+      <li>الإصدار <bdi dir="ltr">v0.2.3</bdi> صدر في <time datetime="2026-12-20">20 ديسمبر 2026</time></li>
+    </ul>
+
+    <p class="measure" id="box" dir="ltr">direction: rtl — the eyebrow has no letter-spacing and no text-transform:</p>
+    <p class="note">القاعدة: لا <code>letter-spacing</code> ولا <code>text-transform: uppercase</code> على نص عربي؛ وعزل اللاتيني والأرقام السياقية بـ<code>&lt;bdi&gt;</code> أو <code>unicode-bidi: isolate</code>. اختبارات P08 تتحقق من النص المنسوخ ومن عدم وجود هاتين الخاصيتين.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap">TAFi Design Skill v0.2.3 — المعرض البصري · <a href="index.html">نظرة عامة</a> · <a href="../visual-atlas/index.html">الأطلس المرئي</a></div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('copy'),cmd=document.getElementById('cmd'),st=document.getElementById('copy-status');
+  btn.addEventListener('click',function(){
+    var text=cmd.textContent; // logical text, never reversed
+    function ok(){st.textContent='نُسخ الأمر: '+text;}
+    function fail(){st.textContent='تعذّر النسخ التلقائي. انسخ النص يدويًا: '+text;}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok,fail);
+    }else{fail();}
+  });
+  window.TAFI_COPY={text:function(){return cmd.textContent;},last:function(){return st.textContent;}};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقهى أفق — الصفحة الرئيسية (عيب مقصود A01)</title>
+<style>
+:root{--ink:#1d2733;--ink2:#53606f;--line:#d9d5cc;--bg:#f7f4ee;--brand:#7a4a1e;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.75}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header{background:#231a12;color:#f5efe6}.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
+.brand{font-weight:800;font-size:19px;color:#fff;text-decoration:none}
+nav ul{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:5px 12px;border-radius:8px;color:#f0e6d8;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:#fff;color:#231a12}
+/* العيب المقصود: حاوية بانر بلا محتوى ولا صورة — فراغ كبير أعلى الصفحة */
+.hero-slot{min-height:420px;background:#e9e2d6 url("assets/hero-beans.jpg") center/cover no-repeat}
+.hero-slot .caption{display:none}
+main{padding:26px 0 40px}
+h1{font-size:clamp(26px,3.4vw,38px);margin:0 0 8px;line-height:1.35}
+.lead{font-size:17.5px;color:#33404d;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:19px;margin:0 0 6px}
+a.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;margin-top:10px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0;color:var(--ink2);font-size:13.5px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero-slot{min-height:300px}}
+</style>
+</head>
+<body data-fixture="a01-empty-top" data-version="0.2.2">
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">مقهى أفق</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html" aria-current="page">الرئيسية</a></li>
+    <li><a href="menu.html">القائمة</a></li>
+    <li><a href="visit.html">زورونا</a></li>
+  </ul></nav>
+</div></header>
+
+<!-- This spacer stands in for a hero banner whose image and text never loaded. It is the planted defect. -->
+<div class="hero-slot" id="empty-hero" aria-hidden="true">
+  <span class="caption">حبوب قهوة محمصة</span>
+</div>
+
+<main id="main" class="wrap" tabindex="-1">
+  <h1>قهوة تُحمَّص كل صباح في حيّك</h1>
+  <p class="lead">نحمّص حبوباً أحادية المنشأ كل يوم قبل الفتح، ونقدّم فطوراً خفيفاً حتى منتصف النهار. المكان يتسع لثلاثين جالساً ومساحة عمل هادئة في الخلف.</p>
+  <a class="btn" href="menu.html">اطّلع على القائمة</a>
+  <div class="grid">
+    <section class="card"><h2>تحميص يومي</h2><p>ثلاث درجات تحميص متاحة دائماً، ودرجة موسمية تتغير كل شهر.</p></section>
+    <section class="card"><h2>فطور خفيف</h2><p>خبز محمّص وزعتر وزيت زيتون حتى الساعة الثانية عشرة.</p></section>
+    <section class="card"><h2>ساعات العمل</h2><p>يومياً من السابعة صباحاً حتى الحادية عشرة مساءً، والجمعة من الواحدة ظهراً.</p></section>
+  </div>
+</main>
+<footer><div class="wrap">مقهى أفق — صفحة اختبار محلية. الهاتف التجريبي: 000 000 0000. <a href="menu.html" style="color:var(--brand)">القائمة</a></div></footer>
+</body>
+</html>

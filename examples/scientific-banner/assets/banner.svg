@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="رسم أصلي لمقطع عرضي يوضح طبقات الأرض والمياه الجوفية بين جبل وسهل وبحر">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2f3a"/><stop offset="1" stop-color="#16515a"/></linearGradient>
+    <linearGradient id="aquifer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fc2d4"/><stop offset="1" stop-color="#1a7c93"/></linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#f4f1ea" opacity=".22"/></pattern>
+  </defs>
+  <rect width="1200" height="280" fill="url(#sky)"/>
+  <rect width="600" height="280" fill="url(#dots)"/>
+  <!-- distant contour lines -->
+  <g fill="none" stroke="#9ed8de" stroke-width="1.4" opacity=".25">
+    <path d="M-20 90 C220 10 420 120 700 50 S1050 20 1240 70"/>
+    <path d="M-20 112 C230 36 440 140 720 74 S1060 46 1240 94"/>
+    <path d="M-20 134 C240 62 460 160 740 98 S1070 72 1240 118"/>
+  </g>
+  <!-- mountains -->
+  <path d="M0 190 L140 92 L235 152 L330 70 L455 168 L540 132 L620 190 Z" fill="#0a222c"/>
+  <path d="M140 92 L172 116 L140 128 L112 114 Z" fill="#dbe9ea" opacity=".55"/>
+  <path d="M330 70 L368 104 L332 118 L300 100 Z" fill="#dbe9ea" opacity=".55"/>
+  <!-- land layers -->
+  <path d="M0 190 L620 190 L700 170 L860 170 L960 196 L1200 204 L1200 280 L0 280 Z" fill="#12323b"/>
+  <path d="M0 214 C200 208 380 222 620 208 C800 198 980 218 1200 222 L1200 280 L0 280 Z" fill="#1b4148"/>
+  <!-- aquifer bands -->
+  <path d="M40 238 C260 224 430 246 640 232 C820 222 1000 240 1160 236 L1160 252 C1000 256 820 238 640 250 C430 264 260 244 40 256 Z" fill="url(#aquifer)" opacity=".9"/>
+  <path d="M80 266 C300 256 520 274 760 262 C920 254 1050 266 1140 264" fill="none" stroke="#9be1ec" stroke-width="3" stroke-dasharray="4 10" opacity=".65"/>
+  <!-- wells and rain -->
+  <g stroke="#e8f4f5" stroke-width="2" opacity=".65">
+    <line x1="240" y1="22" x2="232" y2="52"/><line x1="264" y1="16" x2="256" y2="46"/><line x1="288" y1="26" x2="280" y2="56"/><line x1="312" y1="18" x2="304" y2="48"/>
+  </g>
+  <g fill="none" stroke="#f2c66d" stroke-width="3">
+    <line x1="760" y1="170" x2="760" y2="244"/><circle cx="760" cy="166" r="8" fill="#f2c66d"/>
+    <line x1="930" y1="186" x2="930" y2="240"/><circle cx="930" cy="182" r="8" fill="#f2c66d"/>
+  </g>
+  <!-- sea -->
+  <path d="M960 196 C1030 186 1100 190 1200 198 L1200 280 L940 280 Z" fill="#0f5c73" opacity=".75"/>
+  <path d="M990 212 C1050 206 1110 210 1190 206" fill="none" stroke="#bfeaf2" stroke-width="2" opacity=".55"/>
+  <!-- labels -->
+  <g fill="#eaf4f5" font-family="Segoe UI, Tahoma, sans-serif" font-size="15" font-weight="700">
+    <text x="1130" y="246" text-anchor="end">بحر</text>
+    <text x="760" y="292" text-anchor="middle"> </text>
+    <text x="54" y="252">طبقة مياه جوفية</text>
+  </g>
+  <g fill="#f2c66d" font-family="Segoe UI, Tahoma, sans-serif" font-size="13" font-weight="700">
+    <text x="784" y="160">بئر مراقبة</text>
+    <text x="954" y="176">بئر إنتاج</text>
+  </g>
+</svg>

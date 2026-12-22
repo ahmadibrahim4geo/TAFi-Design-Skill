@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-en-title="احجز زيارة — روافد">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احجز زيارة — روافد</title>
+<link rel="stylesheet" href="site.css">
+<script defer src="booking.js"></script>
+</head>
+<body data-page="booking" data-version="0.2.3">
+<a class="skip" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="روافد — الصفحة الرئيسية" data-en-aria-label="Rawafid — home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0f5c55"/><path d="M14 46c8-2 12-8 18-16s10-12 18-14" fill="none" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="20" r="4" fill="#e6b566"/><circle cx="46" cy="44" r="4" fill="#e6b566"/><path d="M32 10v14M25 17h14" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="brand-text"><span>روافد</span><small data-en="Engineering advice in plain language">استشارات هندسية بلغة واضحة</small></span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي" data-en-aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+        <li><a href="services.html" data-en="Services">الخدمات</a></li>
+        <li><a href="guides.html" data-en="Guides">الأدلة</a></li>
+        <li><a href="booking.html" aria-current="page" data-en="Book a visit">احجز موعدًا</a></li>
+        
+      </ul>
+    </nav>
+    <a class="lang-switch" href="?lang=en" aria-label="Switch to English"><span data-en="العربية" lang="en">English</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+<nav class="breadcrumb" aria-label="مسار التنقل" data-en-aria-label="Breadcrumb"><ol><li><a href="index.html" data-en="Home">الرئيسية</a></li><li><span aria-current="page" data-en="Book a visit">احجز موعدًا</span></li></ol></nav>
+<h1 data-en="Book an initial visit">احجز زيارة أولية</h1>
+<p class="lead" data-en="This is a local demo form. Nothing is sent or stored, and no real appointment is created.">هذا نموذج تجريبي محلي. لا يُرسل أي شيء ولا يُخزَّن ولا يُنشأ موعد حقيقي.</p>
+<div class="grid-2" style="margin-top:16px;align-items:start">
+  <form class="card" id="booking-form" novalidate>
+    <div class="field" style="margin-bottom:12px"><label for="bname" data-en="Your name">الاسم</label><input id="bname" name="name" autocomplete="name" required aria-describedby="bname-err"><p id="bname-err" class="err" hidden></p></div>
+    <div class="field" style="margin-bottom:12px"><label for="bservice" data-en="Service">الخدمة</label><select id="bservice" name="service"><option value="safety" data-en="Building safety check">فحص سلامة المبنى</option><option value="light" data-en="Natural lighting design">تصميم الإضاءة الطبيعية</option><option value="review" data-en="Drawing review">مراجعة المخططات</option></select></div>
+    <div class="field" style="margin-bottom:12px"><label for="bday" data-en="Preferred day">اليوم المفضل</label><input id="bday" name="day" type="date" required aria-describedby="bday-err"><p id="bday-err" class="err" hidden></p></div>
+    <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px"><legend style="font-weight:700;padding:0 6px" data-en="Preferred time">الوقت المفضل</legend>
+      <label style="display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-inline-end:14px"><input type="radio" name="time" value="morning" checked> <span data-en="Morning 9–12">صباحًا 9–12</span></label>
+      <label style="display:inline-flex;gap:6px;align-items:center;min-height:44px"><input type="radio" name="time" value="afternoon"> <span data-en="Afternoon 1–5">بعد الظهر 1–5</span></label>
+    </fieldset>
+    <div class="field" style="margin-bottom:14px"><label for="bnotes" data-en="Describe the problem in one or two sentences (optional)">صف المشكلة في جملة أو جملتين (اختياري)</label><textarea id="bnotes" name="notes" rows="3" style="padding:8px 11px;border:1.5px solid var(--line-strong);border-radius:9px;font:inherit;width:100%"></textarea></div>
+    <button class="btn" type="submit" data-en="Request a visit (demo)">اطلب زيارة (تجريبي)</button>
+    <p id="bstatus" class="ok" role="status" aria-live="polite" style="min-height:26px;margin:10px 0 0;font-weight:700;color:#14532d"></p>
+  </form>
+  <aside class="card" aria-labelledby="help-h">
+    <h2 id="help-h" style="font-size:20px" data-en="What happens next?">ماذا يحدث بعد ذلك؟</h2>
+    <p data-en="In a real service, a coordinator calls within one working day to confirm the visit and the final price.">في خدمة حقيقية يتصل منسق خلال يوم عمل واحد لتأكيد الزيارة والسعر النهائي.</p>
+    <ul style="padding-inline-start:20px;margin:0 0 12px">
+      <li data-en="The visit takes 60–90 minutes.">تستغرق الزيارة 60–90 دقيقة.</li>
+      <li data-en="You receive a written report within 5 working days.">تستلم تقريرًا مكتوبًا خلال 5 أيام عمل.</li>
+      <li data-en="Payment is only arranged after you approve the scope.">لا يُرتَّب الدفع إلا بعد موافقتك على النطاق.</li>
+    </ul>
+    <p class="note" style="margin-bottom:0" data-en="Need to compare first?"><span data-en="Need to compare first?">تحتاج أن تقارن أولًا؟ </span><a href="services.html" data-en="See the services table">اطّلع على جدول الخدمات</a>.</p>
+  </aside>
+</div>
+<p class="status-line" id="prefill" style="margin-top:12px"></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2 data-en="Rawafid — example site">روافد — موقع تجريبي</h2>
+        <p data-en="A synthetic multi-page example for TAFi Design Skill. No real bookings or personal data.">مثال متعدد الصفحات اصطناعي لمهارة TAFi Design Skill. لا حجوزات حقيقية ولا بيانات شخصية.</p>
+      </div>
+      <div>
+        <h2 data-en="Pages">الصفحات</h2>
+        <ul>
+          <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+          <li><a href="services.html" data-en="Services">الخدمات</a></li>
+          <li><a href="guides.html" data-en="Guides">الأدلة</a></li>
+          <li><a href="booking.html" data-en="Book a visit">احجز موعدًا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-en="Direct links">روابط مباشرة</h2>
+        <ul>
+          <li><a href="guide-detail.html" data-en="Guide: natural lighting">دليل: الإضاءة الطبيعية</a></li>
+          <li><a href="404.html" data-en="404 page example">صفحة 404 تجريبية</a></li>
+          <li><a href="../../SKILL.md" data-en="TAFi SKILL.md">ملف SKILL.md</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en="TAFi Design Skill v0.2.3 · static demo">TAFi Design Skill v0.2.3 · عرض ثابت</span>
+      <span data-en="Phone (synthetic): 000 000 0000 · Riyadh">هاتف تجريبي: 000 000 0000 · الرياض</span>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

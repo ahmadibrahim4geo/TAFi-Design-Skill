@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الأطلس البصري — TAFi Design Skill</title>
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="top">
+    <div class="wrap">
+      <p class="brand"><span class="dot" aria-hidden="true"></span> TAFi Design Skill · الأطلس البصري</p>
+      <h1>٤٨ بطاقة معرفة بصرية قابلة للتجربة</h1>
+      <p class="lead">لكل قرار تصميمي: مبدأ، شروط اختيار، متى يفشل، بديل، ومثال أصلي مقابل حالة مضادة بنفس المحتوى. ابحث بلغتك أو صف مشكلتك، أو صفِّ بحسب المحور والمهمة وطبيعة البيانات. الأطلس يعمل محليًا دون اتصال.</p>
+      <dl class="stats" aria-label="ملخص المكتبة">
+        <div><dt>بطاقات</dt><dd id="stat-total">48</dd></div>
+        <div><dt>محاور</dt><dd>8</dd></div>
+        <div><dt>مقارنات أصلية</dt><dd id="stat-pairs">48</dd></div>
+        <div><dt>مصادر موثقة</dt><dd id="stat-sources">31</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="controls" aria-label="البحث والتصفية">
+      <div class="field grow">
+        <label for="q">ابحث بالعربية أو الإنجليزية، أو صف مشكلتك بلهجتك (مثال: «الجزء الفوقاني فاضي»)</label>
+        <input id="q" type="search" autocomplete="off" placeholder="مثال: طلبات متأخرة، فاتورة وأرقام، صورة مبتورة…">
+      </div>
+      <div class="field">
+        <label for="axis">المبدأ (المحور)</label>
+        <select id="axis"><option value="">كل المحاور</option></select>
+      </div>
+      <div class="field">
+        <label for="task">المهمة</label>
+        <select id="task">
+          <option value="">كل المهام</option>
+          <option value="find">بحث واكتشاف</option>
+          <option value="compare">مقارنة واختيار</option>
+          <option value="buy">شراء وحفظ وإضافة</option>
+          <option value="read">قراءة وتعلّم</option>
+          <option value="form">إدخال وتأكيد وحجز</option>
+          <option value="monitor">مراقبة وفرز وتنبيه</option>
+          <option value="navigate">تنقل وتفاصيل</option>
+          <option value="author">تأليف وتحرير</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="data">طبيعة البيانات</label>
+        <select id="data">
+          <option value="">كل البيانات</option>
+          <option value="low">قليلة/هادئة</option>
+          <option value="medium">متوسطة</option>
+          <option value="high">كثيفة</option>
+        </select>
+      </div>
+      <button id="reset" class="btn ghost" type="button">امسح البحث والمرشحات</button>
+    </section>
+
+    <div class="browse-bar">
+      <div class="axis-chips" id="axis-chips" role="group" aria-label="تنقل سريع بين المحاور"></div>
+      <div class="view-toggle" role="group" aria-label="كثافة العرض">
+        <button type="button" id="view-full" class="btn ghost small" aria-pressed="true">عرض كامل</button>
+        <button type="button" id="view-brief" class="btn ghost small" aria-pressed="false">عرض موجز</button>
+      </div>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <p class="empty" id="empty" hidden>لا توجد بطاقة تطابق هذه المرشحات. جرّب كلمة أبسط أو امسح المرشحات.</p>
+
+    <section id="cards" class="cards" aria-label="بطاقات المعرفة البصرية"></section>
+  </main>
+
+  <dialog id="zoom" class="zoom" aria-labelledby="zoom-title">
+    <div class="zoom-head"><h2 id="zoom-title">معاينة مكبّرة</h2><button type="button" id="zoom-close" class="btn ghost small">إغلاق</button></div>
+    <div id="zoom-stage" class="zoom-stage"></div>
+  </dialog>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>TAFi Design Skill v0.2.3 · أمثلة أصلية بـHTML/CSS محلي دون أصول خارجية · لكل بطاقة مصادر في <code>knowledge/sources.jsonl</code>.</p>
+      <p><a href="../../references/visual-design.md">دليل استخدام المكتبة</a> · <a href="../../references/glossary.md">قاموس المستخدم</a> · <a href="../../SKILL.md">SKILL.md</a></p>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap">يحتاج الأطلس إلى JavaScript للبحث وعرض البطاقات. الملف الكامل للمعرفة متاح في <code>knowledge/patterns.jsonl</code>.</p></noscript>
+  <script src="data.js"></script>
+  <script src="atlas.js"></script>
+</body>
+</html>

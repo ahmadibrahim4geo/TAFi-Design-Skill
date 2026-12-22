@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة «مسار» — صفحة التسجيل (عينة نقد A05)</title>
+<style>
+:root{--ink:#1c2430;--ink-2:#55616f;--line:#d7dbe0;--bg:#f4f6f8;--surface:#fff;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.brand{font-weight:800;font-size:18px;color:#1c2430;text-decoration:none}
+nav{margin-inline-start:auto;display:flex;gap:2px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:5px 10px;border-radius:8px;color:#2b3642;text-decoration:none;font-size:14px}
+nav a[aria-current]{background:#e9eef4}
+.hero{background:linear-gradient(135deg,#173a5e,#2c6e8f);color:#fff;border-radius:14px;padding:30px 26px;margin:18px 0}
+.hero h1{margin:0 0 6px;font-size:32px;line-height:1.35}.hero p{margin:0 0 16px;color:#d7e4ee;max-width:60ch}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:1.5px solid transparent}
+.btn-a{background:#1f6fb2;color:#fff;border-color:#1f6fb2}
+.btn-b{background:#1f6fb2;color:#fff;border-color:#1f6fb2}
+.btn-c{background:#1f6fb2;color:#fff;border-color:#1f6fb2}
+.btn-ghost{background:#fff;color:#1c2430;border-color:#9aa5b1}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start;margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.card h2{font-size:21px;margin:0 0 10px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid #b9c2cc;border-radius:9px;font:inherit;color:#1c2430;background:#fff}
+.hint{font-size:13px;color:var(--ink-2);margin:4px 0 0}
+.err{color:#e8a7a0;font-size:11.5px;margin:4px 0 0}
+.bad-input{border-color:#d9534f}
+.iconbtn{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.fake-link{color:#1f6fb2;cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;font:inherit}
+.faq{border-top:1px solid var(--line);margin-top:14px}
+.faq h3{font-size:16px;margin:14px 0 4px}.faq p{margin:0;color:var(--ink-2);font-size:14px}
+.plans{display:grid;gap:10px;margin-top:10px}
+.plan{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.plan b{display:block}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0;color:var(--ink-2);font-size:13.5px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero h1{font-size:26px}}
+</style>
+</head>
+<body data-fixture="a05-critique" data-version="0.2.2">
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">مسار</a>
+  <nav aria-label="التنقل الرئيسي">
+    <a href="index.html" aria-current="page">الرئيسية</a>
+    <a href="pricing.html">الأسعار</a>
+    <a href="signup.html">إنشاء حساب</a>
+    <a href="help.html">المساعدة</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="hero">
+    <h1>سجّل الآن وابدأ رحلتك معنا</h1>
+    <p>منصة مسار تساعد الفرق الصغيرة على تنظيم المهام والمتابعة اليومية. سجّل مجانًا خلال دقيقة واحدة.</p>
+    <div class="cta-row">
+      <a class="btn btn-a" href="#signup">سجّل مجانًا</a>
+      <a class="btn btn-b" href="#signup">ابدأ الآن</a>
+      <a class="btn btn-c" href="#signup">أنشئ حسابًا</a>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card" id="signup" aria-labelledby="signup-h">
+      <h2 id="signup-h">أنشئ حسابك</h2>
+      <form id="signup-form" novalidate>
+        <label for="nm">الاسم الكامل</label>
+        <input id="nm" name="name" autocomplete="name" placeholder="مثال: سارة">
+        <label for="em">البريد الإلكتروني</label>
+        <input id="em" name="email" type="email" dir="ltr" autocomplete="email">
+        <p class="err" id="em-err">البريد غير مكتمل</p>
+        <label for="plan">الباقة</label>
+        <select id="plan" name="plan"><option value="free">مجانية — 3 مشاريع</option><option value="plus">بلس — 20 مشروعًا</option></select>
+        <p class="hint">يمكنك تغيير الباقة لاحقًا في أي وقت.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-a" type="submit">إنشاء الحساب</button>
+          <button class="iconbtn" type="button" id="icon-only" aria-label="x">؟</button>
+        </div>
+      </form>
+      <div class="plans" id="plans" hidden>
+        <div class="plan"><b>خطة أساسية</b><span>3 مشاريع · مستخدم واحد · دعم بالبريد</span></div>
+        <div class="plan"><b>خطة متقدمة</b><span>20 مشروعًا · 5 مستخدمين · دعم أولوية</span></div>
+      </div>
+    </section>
+
+    <aside class="card" aria-labelledby="help-h">
+      <h2 id="help-h">أسئلة سريعة</h2>
+      <div class="faq">
+        <h3>هل النسخة المجانية محدودة زمنيًا؟</h3>
+        <p>لا، تبقى مجانية بعدد ثلاثة مشاريع نشطة.</p>
+        <h3>هل أحتاج بطاقة بنكية؟</h3>
+        <p>لا، لا نطلب أي بيانات دفع عند إنشاء الحساب.</p>
+        <h3>هل يمكنني استيراد مهامي؟</h3>
+        <p>يدعم الاستيراد من ملف CSV فقط حاليًا.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap">منصة مسار — صفحة اختبار محلية للنقد A05. لا تُرسل البيانات إلى أي خادم.</div></footer>
+<script>
+(function(){
+  // Planted accessibility/usability defects (for critique & automated a11y tests):
+  // 1) form submit gives no feedback and clears nothing; error is static low-contrast text not programmatically linked
+  // 2) "show plans" is a clickable button with unclear text
+  // 3) icon-only control has no meaningful accessible name
+  var form=document.getElementById('signup-form');
+  form.addEventListener('submit',function(e){e.preventDefault();});
+  document.getElementById('icon-only').addEventListener('click',function(){
+    var p=document.getElementById('plans');p.hidden=!p.hidden;
+  });
+})();
+</script>
+</body>
+</html>

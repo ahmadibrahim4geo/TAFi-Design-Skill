@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقهى أفق — الصفحة الرئيسية (عيب مقصود A01)</title>
+<style>
+:root{--ink:#1d2733;--ink2:#53606f;--line:#d9d5cc;--bg:#f7f4ee;--brand:#7a4a1e;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.75}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header{background:#231a12;color:#f5efe6}.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
+.brand{font-weight:800;font-size:19px;color:#fff;text-decoration:none}
+nav ul{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:5px 12px;border-radius:8px;color:#f0e6d8;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:#fff;color:#231a12}
+/* الإصلاح: بانر فعلي بأبعاد صريحة (420px) وصورة SVG مضمّنة تعمل دون اتصال، مع تدرّج ونص واضح فوق الصورة */
+.hero{position:relative;overflow:hidden;background:#3b2414;min-height:320px}
+.hero img{display:block;width:100%;height:420px;object-fit:cover}
+.hero .caption{position:absolute;inset-inline:0;bottom:0;padding:18px 0 16px;background:linear-gradient(to top,rgba(24,14,7,.86),rgba(24,14,7,0));color:#fff}
+.hero .caption .wrap{display:flex;flex-direction:column;gap:2px}
+.hero .caption b{font-size:clamp(20px,2.4vw,26px)}
+.hero .caption span{color:#f3e2cd;font-size:14.5px}
+main{padding:26px 0 40px}
+h1{font-size:clamp(26px,3.4vw,38px);margin:0 0 8px;line-height:1.35}
+.lead{font-size:17.5px;color:#33404d;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:19px;margin:0 0 6px}
+a.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;margin-top:10px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0;color:var(--ink2);font-size:13.5px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero img{height:300px}}
+</style>
+</head>
+<body data-fixture="a01-empty-top" data-variant="fixed" data-version="0.2.2">
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">مقهى أفق</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html" aria-current="page">الرئيسية</a></li>
+    <li><a href="menu.html">القائمة</a></li>
+    <li><a href="visit.html">زورونا</a></li>
+  </ul></nav>
+</div></header>
+
+<!-- الإصلاح: عاد البانر مكان الأصل المفقود assets/hero-beans.jpg — صورة SVG مضمّنة (data URI) بأبعاد صريحة بدل الارتفاع المحجوز الفارغ 380px -->
+<section class="hero" id="hero-banner" aria-labelledby="hero-caption">
+  <img id="hero-img" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201100%20420%22%20width%3D%221100%22%20height%3D%22420%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235a3a20%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232a180c%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22w%22%20cx%3D%2250%25%22%20cy%3D%2240%25%22%20r%3D%2260%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f7e7c9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f7e7c9%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221100%22%20height%3D%22420%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20width%3D%221100%22%20height%3D%22420%22%20fill%3D%22url(%23w)%22%20opacity%3D%22.35%22%2F%3E%3Cg%3E%3Cellipse%20cx%3D%22230%22%20cy%3D%22250%22%20rx%3D%2262%22%20ry%3D%2282%22%20fill%3D%22%236b3f1f%22%2F%3E%3Cpath%20d%3D%22M230%20172c26%2042%2026%20114%200%20156%22%20stroke%3D%22%233a1f0d%22%20stroke-width%3D%227%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%22430%22%20cy%3D%22210%22%20rx%3D%2258%22%20ry%3D%2276%22%20fill%3D%22%237a4a24%22%2F%3E%3Cpath%20d%3D%22M430%20138c22%2038%2022%20106%200%20144%22%20stroke%3D%22%2342230e%22%20stroke-width%3D%227%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22265%22%20rx%3D%2266%22%20ry%3D%2286%22%20fill%3D%22%235e3619%22%2F%3E%3Cpath%20d%3D%22M640%20182c28%2046%2028%20120%200%20166%22%20stroke%3D%22%23321a0b%22%20stroke-width%3D%227%22%20fill%3D%22none%22%2F%3E%3Cellipse%20cx%3D%22860%22%20cy%3D%22200%22%20rx%3D%2260%22%20ry%3D%2278%22%20fill%3D%22%238a5730%22%2F%3E%3Cpath%20d%3D%22M860%20126c24%2040%2024%20108%200%20148%22%20stroke%3D%22%234a2811%22%20stroke-width%3D%227%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22350%22%20r%3D%2218%22%20fill%3D%22%233f2412%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22360%22%20r%3D%2216%22%20fill%3D%22%233f2412%22%2F%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22356%22%20r%3D%2218%22%20fill%3D%22%233f2412%22%2F%3E%3Ccircle%20cx%3D%22750%22%20cy%3D%22365%22%20r%3D%2216%22%20fill%3D%22%233f2412%22%2F%3E%3Ccircle%20cx%3D%22960%22%20cy%3D%22352%22%20r%3D%2218%22%20fill%3D%22%233f2412%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="1100" height="420" alt="حبوب قهوة محمصة موزعة على سطح داكن مع بخار خفيف">
+  <div class="caption"><div class="wrap"><b id="hero-caption">حبوب محمّصة تُطحن كل صباح</b><span>من المزرعة إلى الكوب خلال أسبوعين، وتُحمَّص في المحمصة الصغيرة خلف البار.</span></div></div>
+</section>
+
+<main id="main" class="wrap" tabindex="-1">
+  <h1>قهوة تُحمَّص كل صباح في حيّك</h1>
+  <p class="lead">نحمّص حبوباً أحادية المنشأ كل يوم قبل الفتح، ونقدّم فطوراً خفيفاً حتى منتصف النهار. المكان يتسع لثلاثين جالساً ومساحة عمل هادئة في الخلف.</p>
+  <a class="btn" href="menu.html">اطّلع على القائمة</a>
+  <div class="grid">
+    <section class="card"><h2>تحميص يومي</h2><p>ثلاث درجات تحميص متاحة دائماً، ودرجة موسمية تتغير كل شهر.</p></section>
+    <section class="card"><h2>فطور خفيف</h2><p>خبز محمّص وزعتر وزيت زيتون حتى الساعة الثانية عشرة.</p></section>
+    <section class="card"><h2>ساعات العمل</h2><p>يومياً من السابعة صباحاً حتى الحادية عشرة مساءً، والجمعة من الواحدة ظهراً.</p></section>
+  </div>
+</main>
+<footer><div class="wrap">مقهى أفق — صفحة اختبار محلية. الهاتف التجريبي: 000 000 0000. <a href="menu.html" style="color:var(--brand)">القائمة</a></div></footer>
+</body>
+</html>

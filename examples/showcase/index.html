@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المعرض البصري — عينات TAFi v0.2.3</title>
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body data-example="showcase" data-page="index" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html"><i aria-hidden="true">ع</i> المعرض البصري</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html" aria-current="page">نظرة عامة</a></li>
+    <li><a href="rtl-mixed.html">نص مختلط</a></li>
+    <li><a href="reduced-motion.html">تقليل الحركة</a></li>
+    <li><a href="missing-asset.html">أصل مفقود</a></li>
+    <li><a href="long-content.html">محتوى طويل</a></li>
+    <li><a href="inner.html">صفحة داخلية</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <span class="tag">أمثلة معاينة أصلية · تُفصل عن مشاريع المستخدمين</span>
+  <h1>المعرض البصري: حالات يجب أن تصمد فيها الواجهة</h1>
+  <p class="lead">خمس حالات قصيرة تختبر ما لا يظهر في الصورة المثالية: نص عربي مختلط بمصطلح إنجليزي وكود، حركة مع تفضيل تقليل الحركة، صورة تفشل في التحميل، محتوى طويل بلا مسافات، وصفحة داخلية تحافظ على الترويسة والتذييل. كل الصفحات محلية وتعمل دون اتصال.</p>
+  <div class="grid" style="margin-top:16px">
+    <article class="card"><span class="tag">RTL · مختلط</span><h3><a href="rtl-mixed.html">نص مختلط وأرقام وأكواد</a></h3><p>عنوان عربي يحتوي <code>Design Tokens</code> ورمزًا برمجيًا وسعرًا بنطاق ورقم سالب وبريدًا إلكترونيًا. اختبر النسخ والترتيب.</p></article>
+    <article class="card"><span class="tag">حركة</span><h3><a href="reduced-motion.html">تقدم يظهر بالحركة وبدونها</a></h3><p>شريط تقدم ونبض حالة يعملان فقط عند السماح بالحركة، مع نص حالة صريح دائمًا.</p></article>
+    <article class="card"><span class="tag">فشل أصل</span><h3><a href="missing-asset.html">صورة مفقودة وبديل نصي</a></h3><p>الصورة تفشل عن قصد؛ تبقى المساحة محجوزة ويظهر وصف يحمل المعلومة نفسها.</p></article>
+    <article class="card"><span class="tag">محتوى طويل</span><h3><a href="long-content.html">كلمات طويلة وعنوان طويل</a></h3><p>عنوان من 120 حرفًا ورمز بلا مسافات داخل عمود قراءة محدود العرض على الهاتف وسطح المكتب.</p></article>
+    <article class="card"><span class="tag">اتساق الصفحات</span><h3><a href="inner.html">صفحة داخلية بنفس الهوية</a></h3><p>نفس الترويسة والتذييل واللون والخط، مع مسار تنقل وعنوان ومحتوى مختلف الغرض.</p></article>
+    <article class="card"><span class="tag">لقطات مرجعية</span><h3>سطح مكتب وهاتف وصفحة داخلية</h3><p>تُلتقط اللقطات آليًا عبر <code>npm run test:visual</code> إلى <code>execution/P08/screenshots/</code> بمقاسي 1440×900 و390×844.</p></article>
+  </div>
+  <p class="note">هذا المعرض ليس قالبًا للمشاريع؛ هو عينات أصغر تُستعمل في اختبارات منع تكرار الخطأ (P06-09). المحتوى والبيانات اصطناعية.</p>
+</main>
+<footer class="site"><div class="wrap">TAFi Design Skill v0.2.3 — المعرض البصري · <a href="index.html">نظرة عامة</a> · <a href="../visual-atlas/index.html">الأطلس المرئي</a></div></footer>
+</body>
+</html>

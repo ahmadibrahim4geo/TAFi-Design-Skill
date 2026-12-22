@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد المياه — أدلة قصيرة عن المياه</title><link rel="stylesheet" href="site.css"></head>
+<body data-nav-page="home" data-base="" data-example="scientific-banner">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topbar"><div class="wrap in">
+  <a class="brand" href="index.html"><i aria-hidden="true"></i> مرصد المياه</a>
+  <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي"></nav>
+  <span class="nav-mode" id="nav-mode">اختصارات المهمة</span>
+</div></header>
+<section class="banner" aria-labelledby="banner-title">
+  <img src="assets/banner.svg" alt="مقطع عرضي أصلي يوضح جبالًا وطبقة مياه جوفية وبئري مراقبة وإنتاج والبحر" width="1200" height="280">
+  <div class="overlay"><div class="wrap">
+    <span class="eyebrow">مرصد المياه · محتوى تعليمي مستقل</span>
+    <h1 class="banner-title" id="banner-title">ماء يُقرأ بعناية</h1>
+    <p>أدلة قصيرة تشرح المياه الجوفية والتحلية وجودة المياه بلا مبالغة.</p>
+  </div></div>
+</section>
+<main id="main" class="wrap" tabindex="-1">
+  <h2>ابدأ مما تريد إنجازه</h2>
+  <p class="lead">اختر صيغة التنقل: «اختصارات المهمة» ترتب الروابط حسب سؤال الزائر، و«فهرس الأبواب» يرتبها حسب أبواب المحتوى. البانر والصورة والمحتوى لا يتغيران بين الصيغتين.</p>
+  <p><a href="?nav=shortcuts">اختصارات المهمة (المقترح للزائر الجديد)</a> · <a href="?nav=index">فهرس الأبواب (المقترح للباحث المتكرر)</a></p>
+  <section class="section" aria-labelledby="guides-h">
+    <div class="section-head"><h2 id="guides-h">الأدلة المتاحة</h2><p>3 أدلة · كلها تصل بنقرة واحدة من الصفحة الرئيسية</p></div>
+    <div class="grid">
+      <article class="card"><p class="meta"><span data-task="أريد فهم المياه الجوفية" data-branch="المياه الجوفية والآبار"></span></p><h3><a href="guides/groundwater.html">المياه الجوفية في المدن الساحلية</a></h3><p>الطبقة الحاملة ليست بحيرة تحت الأرض بل طبقة صخرية أو رملية مسامية تسمح بمرور الماء وتخزينه. فهم ذلك يساعدك على قراءة تقارير الآبار دون تهويل أو تهوين.</p><a class="go" href="guides/groundwater.html">اقرأ الدليل ←</a></article>
+      <article class="card"><p class="meta"><span data-task="أريد مقارنة مصادر المياه" data-branch="التحلية ومصادر المياه"></span></p><h3><a href="guides/desalination.html">التحلية: مقارنة الخيارات</a></h3><p>لا يوجد خيار تحلية «أفضل» بإطلاق؛ القرار يعتمد على جودة الماء الخام، والطاقة المتاحة، وحجم الإنتاج، والقدرة التشغيلية المحلية.</p><a class="go" href="guides/desalination.html">اقرأ الدليل ←</a></article>
+      <article class="card"><p class="meta"><span data-task="أريد قراءة تقرير جودة" data-branch="جودة المياه والصحة"></span></p><h3><a href="guides/quality.html">قراءة تقرير جودة المياه</a></h3><p>التقرير الجيد يذكر المؤشر ووحدته وحدّه المسموح وتاريخ العينة ومصدرها. غياب أي منها يجعل القراءة استرشادية فقط.</p><a class="go" href="guides/quality.html">اقرأ الدليل ←</a></article>
+    </div>
+  </section>
+  <section class="section branch" id="branch-index" aria-label="فهرس الأبواب" hidden></section>
+  <section class="whitespace-note" aria-labelledby="ws-h">
+    <div class="ruler" aria-hidden="true">32px</div>
+    <div><b id="ws-h">لماذا توجد مسافة تحت البانر؟</b><p>الفراغ هنا مقصود (32–40px) لفصل البانر عن أول عنوان، وليس أصلًا مفقودًا أو صورة لم تُحمَّل. تم فحص أن الصورة البانر محمّلة بأبعادها وأن الحاوية ليست فارغة. لا نملأ الفراغ ببطاقة أو شريط إعلاني لمجرد ملئه.</p></div>
+  </section>
+</main>
+<footer><div class="wrap">مرصد المياه — مثال أصلي لمهارة TAFi Design Skill v0.2.3 · الصورة البانر أصلية بـSVG محلي · المحتوى تعليمي اصطناعي وليس مرجعًا علميًا.</div></footer>
+<script src="site.js"></script>
+<script>
+(function(){
+  var mode=new URLSearchParams(location.search).get('nav')==='index'?'index':'shortcuts';
+  document.querySelectorAll('[data-task]').forEach(function(el){el.textContent=mode==='index'?el.dataset.branch:el.dataset.task;});
+  var bi=document.getElementById('branch-index');
+  if(mode==='index'){bi.hidden=false;}
+})();
+</script>
+</body></html>

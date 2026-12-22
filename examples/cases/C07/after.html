@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C07 — بعد — شريط تنقل عام بدل البحث برقم القطعة</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","IBM Plex Sans Arabic",sans-serif;background:#f6f4ef;color:#17202b;line-height:1.7;font-size:15px;padding:18px}
+h1,h2,h3,p,figure{margin-top:0}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+button,input{font:inherit}
+.tafi-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1040px;margin:0 auto 14px;font-size:12.5px;color:#46515f}
+.tafi-bar b{background:#17202b;color:#fff;padding:2px 10px;border-radius:999px}
+.tafi-bar .bad{border:1px solid #d8a49e;color:#8a1c13;background:#fdf1ef;padding:1px 8px;border-radius:6px}
+.tafi-bar .good{border:1px solid #8ebfa6;color:#0c5a3c;background:#eef7f1;padding:1px 8px;border-radius:6px}
+.tafi-frame{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #d8d3c7;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid #d6dce3;padding-bottom:10px;margin-bottom:18px}.nav a{color:#1b2430;text-decoration:none}.welcome{padding:26px 0}.faint{opacity:.35;margin-top:30px}.faint input{width:100%;padding:8px;border:1px solid #d6dce3;border-radius:8px}h1{font-size:24px;margin:0 0 12px}.search{display:flex;gap:8px}.search input{flex:1;min-height:48px;padding:8px 12px;border:2px solid #1b2430;border-radius:10px;font-size:17px}.btn{min-height:48px;padding:8px 20px;border-radius:10px;border:1px solid #1b2430;background:#1b2430;color:#fff;font-weight:700;cursor:pointer}.results{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.results li{border:1px solid #d6dce3;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.results a{color:#17202b;font-weight:700}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</head>
+<body data-case="C07" data-phase="after" data-version="0.2.2">
+<div class="tafi-bar"><b>TAFi C07</b><span class="good">بعد الإصلاح</span><span>مثال أصلي محلي — بيانات اصطناعية</span></div>
+<main class="tafi-frame"><main><h1>ابحث برقم القطعة أو اسمها</h1><div class="search"><label class="sr" for="q">رقم القطعة أو الاسم</label><input id="q" type="search" dir="auto" placeholder="مثال: SP-4412 أو فلتر زيت" autocomplete="off"><button class="btn" type="button" id="go">ابحث</button></div><p class="muted" id="hint">جرّب SP-4412 أو «فلتر». تظهر النتائج أثناء الكتابة.</p><ul id="results" class="results" aria-live="polite"></ul></main></main>
+<script>const items=[{sku:'SP-4412',name:'فلتر زيت',stock:'20 متوفر'},{sku:'SP-4417',name:'حشوة فرامل',stock:'4 متوفر'},{sku:'SP-4420',name:'بطارية 70A',stock:'نافد'}];const q=document.getElementById('q'),ul=document.getElementById('results');function run(){const v=q.value.trim().toLowerCase();ul.innerHTML='';if(!v)return;const hits=items.filter(i=>(i.sku+' '+i.name).toLowerCase().includes(v));if(!hits.length){const li=document.createElement('li');li.textContent='لا نتائج. جرّب SP-4412 أو «فلتر».';ul.appendChild(li);return;}for(const h of hits){const li=document.createElement('li');const a=document.createElement('a');a.href='#item-'+h.sku;a.textContent=h.sku+' — '+h.name;a.dir='auto';const s=document.createElement('span');s.textContent=h.stock;li.append(a,s);ul.appendChild(li);}}q.addEventListener('input',run);document.getElementById('go').addEventListener('click',run);document.getElementById('hint').textContent='نتائج فورية — تعمل دون اتصال.';</script>
+</body>
+</html>

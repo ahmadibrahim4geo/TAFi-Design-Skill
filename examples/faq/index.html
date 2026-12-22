@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة الشائعة — منصة «نبض» التجريبية</title>
+<style>
+:root{--ink:#17212b;--ink-2:#4c5967;--line:#d6dbe1;--line-strong:#8793a1;--bg:#f4f3ee;--surface:#fff;--brand:#174e46;--brand-2:#0f3832;--gold:#a86a1d;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-70px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:10px}
+.wrap{width:min(900px,100% - 32px);margin-inline:auto}
+header.site{background:#102b28;color:#fff;border-bottom:4px solid #d7a545}
+.bar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:11px 0}
+.brand{font-weight:800;font-size:18px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:27px;height:27px;border-radius:7px;background:#d7a545;color:#102b28;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.bar .ctx{font-size:12.5px;color:#bdd3cf;margin-inline-start:auto}
+main{padding:24px 0 48px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.35;margin:0 0 6px;font-weight:800}
+.lead{color:#33414e;max-width:66ch;margin:0 0 16px}
+.tools{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+.searchrow{display:flex;gap:8px;align-items:center}
+.searchrow label{font-weight:700;font-size:14px;white-space:nowrap}
+.searchrow input{flex:1;min-height:46px;padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:10px;font:inherit;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:44px;padding:4px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip .c{font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+.status-line{color:var(--ink-2);font-size:14px;font-weight:600;margin:12px 2px 8px}
+.list{display:grid;gap:9px}
+details.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+details.item[open]{border-color:#9bb9b2;box-shadow:0 1px 3px rgba(20,24,32,.06)}
+details.item:target{border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,106,29,.25)}
+details.item summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:13px 15px;min-height:52px;font-weight:700;font-size:16.5px}
+details.item summary::-webkit-details-marker{display:none}
+details.item summary .chev{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px;transition:transform .15s ease;background:#f7f8f9}
+details.item[open] summary .chev{transform:rotate(180deg);background:var(--brand);border-color:var(--brand);color:#fff}
+details.item summary .qtxt{flex:1;min-width:0}
+details.item summary .cat{display:inline-block;font-size:11.5px;font-weight:700;color:#7a4b10;background:#fbf0dc;border:1px solid #e6cfa4;border-radius:999px;padding:0 8px;margin-inline-start:6px;vertical-align:2px;white-space:nowrap}
+.ans{padding:0 16px 14px 52px;color:#2c3945;border-top:1px solid #edf0f2;padding-top:10px}
+[dir="ltr"] .ans{padding:10px 16px 14px 52px}
+.ans p{margin:0 0 8px}
+.ans ul{margin:0 0 8px;padding-inline-start:20px}
+.ans .meta{font-size:12.5px;color:var(--ink-2);margin:0}
+.ans .meta a{color:var(--brand);font-weight:700}
+.empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:12px;padding:24px;text-align:center}
+.empty[hidden]{display:none}
+.empty b{display:block;font-size:17px;margin-bottom:4px}
+.empty p{margin:0 0 10px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px;border-radius:10px;border:1.5px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line-strong)}.btn.sec:hover{background:#eef1ea}
+.langbtn{min-height:44px;padding:4px 13px;border-radius:999px;border:1.5px solid #8fa9a4;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.langbtn:hover{background:rgba(255,255,255,.12)}
+.help{margin-top:18px;background:#eaf2f0;border:1px solid #b5d3cc;border-radius:12px;padding:14px 16px;font-size:14.5px;display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.help p{margin:0}
+footer{border-top:1px solid var(--line);padding:18px 0 26px;color:var(--ink-2);font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(max-width:560px){.searchrow{flex-direction:column;align-items:stretch}.ans{padding-inline-start:16px}.wrap{width:min(900px,100% - 20px)}}
+</style>
+</head>
+<body data-example="faq" data-version="0.2.3">
+<a class="skip" href="#main" id="skip">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="#main"><i aria-hidden="true">ن</i> نبض</a>
+  <span class="ctx" id="ctx">الأسئلة الشائعة · عرض محلي تجريبي</span>
+  <button class="langbtn" type="button" id="lang" aria-label="Switch to English" lang="en">English</button>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="crumb" id="crumb">المساعدة ‹ الأسئلة الشائعة</p>
+  <h1 id="h1">الأسئلة الشائعة</h1>
+  <p class="lead" id="lead">إجابات قصيرة عن الاشتراك والخصوصية والفواتير. ابحث بالكلمة التي تهمّك، أو اختر موضوعًا، أو شارك رابط سؤال محدد مع فريقك.</p>
+
+  <section class="tools" aria-label="البحث والتصفية">
+    <div class="searchrow">
+      <label for="fq" id="fq-label">ابحث في الأسئلة</label>
+      <input id="fq" type="search" autocomplete="off" placeholder="مثال: تجديد، خصوصية، فاتورة">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="الموضوعات"></div>
+  </section>
+
+  <p class="status-line" id="status" role="status" aria-live="polite"></p>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" hidden>
+    <b id="empty-title">لا يوجد سؤال مطابق</b>
+    <p id="empty-text">جرّب كلمة أقصر أو اختر «كل الأسئلة».</p>
+    <button class="btn sec" type="button" id="reset">امسح البحث والتصفية</button>
+  </div>
+
+  <section class="help" aria-labelledby="help-h">
+    <p id="help-h"><b id="help-b">لم تجد إجابتك؟</b> <span id="help-t">راسل فريق الدعم التجريبي وسنعود إليك خلال يوم عمل.</span></p>
+    <a class="btn" href="mailto:support@example.invalid?subject=FAQ" id="help-a">راسل الدعم</a>
+  </section>
+</main>
+<footer><div class="wrap" id="foot">منصة نبض — صفحة أسئلة شائعة تجريبية أصلية لمهارة TAFi Design Skill v0.2.3. لا حسابات ولا مدفوعات حقيقية.</div></footer>
+<script>
+(function(){
+  'use strict';
+  var DATA=[
+    {id:'q-plan',cat:'billing',ar:'كيف أغيّر الباقة ومتى يبدأ التجديد؟',en:'How do I change my plan and when does renewal start?',arA:'<p>من «الإعدادات ‹ الباقة» اختر الباقة الجديدة ثم راجع ملخص التغيير قبل التأكيد. التغيير إلى باقة أعلى يبدأ فورًا، والتخفيض يبدأ في تاريخ التجديد التالي.</p><ul><li>تاريخ التجديد لا يتغير عند التبديل بين الباقات الشهرية.</li><li>تظهر المدة الجديدة في شاشة التأكيد قبل الدفع.</li></ul><p class="meta">آخر مراجعة: 20 ديسمبر 2026 · <a href="#q-cancel">ذو صلة: كيف ألغي الاشتراك؟</a></p>',enA:'<p>Open Settings ‹ Plan, choose the new plan, then review the change summary before confirming. Upgrades start immediately; downgrades start on the next renewal date.</p><ul><li>Switching between monthly plans does not change the renewal date.</li><li>The new period is shown on the confirmation screen before payment.</li></ul><p class="meta">Last reviewed: 20 December 2026 · <a href="#q-cancel">Related: how do I cancel?</a></p>'},
+    {id:'q-cancel',cat:'billing',ar:'كيف ألغي الاشتراك؟',en:'How do I cancel a subscription?',arA:'<p>يمكنك الإلغاء من «الإعدادات ‹ الباقة ‹ إلغاء». يبقى الوصول متاحًا حتى نهاية الفترة المدفوعة، ولا يُخصم مبلغ جديد بعدها.</p><p class="meta">آخر مراجعة: 20 ديسمبر 2026</p>',enA:'<p>Cancel from Settings ‹ Plan ‹ Cancel. Access stays active until the end of the paid period and no new charge is made after that.</p><p class="meta">Last reviewed: 20 December 2026</p>'},
+    {id:'q-invoice',cat:'billing',ar:'أين أجد الفواتير السابقة؟',en:'Where can I find past invoices?',arA:'<p>كل الفواتير متاحة في «الإعدادات ‹ الفواتير» بصيغة PDF. الفاتورة تصدر عادة خلال 24 ساعة من الدفع.</p><p class="meta">آخر مراجعة: 18 ديسمبر 2026</p>',enA:'<p>All invoices are available under Settings ‹ Invoices as PDF. An invoice is usually issued within 24 hours of payment.</p><p class="meta">Last reviewed: 18 December 2026</p>'},
+    {id:'q-trial',cat:'account',ar:'هل أحتاج بطاقة بنكية للتجربة المجانية؟',en:'Do I need a card for the free trial?',arA:'<p>لا. التجربة المجانية لا تطلب أي بيانات دفع، وتتحول تلقائيًا إلى الباقة المجانية عند انتهائها دون أي خصم.</p><p class="meta">آخر مراجعة: 15 ديسمبر 2026</p>',enA:'<p>No. The free trial does not ask for any payment details and moves automatically to the free plan when it ends, with no charge.</p><p class="meta">Last reviewed: 15 December 2026</p>'},
+    {id:'q-export',cat:'account',ar:'كيف أنقل بياناتي عند مغادرة المنصة؟',en:'How do I export my data if I leave?',arA:'<p>من «الإعدادات ‹ الخصوصية ‹ تصدير البيانات» يصدر ملف CSV وJSON. التصدير متاح لأي عضو خلال 24 ساعة من الطلب.</p><p class="meta">آخر مراجعة: 12 ديسمبر 2026</p>',enA:'<p>Under Settings ‹ Privacy ‹ Export data you can download CSV and JSON files. Export is available to any member within 24 hours of the request.</p><p class="meta">Last reviewed: 12 December 2026</p>'},
+    {id:'q-privacy',cat:'privacy',ar:'من يرى ما أكتبه في الملاحظات؟',en:'Who can see what I write in notes?',arA:'<p>الملاحظات مرئية لأعضاء مساحة العمل فقط، ولا تُشارك مع أطراف خارجية. يمكن لمدير مساحة العمل تصديرها عند الحاجة.</p><p class="meta">آخر مراجعة: 19 ديسمبر 2026</p>',enA:'<p>Notes are visible only to members of your workspace and are not shared with outside parties. A workspace admin can export them when needed.</p><p class="meta">Last reviewed: 19 December 2026</p>'},
+    {id:'q-2fa',cat:'privacy',ar:'هل يمكن تفعيل التحقق بخطوتين؟',en:'Can I turn on two-step verification?',arA:'<p>نعم، من «الإعدادات ‹ الأمان» عبر تطبيق المصادقة. يُنصح بتفعيلها لكل من يملك صلاحية إدارة الفواتير.</p><p class="meta">آخر مراجعة: 10 ديسمبر 2026</p>',enA:'<p>Yes. Enable it under Settings ‹ Security with an authenticator app. We recommend it for anyone who can manage billing.</p><p class="meta">Last reviewed: 10 December 2026</p>'},
+    {id:'q-support',cat:'account',ar:'متى يرد فريق الدعم؟',en:'When does support reply?',arA:'<p>خلال يوم عمل واحد للباقة المجانية، وأربع ساعات للباقات المدفوعة، من الأحد إلى الخميس.</p><p class="meta">آخر مراجعة: 8 ديسمبر 2026</p>',enA:'<p>Within one working day on the free plan and four hours on paid plans, Sunday to Thursday.</p><p class="meta">Last reviewed: 8 December 2026</p>'}
+  ];
+  var CATS={all:{ar:'كل الأسئلة',en:'All questions'},billing:{ar:'الاشتراك والفواتير',en:'Plans & billing'},account:{ar:'الحساب',en:'Account'},privacy:{ar:'الخصوصية والأمان',en:'Privacy & security'}};
+  var params=new URLSearchParams(location.search);
+  var state={lang:params.get('lang')==='en'?'en':'ar',cat:CATS[params.get('cat')]?params.get('cat'):'all',q:params.get('q')||'',open:{}};
+  // remember open items across language switches: {id: true}
+  document.addEventListener('toggle',function(e){
+    var d=e.target;if(d&&d.matches&&d.matches('details.item')){state.open[d.dataset.id]=d.open;}
+  },true);
+
+  var $=function(s){return document.querySelector(s);};
+  function show(el,on){if(el)el.hidden=!on;}
+  function L(){return state.lang;}
+  function t(ar,en){return L()==='en'?en:ar;}
+
+  function applyStatic(){
+    var en=L()==='en';
+    document.documentElement.lang=en?'en':'ar';
+    document.documentElement.dir=en?'ltr':'rtl';
+    document.title=t('الأسئلة الشائعة — منصة «نبض» التجريبية','FAQ — Nabd demo platform');
+    $('#skip').textContent=t('تخطَّ إلى المحتوى','Skip to content');
+    $('#ctx').textContent=t('الأسئلة الشائعة · عرض محلي تجريبي','FAQ · local demo');
+    var lb=$('#lang');lb.textContent=en?'العربية':'English';lb.setAttribute('lang',en?'ar':'en');
+    lb.setAttribute('aria-label',en?'Switch to Arabic':'Switch to English');
+    $('#crumb').textContent=t('المساعدة ‹ الأسئلة الشائعة','Help ‹ Frequently asked questions');
+    $('#h1').textContent=t('الأسئلة الشائعة','Frequently asked questions');
+    $('#lead').textContent=t('إجابات قصيرة عن الاشتراك والخصوصية والفواتير. ابحث بالكلمة التي تهمّك، أو اختر موضوعًا، أو شارك رابط سؤال محدد مع فريقك.','Short answers about plans, privacy and invoices. Search by the word you care about, pick a topic, or share a link to a specific question with your team.');
+    $('#fq-label').textContent=t('ابحث في الأسئلة','Search questions');
+    $('#fq').placeholder=t('مثال: تجديد، خصوصية، فاتورة','Example: renewal, privacy, invoice');
+    $('#empty-title').textContent=t('لا يوجد سؤال مطابق','No matching question');
+    $('#empty-text').textContent=t('جرّب كلمة أقصر أو اختر «كل الأسئلة».','Try a shorter word or choose “All questions”.');
+    $('#reset').textContent=t('امسح البحث والتصفية','Clear search and filters');
+    $('#help-b').textContent=t('لم تجد إجابتك؟','Did not find your answer?');
+    $('#help-t').textContent=t('راسل فريق الدعم التجريبي وسنعود إليك خلال يوم عمل.','Email the demo support team and we will reply within one working day.');
+    $('#help-a').textContent=t('راسل الدعم','Email support');
+    $('#foot').textContent=t('منصة نبض — صفحة أسئلة شائعة تجريبية أصلية لمهارة TAFi Design Skill v0.2.3. لا حسابات ولا مدفوعات حقيقية.','Nabd — an original demo FAQ page for TAFi Design Skill v0.2.3. No real accounts or payments.');
+  }
+
+  function renderChips(){
+    var chips=$('#chips');chips.innerHTML='';
+    Object.keys(CATS).forEach(function(k){
+      var total=k==='all'?DATA.length:DATA.filter(function(d){return d.cat===k;}).length;
+      var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.cat=k;
+      b.setAttribute('aria-pressed',state.cat===k?'true':'false');
+      b.append(document.createTextNode(CATS[k][L()]+' '));
+      var c=document.createElement('span');c.className='c';c.textContent=total;b.appendChild(c);
+      b.addEventListener('click',function(){state.cat=k;render();});
+      chips.appendChild(b);
+    });
+    chips.setAttribute('aria-label',t('الموضوعات','Topics'));
+  }
+
+  function matches(d){
+    if(state.cat!=='all' && d.cat!==state.cat) return false;
+    var q=state.q.trim().toLowerCase();if(!q) return true;
+    var hay=(d.ar+' '+d.en+' '+d.arA+' '+d.enA).replace(/<[^>]+>/g,' ').toLowerCase();
+    return q.split(/\s+/).every(function(w){return hay.indexOf(w)!==-1;});
+  }
+
+  function render(){
+    applyStatic();renderChips();
+    var list=$('#list'),items=DATA.filter(matches);
+    var hashId=(location.hash||'').replace('#','');
+    // Open state: explicitly toggled items + deep-linked item.
+    list.innerHTML='';
+    items.forEach(function(d){
+      var det=document.createElement('details');det.className='item';det.id=d.id;det.dataset.id=d.id;
+      var isOpen = hashId===d.id ? true : !!state.open[d.id];
+      if(isOpen)det.open=true;
+      var sum=document.createElement('summary');
+      var chev=document.createElement('span');chev.className='chev';chev.setAttribute('aria-hidden','true');chev.textContent='▾';
+      var qt=document.createElement('span');qt.className='qtxt';qt.textContent=L()==='en'?d.en:d.ar;
+      var cat=document.createElement('span');cat.className='cat';cat.textContent=CATS[d.cat][L()];
+      qt.appendChild(cat);
+      sum.append(chev,qt);
+      var ans=document.createElement('div');ans.className='ans';ans.innerHTML=L()==='en'?d.enA:d.arA;
+      if(L()==='en')ans.dir='ltr';
+      det.append(sum,ans);
+      det.addEventListener('toggle',function(){state.open[d.id]=det.open;updateStatus();});
+      list.appendChild(det);
+    });
+    var isEmpty=!items.length;
+    show($('#empty'),isEmpty);show(list,!isEmpty);
+    updateStatus();
+    // Deep link: ensure the target is open and scrolled into view.
+    if(hashId){
+      var target=document.getElementById(hashId);
+      if(target && target.tagName==='DETAILS'){
+        target.open=true;
+        try{target.scrollIntoView({block:'start'});}catch(e){}
+      }
+    }
+    syncUrl();
+  }
+  function updateStatus(){
+    var n=DATA.filter(matches).length;
+    $('#status').textContent=L()==='en'
+      ? n+' of '+DATA.length+' questions shown'+(state.q.trim()?' for “'+state.q.trim()+'”':'')
+      : n+' من '+DATA.length+' أسئلة معروضة'+(state.q.trim()?' لبحث «'+state.q.trim()+'»':'');
+  }
+  function syncUrl(){
+    var p=new URLSearchParams();
+    if(state.lang==='en')p.set('lang','en');
+    if(state.cat!=='all')p.set('cat',state.cat);
+    if(state.q.trim())p.set('q',state.q.trim());
+    var qs=p.toString();
+    try{history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);}catch(e){}
+  }
+
+  $('#fq').addEventListener('input',function(){state.q=this.value;render();});
+  $('#reset').addEventListener('click',function(){state.q='';$('#fq').value='';state.cat='all';render();$('#fq').focus();});
+  $('#lang').addEventListener('click',function(){state.lang=L()==='en'?'ar':'en';render();});
+  $('#fq').addEventListener('keydown',function(e){if(e.key==='Escape'&&this.value){this.value='';state.q='';render();}});
+  window.addEventListener('hashchange',function(){
+    var id=(location.hash||'').replace('#','');
+    var data=DATA.filter(function(x){return x.id===id;})[0];
+    if(data){
+      // If the target is filtered out, clear filters so the shared link still resolves.
+      if(!matches(data)){
+        state.cat='all';state.q='';$('#fq').value='';render();
+      }
+      var d=document.getElementById(id);
+      if(d){d.open=true;try{d.scrollIntoView({block:'start'});}catch(e){}}
+    }
+    syncUrl();
+  });
+
+  // initial language and search from URL
+  $('#fq').value=state.q;
+  render();
+  window.TAFI_FAQ={state:state};
+})();
+</script>
+</body>
+</html>

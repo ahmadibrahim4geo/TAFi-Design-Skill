@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر رفوف — صفحة المنتج (عيب مقصود A04)</title>
+<style>
+/* Design tokens owned by the project. The planted defect is only in --btn-primary-bg. */
+:root{
+  --ink:#182433; --ink-2:#4e5b6a; --bg:#f6f5f1; --surface:#fff; --line:#d9d6cd;
+  --brand:#1d3557; --brand-2:#13243d; --focus:#0b57d0;
+  --btn-primary-bg:#4caf69; --btn-primary-bg-hover:#3f9a5b; --btn-primary-fg:#ffffff;
+  --radius:12px; --font:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;
+  font-family:var(--font);
+}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+header{background:var(--brand);color:#fff}.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:#fff;text-decoration:none}
+.brand svg{width:32px;height:32px;flex:none}
+nav{margin-inline-start:auto}nav ul{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:5px 12px;border-radius:8px;color:#e8eef5;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:#fff;color:var(--brand)}
+main{padding:24px 0 42px}
+.crumb{font-size:13.5px;color:var(--ink-2);margin-bottom:12px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.gallery{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.gallery .stage{height:280px;border-radius:10px;background:linear-gradient(160deg,#e9e3d5,#c9bda6);display:flex;align-items:center;justify-content:center}
+.gallery .stage svg{width:70%;height:70%}
+.thumbs{display:flex;gap:8px;margin-top:10px}.thumbs span{flex:1;height:52px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(160deg,#efe9dc,#d6cab4)}
+.info h1{font-size:clamp(24px,3vw,34px);line-height:1.35;margin:0 0 8px}
+.info .desc{color:#33404e}
+.price{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.meta{color:var(--ink-2);font-size:13.5px;margin:0 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:1.5px solid transparent}
+.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-fg);border-color:var(--btn-primary-bg)}
+.btn-primary:hover{background:var(--btn-primary-bg-hover);border-color:var(--btn-primary-bg-hover)}
+.btn-secondary{background:#fff;color:var(--ink);border-color:#8a94a1}
+.btn-secondary:hover{background:#f1efe9}
+.specs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:20px}
+.specs table{width:100%;border-collapse:collapse}.specs th,.specs td{padding:8px 10px;border-top:1px solid #ece9e0;text-align:start}.specs th{width:180px;color:var(--ink-2);font-weight:600}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--ink-2);font-size:13.5px;background:#ece9e1}
+@media(max-width:760px){.product{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-fixture="a04-button" data-version="0.2.2">
+<header><div class="wrap bar">
+  <a class="brand" href="index.html" aria-label="متجر رفوف — الرئيسية">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#13243d"/><path d="M8 13h24M8 20h24M8 27h24" stroke="#f0c36a" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="13" r="2.4" fill="#fff"/><circle cx="25" cy="20" r="2.4" fill="#fff"/><circle cx="19" cy="27" r="2.4" fill="#fff"/></svg>
+    <span>رفوف</span>
+  </a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html" aria-current="page">المنتجات</a></li>
+    <li><a href="#specs">المواصفات</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="crumb">المنتجات ‹ إضاءة ‹ مصباح طاولة نحاسي</p>
+  <div class="product">
+    <div class="gallery">
+      <div class="stage" role="img" aria-label="رسم توضيحي لمصباح طاولة نحاسي بغطاء دافئ">
+        <svg viewBox="0 0 200 160" aria-hidden="true"><rect x="84" y="92" width="32" height="6" rx="2" fill="#6e5638"/><rect x="96" y="98" width="8" height="40" fill="#6e5638"/><rect x="80" y="138" width="40" height="9" rx="3" fill="#6e5638"/><path d="M62 90h76l-22-46h-32z" fill="#c98a4b"/><circle cx="100" cy="46" r="16" fill="#ffe2a8" opacity=".85"/></svg>
+      </div>
+      <div class="thumbs" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <div class="info">
+      <h1>مصباح طاولة نحاسي</h1>
+      <p class="desc">قاعدة نحاسية بوزن مريح وغطاء قماشي يوزّع الضوء الدافئ على مساحة المكتب. مناسب لغرف المعيشة والطاولات الجانبية.</p>
+      <div class="price">340.00 ر.س</div>
+      <p class="meta">شامل الضريبة والشحن · متوفر في المستودع · إرجاع خلال 30 يومًا</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="add-to-cart">أضف إلى السلة</button>
+        <a class="btn btn-secondary" href="#specs">قراءة المواصفات</a>
+      </div>
+      <p id="cart-msg" role="status" aria-live="polite" style="min-height:24px;font-weight:700;color:#155d36;margin:10px 0 0"></p>
+    </div>
+  </div>
+  <section class="specs" id="specs" aria-labelledby="specs-h">
+    <h2 id="specs-h" style="margin:0 0 8px;font-size:20px">المواصفات</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">درجة اللون</th><td>2700K دافئ</td></tr>
+        <tr><th scope="row">السطوع</th><td>450 لومن</td></tr>
+        <tr><th scope="row">المادة</th><td>نحاس مصقول وغطاء قماشي</td></tr>
+        <tr><th scope="row">الارتفاع</th><td>42 سم</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer><div class="wrap">متجر رفوف — صفحة اختبار محلية للعيب A04. المنتج والسلة وهميان.</div></footer>
+<script>
+(function(){
+  var n=0,btn=document.getElementById('add-to-cart'),msg=document.getElementById('cart-msg');
+  btn.addEventListener('click',function(){n++;msg.textContent='أُضيف إلى السلة (محاكاة محلية). عدد القطع: '+n+'.';});
+})();
+</script>
+</body>
+</html>

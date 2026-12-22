@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tafi.local/schemas/case.schema.json",
+  "title": "TAFi Before/After Case",
+  "type": "object",
+  "required": ["id", "title", "decision", "domain", "task", "environment", "source", "problem", "change", "outcome", "evidence", "generalization_limits", "lesson", "last_reviewed", "before_asset", "after_asset", "tags"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^C[0-9]{2}$"},
+    "title": {"type": "string", "minLength": 4},
+    "decision": {"type": "string", "minLength": 5},
+    "domain": {"type": "string"},
+    "task": {"type": "string"},
+    "environment": {"type": "object", "required": ["language_dir", "devices", "data"], "properties": {"language_dir": {"type": "string"}, "devices": {"type": "array", "items": {"type": "string"}}, "data": {"type": "string"}}},
+    "source": {"type": "object", "required": ["type", "origin", "checked_on", "license"], "properties": {"type": {"enum": ["author-original", "observed-example", "experiment", "user-study", "standard"]}, "origin": {"type": "string"}, "checked_on": {"type": "string"}, "license": {"type": "string"}}},
+    "problem": {"type": "string", "minLength": 10},
+    "change": {"type": "string", "minLength": 10},
+    "outcome": {"type": "string", "minLength": 10},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "generalization_limits": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "anti_example": {"type": "string"},
+    "lesson": {"type": "string", "minLength": 10},
+    "status": {"enum": ["active", "superseded", "withdrawn"]},
+    "last_reviewed": {"type": "string"},
+    "before_asset": {"type": "string"},
+    "after_asset": {"type": "string"},
+    "pattern_ids": {"type": "array", "items": {"type": "string"}},
+    "tags": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

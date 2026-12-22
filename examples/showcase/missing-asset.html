@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أصل مفقود — المعرض البصري</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.col{max-width:760px}
+figure{margin:0 0 16px}
+.media{height:230px;border-radius:12px;background:#f1eee6;border:1px dashed #9aa5b1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.fallback{padding:20px;text-align:center;color:#2b3542;display:flex;flex-direction:column;gap:6px;align-items:center}
+.fallback[hidden]{display:none}
+.fallback .ico{width:46px;height:46px;border-radius:50%;background:#e7e0d1;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:#7a4b10;font-weight:800}
+.fallback b{font-size:17px}
+figcaption{font-size:13px;color:var(--ink-2);margin-top:6px}
+.deco{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.deco .swatch{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#d99a3e,#7a3b12);flex:none}
+.media-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.media-pair .media{height:150px}
+@media(max-width:640px){.media-pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-example="showcase" data-page="missing-asset" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html"><i aria-hidden="true">ع</i> المعرض البصري</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html">نظرة عامة</a></li>
+    <li><a href="rtl-mixed.html">نص مختلط</a></li>
+    <li><a href="reduced-motion.html">تقليل الحركة</a></li>
+    <li><a href="missing-asset.html" aria-current="page">أصل مفقود</a></li>
+    <li><a href="long-content.html">محتوى طويل</a></li>
+    <li><a href="inner.html">صفحة داخلية</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="col">
+    <span class="tag">فشل أصل · بديل نصي</span>
+    <h1>عندما تفشل الصورة يبقى المعنى</h1>
+    <p class="lead">الصورة أدناه تشير عمدًا إلى ملف غير موجود (<code>assets/valve-diagram.png</code>). الحاوية تحجز ارتفاعها مسبقًا، وعند الفشل تختفي الصورة المكسورة ويظهر بديل نصي يحمل المعلومة نفسها الموجودة في <code>alt</code>. لا يظهر اسم الملف ولا أيقونة مكسورة.</p>
+
+    <figure>
+      <div class="media" id="media-a">
+        <img id="missing-img" src="assets/valve-diagram.png" alt="مخطط توضيحي لصمام الضغط: المقبض الأحمر أعلى اليمين، ومدخل السائل من اليسار، ومخرج الضغط من الأسفل" width="760" height="230">
+        <div class="fallback" id="fallback" hidden>
+          <span class="ico" aria-hidden="true">!</span>
+          <b>تعذّر تحميل الصورة</b>
+          <span>مخطط توضيحي لصمام الضغط: المقبض الأحمر أعلى اليمين، ومدخل السائل من اليسار، ومخرج الضغط من الأسفل.</span>
+        </div>
+      </div>
+      <figcaption>الشكل 1. رسم توضيحي أصلي اصطناعي — الصورة مفقودة عن قصد لاختبار البديل. ارتفاع الحاوية ثابت 230px.</figcaption>
+    </figure>
+
+    <h2>مقارنة: صورة زخرفية فقط</h2>
+    <div class="deco">
+      <div class="swatch" role="img" aria-label="تدرج نحاسي دافئ من العنبر إلى البني"></div>
+      <p style="margin:0">هذا المربع زخرفي بالكامل ومبني بـCSS، لذلك لا يحتاج بديلًا عند الفشل؛ اللون نفسه يحمل دلالة المادة.</p>
+    </div>
+
+    <h2>حالتان جنبًا إلى جنب</h2>
+    <div class="media-pair">
+      <figure>
+        <div class="media">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 150'%3E%3Crect width='400' height='150' fill='%23e9e2d4'/%3E%3Ccircle cx='200' cy='75' r='42' fill='%237a3b12'/%3E%3Ccircle cx='200' cy='75' r='20' fill='%23f6f4ee'/%3E%3C/svg%3E" alt="شعار دائري نحاسي في منتصف خلفية رملية" width="400" height="150">
+        </div>
+        <figcaption>تحميل طبيعي (SVG مضمّن).</figcaption>
+      </figure>
+      <figure>
+        <div class="media">
+          <img src="assets/valve-diagram.png" alt="مخطط توضيحي لصمام الضغط: المقبض الأحمر أعلى اليمين، ومدخل السائل من اليسار، ومخرج الضغط من الأسفل" width="400" height="150" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+          <div class="fallback" hidden><b>تعذّر تحميل الصورة</b><span>مخطط صمام الضغط — البديل النصي معروض.</span></div>
+        </div>
+        <figcaption>فشل تحميل: البديل النصي يحل مكان الصورة دون قفز في التخطيط.</figcaption>
+      </figure>
+    </div>
+  </div>
+</main>
+<footer class="site"><div class="wrap">TAFi Design Skill v0.2.3 — المعرض البصري · <a href="index.html">نظرة عامة</a> · <a href="../visual-atlas/index.html">الأطلس المرئي</a></div></footer>
+<script>
+(function(){
+  var img=document.getElementById('missing-img'),fb=document.getElementById('fallback');
+  function showFallback(){img.hidden=true;fb.hidden=false;}
+  img.addEventListener('error',showFallback);
+  if(img.complete && img.naturalWidth===0){showFallback();}
+  window.TAFI_ASSET={failed:function(){return img.hidden&&!fb.hidden;}};
+})();
+</script>
+</body>
+</html>

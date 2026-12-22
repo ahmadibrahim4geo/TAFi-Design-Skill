@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محتوى طويل — المعرض البصري</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+.article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,32px);max-width:900px}
+.col{max-width:38em}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.5;overflow-wrap:anywhere}
+.article p{line-height:1.9;overflow-wrap:anywhere}
+.article h2{margin-top:22px;overflow-wrap:anywhere}
+.toc{background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+.toc ul{margin:6px 0 0;padding-inline-start:20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:12px 0 0}
+.kv dt{color:var(--ink-2)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.chip{display:inline-block;background:#f0ece2;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;color:#46515f;margin:0 0 8px}
+blockquote{margin:14px 0;padding:10px 14px;border-inline-start:4px solid #7a3b12;background:#f8f3ea;border-radius:8px;font-size:15px}
+</style>
+</head>
+<body data-example="showcase" data-page="long-content" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html"><i aria-hidden="true">ع</i> المعرض البصري</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html">نظرة عامة</a></li>
+    <li><a href="rtl-mixed.html">نص مختلط</a></li>
+    <li><a href="reduced-motion.html">تقليل الحركة</a></li>
+    <li><a href="missing-asset.html">أصل مفقود</a></li>
+    <li><a href="long-content.html" aria-current="page">محتوى طويل</a></li>
+    <li><a href="inner.html">صفحة داخلية</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <article class="article">
+    <span class="chip">محتوى طويل · عمود قراءة</span>
+    <h1>كيف نرتّب صفحةً عربيةً طويلةً عندما يكون العنوان أطول مما توقّعناه بكثير ويحتوي مصطلحًا لاتينيًا طويلًا مثل <span lang="en" dir="ltr">Internationalization-and-Localization-Guidelines</span>؟</h1>
+    <p>العناوين الطويلة ليست استثناءً نادرًا؛ تأتي من ترجمة أو اسم منتج أو سؤال مستخدم كامل. إذا ضبطنا التخطيط على العنوان القصير المثالي انكسر السطر أو خرج عن الشاشة على الهاتف. الحل ليس تصغير الخط حتى لا يُقرأ، بل ترك العنوان يلتف بارتفاع سطر مريح مع كسر الكلمات الطويلة عند الحاجة.</p>
+    <div class="toc" role="navigation" aria-labelledby="toc-h"><b id="toc-h">في هذا المقال</b>
+      <ul><li><a href="#s1">عرض عمود القراءة</a></li><li><a href="#s2">الكلمات والرموز بلا مسافات</a></li><li><a href="#s3">الجداول والبيانات الطويلة</a></li></ul>
+    </div>
+    <div class="col">
+      <h2 id="s1">عرض عمود القراءة</h2>
+      <p>في العربية تحتاج العين إلى مساحة رأسية أكبر قليلًا من اللاتينية لأن الحروف تتصل والنقاط تمتد فوق السطر وتحته. ارتفاع السطر بين 1.8 و1.9 مناسب للنص الطويل، وعرض العمود بين 38 و44 حرفًا لاتينيًا مكافئًا يجعل الانتقال إلى السطر التالي سهل التتبع. لا يعني ذلك أن كل الصفحة تُقيَّد بهذا العرض؛ العناوين والصور والجداول يمكن أن تتسع أكثر.</p>
+      <blockquote>جرّب قراءة خمس فقرات متتالية على هاتف بعرض 390 بكسل: إن احتجت إلى تتبع السطر بإصبعك فغالبًا المشكلة في العرض أو ارتفاع السطر أو كليهما.</blockquote>
+      <h2 id="s2">الكلمات والرموز بلا مسافات</h2>
+      <p>اسم ملف طويل أو رابط أو رمز برمجي بلا مسافات يمكن أن يوسّع الصفحة كلها على الهاتف. نستعمل <code>overflow-wrap: anywhere</code> على متن المقال، بينما تبقى الأكواد القصيرة معزولة اتجاهيًا. مثال رمز طويل: <code style="max-width:100%;white-space:normal">sha256:9f2c1d7e4b8a6c0f3e5d7a9b1c2e4f6081a3b5c7d9e0f2a4b6c8d0e2f4a6b8c0</code>.</p>
+      <p>أما الروابط فتبقى قابلة للنقر بمساحة كافية، ولا نستخدم <code>word-break: break-all</code> على العربية لأنه يفصل الحروف بلا داعٍ.</p>
+      <h2 id="s3">الجداول والبيانات الطويلة</h2>
+      <p>الخلية التي تحتوي جملة طويلة يجب أن تلتف داخل عمودها، والخلية الرقمية وحدها تُمنع من الالتفاف مع عزل اتجاهي. إذا زاد عدد الأعمدة عن أربعة على الهاتف فابدأ بسؤال: هل كل الأعمدة لازمة للقرار؟ إن كان الجواب نعم فاستخدم حاوية تمرير معلّمة أو بطاقات بديلة، وإن كان لا فأخفِ الأقل أهمية.</p>
+      <dl class="kv">
+        <dt>آخر مراجعة</dt><dd>20 ديسمبر 2026</dd>
+        <dt>المصدر</dt><dd>محتوى أصلي من إعداد فريق TAFi (author-original) — ليس مرجعًا لغويًا</dd>
+        <dt>حدود</dt><dd>القيم نقطة بداية تُضبط بالاختبار مع النص الفعلي، ولم تُختبر مع قراء حقيقيين في هذه البيئة</dd>
+      </dl>
+    </div>
+  </article>
+</main>
+<footer class="site"><div class="wrap">TAFi Design Skill v0.2.3 — المعرض البصري · <a href="index.html">نظرة عامة</a> · <a href="../visual-atlas/index.html">الأطلس المرئي</a></div></footer>
+</body>
+</html>

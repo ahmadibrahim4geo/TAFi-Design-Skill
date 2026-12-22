@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المألوف مقابل البديل — TAFi v0.2.3</title>
+<style>
+:root{--ink:#17212b;--ink-2:#4c5967;--line:#d6d2c8;--bg:#f5f3ee;--surface:#fff;--brand:#174e46;--brand-2:#0f3832;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:12px;top:-70px;background:#102b28;color:#fff;padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{top:10px}
+header.site{background:#102b28;color:#fff;border-bottom:4px solid #d7a545}
+.bar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:12px 0}
+.brand{font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.bar .v{margin-inline-start:auto;font-size:12.5px;color:#bdd3cf}
+main{padding:24px 0 48px}
+h1{font-size:clamp(25px,3.3vw,35px);line-height:1.35;margin:0 0 8px;font-weight:800}
+.lead{font-size:17px;color:#33414e;max-width:70ch;margin:0 0 8px}
+.note{font-size:13.5px;color:var(--ink-2);margin:0 0 18px}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px}
+nav.toc ul{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0}
+nav.toc a{color:var(--brand);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav.toc a:hover{text-decoration:underline}
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+.entry-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.entry-head h2{font-size:21px;margin:0;line-height:1.4}
+.tag{font-size:12px;font-weight:800;background:#102b28;color:#fff;border-radius:999px;padding:2px 10px;direction:ltr}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.opt{border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.opt.familiar{background:#faf8f3}
+.opt.alt{background:#eef6f4;border-color:#8fbdb3}
+.opt b{font-size:16px}
+.opt a{font-size:13px;font-weight:700;color:var(--brand);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.opt a:hover{text-decoration:underline}
+.kind{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.2px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;margin:0 0 12px}
+.facts dt{color:var(--ink-2)}.facts dd{margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+caption{text-align:start;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--ink-2);background:#faf9f6}
+th,td{padding:8px 11px;border-top:1px solid #ece8df;text-align:start;font-size:13.5px;vertical-align:top}
+thead th{background:#f3f1ea;font-size:12.5px;color:#394653;white-space:nowrap}
+.method{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.judgement{background:#fbf6ec;border:1px solid #ead9b6;border-radius:10px;padding:10px 13px;margin-bottom:10px;font-size:14px}
+.judgement p{margin:2px 0 0}
+.verdict{background:#eef6f4;border:1px solid #b5d3cc;border-radius:10px;padding:10px 13px;font-size:14px}
+.verdict p{margin:2px 0 0;color:#2c3c3a}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--ink-2);font-size:13px}
+footer a{color:var(--brand)}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.wrap{width:min(1040px,100% - 20px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-example="alternatives" data-version="0.2.3" data-entries="5" data-fingerprint="20973">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="../showcase/index.html">TAFi — المفاضلة بين المألوف والبديل</a>
+  <span class="v">v0.2.3 · تحديث 2026-12-20</span>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <h1>المألوف مقابل البديل: ما قِيس وما بقي حكمًا بصريًا</h1>
+  <p class="lead">خمسة قرارات تصميمية، لكل منها حل مألوف وبديل بمحتوى ثابت. الجداول تعرض ما يمكن قياسه فعليًا (ظهور، حالة، تمرير أفقي)، أما التكوين والجمال فمتروك لحكم بصري مصرّح بأنه ذاتي.</p>
+  <p class="note">المصدر: <code>examples/alternatives/matrix.json</code> — الصفحة مولّدة عبر <code>node scripts/dev/build-alternatives.mjs</code>. لا تُحرَّر يدويًا.</p>
+  <nav class="toc" aria-label="فهرس القرارات"><ul><li><a href="#ALT-01">ALT-01 — المدخل الأول لمتجر يبيع مصابيح LED</a></li><li><a href="#ALT-02">ALT-02 — تنقل موقع علمي ببانر معتمد</a></li><li><a href="#ALT-03">ALT-03 — أول ما تراه العين في لوحة الطلبات المتأخرة</a></li><li><a href="#ALT-04">ALT-04 — إظهار حالة التصفية في نتائج متجر</a></li><li><a href="#ALT-05">ALT-05 — شكل الإجراء في شاشة تأكيد موعد</a></li></ul></nav>
+  
+<article class="entry" id="ALT-01" data-entry="ALT-01">
+  <header class="entry-head">
+    <span class="tag">ALT-01</span>
+    <h2>المدخل الأول لمتجر يبيع مصابيح LED</h2>
+  </header>
+  <div class="pair">
+    <div class="opt familiar"><span class="kind">الحل المألوف</span><b>بطاقات منتجات بصرية + معاينة درجة اللون</b><a href="../two-lamps/store-a/index.html">المتجر أ — نور المنزل ←</a></div>
+    <div class="opt alt"><span class="kind">البديل</span><b>بحث برقم القطعة + جدول توافق + تحقق قبل الطلب</b><a href="../two-lamps/store-b/index.html">المتجر ب — الأنوار الصناعية ←</a></div>
+  </div>
+  <dl class="facts">
+    <dt>ما ثبت بين الطرفين</dt><dd>نفس المنتجات والأسعار التقريبية، لغة عربية RTL، بيانات اصطناعية ثابتة، لا دفع حقيقي.</dd>
+    <dt>أساس المحتوى</dt><dd>المستخدم يتغير: زائر يشتري لمبة لمنزله مقابل فني يطلب 20 وحدة بالجملة بعد التأكد من التوافق.</dd>
+  </dl>
+  <div class="tablewrap" role="region" aria-label="ما تم قياسه — ALT-01" tabindex="0">
+    <table>
+      <caption>ما تم قياسه (لا يشمل الحكم البصري)</caption>
+      <thead><tr><th scope="col">القياس</th><th scope="col">المألوف</th><th scope="col">البديل</th><th scope="col">الطريقة</th></tr></thead>
+      <tbody><tr><th scope="row">تبديل درجة الإضاءة يغيّر وصف المشهد والمنتج المقترح</th><td>يعمل (3 درجات: 2700K / 3000K / 4000K)</td><td>غير منطبق — المتجر ب لا يعرض مشهد غرفة</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">منع طلب قطعة غير متوافقة</th><td>غير منطبق</td><td>زر الطلب معطّل حتى نجاح التحقق؛ F-OUT-60 مع LX-4420 يُظهر عدم توافق</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">تمرير أفقي على 390px</th><td>0 بكسل</td><td>0 بكسل</td><td class="method">Playwright · tests/ui.test.mjs</td></tr></tbody>
+    </table>
+  </div>
+  <div class="judgement"><span class="kind">حكم بصري (ذاتي)</span><p>المتجر أ أكثر دفئًا بصريًا لأن المشهد والمنتجات يحملان القرار؛ المتجر ب أكثر كثافة معلوماتية ويبدو «أداة عمل». الحكم هنا ذاتي ومبني على فحص اللقطات.</p></div>
+  <div class="verdict"><b>القرار:</b> يُختار حسب الدور لا حسب المنتج: أ للزائر، ب للفني.<p>حتى لو بدت بطاقات المتجر أ أسهل لعميل عادي، فإن الفني الذي يعرف رقم القطعة يخسر وقتًا في تصفح لا يحتاجه؛ والقرار قابل للدفاع لأن ترتيب الصفحة يتبع ترتيب القرار.</p></div>
+</article>
+
+<article class="entry" id="ALT-02" data-entry="ALT-02">
+  <header class="entry-head">
+    <span class="tag">ALT-02</span>
+    <h2>تنقل موقع علمي ببانر معتمد</h2>
+  </header>
+  <div class="pair">
+    <div class="opt familiar"><span class="kind">الحل المألوف</span><b>فهرس حسب أبواب المحتوى</b><a href="../scientific-banner/index.html?nav=index">?nav=index — المياه الجوفية والآبار / التحلية / جودة المياه ←</a></div>
+    <div class="opt alt"><span class="kind">البديل</span><b>اختصارات حسب ما يريد الزائر إنجازه</b><a href="../scientific-banner/index.html?nav=shortcuts">?nav=shortcuts — أريد فهم المياه الجوفية / أريد مقارنة… ←</a></div>
+  </div>
+  <dl class="facts">
+    <dt>ما ثبت بين الطرفين</dt><dd>صورة البانر الأصلية، العنوان والوصف فوقها، الأدلة الثلاثة ومحتواها، المسافة أسفل البانر (32–40px).</dd>
+    <dt>أساس المحتوى</dt><dd>البانر أصل أصلي SVG محلي؛ الفراغ تحته مقصود وليس أصلًا مفقودًا، وتم فحص أبعاد الصورة والحاوية قبل تركه.</dd>
+  </dl>
+  <div class="tablewrap" role="region" aria-label="ما تم قياسه — ALT-02" tabindex="0">
+    <table>
+      <caption>ما تم قياسه (لا يشمل الحكم البصري)</caption>
+      <thead><tr><th scope="col">القياس</th><th scope="col">المألوف</th><th scope="col">البديل</th><th scope="col">الطريقة</th></tr></thead>
+      <tbody><tr><th scope="row">الوصول إلى دليل محدد من الصفحة الرئيسية</th><td>نقرة واحدة</td><td>نقرة واحدة</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">الوصول إلى دليل من صفحة فرعية</th><td>نقرة واحدة من التنقل</td><td>نقرة واحدة من التنقل</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">صورة البانر محمّلة بأبعاد صحيحة بعد تبديل النمط</th><td>نعم (naturalWidth &gt; 0)</td><td>نعم (naturalWidth &gt; 0)</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">نص الرابط يعكس سؤال الزائر</th><td>لأ — أسماء أبواب</td><td>نعم — جمل بصيغة «أريد…»</td><td class="method">مراجعة نصية</td></tr></tbody>
+    </table>
+  </div>
+  <div class="judgement"><span class="kind">حكم بصري (ذاتي)</span><p>الفهرس المختصر أقرب للباحث المتكرر، والاختصارات أوضح للزائر الجديد. البانر والصورة لا يتغيران في النمطين، والفرق محصور في نص الروابط وترتيبها.</p></div>
+  <div class="verdict"><b>القرار:</b> يبقى النمطان متاحين عبر ?nav= مع افتراضي «اختصارات المهمة» للزائر الجديد.<p>لم نستبدل الفهرس المألوف لأنه أنسب للمستخدم العائد؛ أضفنا نمطًا ثانيًا قابلًا للمقارنة بدل فرض بديل واحد.</p></div>
+</article>
+
+<article class="entry" id="ALT-03" data-entry="ALT-03">
+  <header class="entry-head">
+    <span class="tag">ALT-03</span>
+    <h2>أول ما تراه العين في لوحة الطلبات المتأخرة</h2>
+  </header>
+  <div class="pair">
+    <div class="opt familiar"><span class="kind">الحل المألوف</span><b>بطاقات مؤشرات ورسم دائري ثم جدول الطلبات</b><a href="../cases/C02/before.html">قبل — C02 ←</a></div>
+    <div class="opt alt"><span class="kind">البديل</span><b>جدول الطلبات القابل للتصرف أولًا ثم ملخص قابل للطيّ</b><a href="../cases/C02/after.html">بعد — C02 ←</a></div>
+  </div>
+  <dl class="facts">
+    <dt>ما ثبت بين الطرفين</dt><dd>نفس الطلبين 1042 و1039 ونفس الأرقام (128 طلبًا، 14 متأخرة، رضا 92٪) ونفس الإجراءات.</dd>
+    <dt>أساس المحتوى</dt><dd>المستخدم مشرف يعود يوميًا ليجد المتأخر ويتصرف فيه؛ الإجراء اليومي يجب أن يظهر دون تمرير.</dd>
+  </dl>
+  <div class="tablewrap" role="region" aria-label="ما تم قياسه — ALT-03" tabindex="0">
+    <table>
+      <caption>ما تم قياسه (لا يشمل الحكم البصري)</caption>
+      <thead><tr><th scope="col">القياس</th><th scope="col">المألوف</th><th scope="col">البديل</th><th scope="col">الطريقة</th></tr></thead>
+      <tbody><tr><th scope="row">ظهور زر «أعد الإرسال» للطلب 1042 داخل أول 900px على 1440×900</th><td>لا — يقع أسفل المؤشرات والرسم</td><td>نعم — ضمن الشاشة الأولى</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">بقاء الملخص التحليلي متاحًا</th><td>نعم</td><td>نعم داخل عنصر قابل للطيّ</td><td class="method">Playwright · tests/ui.test.mjs</td></tr></tbody>
+    </table>
+  </div>
+  <div class="judgement"><span class="kind">حكم بصري (ذاتي)</span><p>البديل أقل «جاذبية» للعرض التقديمي لكنه أوضح للمستخدم اليومي؛ الرسم في الأعلى يبدو كخلفية زخرفية لا تُقرأ.</p></div>
+  <div class="verdict"><b>القرار:</b> يُعتمد البديل للوحة عمل يومية؛ يبقى المألوف إذا كان المستخدم مديرًا يراقب الاتجاهات أسبوعيًا فقط.<p>الرقم 14 المتأخر لا يفيد إن لم يظهر الطلب المتأخر نفسه؛ نقل التحليل إلى الأسفل لا يحذف معلومة.</p></div>
+</article>
+
+<article class="entry" id="ALT-04" data-entry="ALT-04">
+  <header class="entry-head">
+    <span class="tag">ALT-04</span>
+    <h2>إظهار حالة التصفية في نتائج متجر</h2>
+  </header>
+  <div class="pair">
+    <div class="opt familiar"><span class="kind">الحل المألوف</span><b>لوحة مرشحات مغلقة وعدد نتائج فقط</b><a href="../cases/C15/before.html">قبل — C15 ←</a></div>
+    <div class="opt alt"><span class="kind">البديل</span><b>شرائح ظاهرة للمرشحات المطبقة مع إزالة فردية ومسح الكل</b><a href="../cases/C15/after.html">بعد — C15 ←</a></div>
+  </div>
+  <dl class="facts">
+    <dt>ما ثبت بين الطرفين</dt><dd>نفس المنتجات الثلاثة (365 / 545 / 690 ر.س) ونفس عدد النتائج المعروض.</dd>
+    <dt>أساس المحتوى</dt><dd>المستخدم يحتاج أن يعرف لماذا تظهر النتائج التي أمامه ويعدّلها دون فتح لوحة جانبية.</dd>
+  </dl>
+  <div class="tablewrap" role="region" aria-label="ما تم قياسه — ALT-04" tabindex="0">
+    <table>
+      <caption>ما تم قياسه (لا يشمل الحكم البصري)</caption>
+      <thead><tr><th scope="col">القياس</th><th scope="col">المألوف</th><th scope="col">البديل</th><th scope="col">الطريقة</th></tr></thead>
+      <tbody><tr><th scope="row">إزالة «القسم: إضاءة» تحدّث عدد الشرائح والنتائج</th><td>غير متاح — لا شرائح</td><td>نعم + تحديث query string</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">عدد النتائج يُعلن في منطقة حية</th><td>لا (نص ثابت)</td><td>نعم role=status aria-live=polite</td><td class="method">فحص DOM + axe</td></tr></tbody>
+    </table>
+  </div>
+  <div class="judgement"><span class="kind">حكم بصري (ذاتي)</span><p>الشرائح تضيف ازدحامًا بصريًا بسيطًا أعلى الشبكة لكنها تفسّر الفرق بين 7 نتائج والكتالوج الكامل.</p></div>
+  <div class="verdict"><b>القرار:</b> يُعتمد البديل عند وجود تصفية فعلية؛ لا داعي للشرائح إذا كان المعيار واحدًا أو النتائج قصيرة.<p>البديل يحوّل حالة خفية إلى حالة مرئية قابلة للتعديل بجزء واحد، والأثر يُعلن نصيًا لا بصريًا فقط.</p></div>
+</article>
+
+<article class="entry" id="ALT-05" data-entry="ALT-05">
+  <header class="entry-head">
+    <span class="tag">ALT-05</span>
+    <h2>شكل الإجراء في شاشة تأكيد موعد</h2>
+  </header>
+  <div class="pair">
+    <div class="opt familiar"><span class="kind">الحل المألوف</span><b>ثلاثة أزرار مصمتة بنفس الوزن</b><a href="../cases/C05/before.html">قبل — C05 ←</a></div>
+    <div class="opt alt"><span class="kind">البديل</span><b>إجراء أساسي واحد مصمت + بديل ثانوي بحدود واضحة</b><a href="../cases/C05/after.html">بعد — C05 ←</a></div>
+  </div>
+  <dl class="facts">
+    <dt>ما ثبت بين الطرفين</dt><dd>نفس الموعد والنص (الخميس 24 ديسمبر · 9:00–11:00 · حي النرجس) ونفس الخيارات المتاحة.</dd>
+    <dt>أساس المحتوى</dt><dd>شاشة نهاية مهمة: على المستخدم أن يعرف أي زر ينهي الحجز.</dd>
+  </dl>
+  <div class="tablewrap" role="region" aria-label="ما تم قياسه — ALT-05" tabindex="0">
+    <table>
+      <caption>ما تم قياسه (لا يشمل الحكم البصري)</caption>
+      <thead><tr><th scope="col">القياس</th><th scope="col">المألوف</th><th scope="col">البديل</th><th scope="col">الطريقة</th></tr></thead>
+      <tbody><tr><th scope="row">عدد الأزرار المصمتة البارزة في شاشة التأكيد</th><td>3</td><td>1</td><td class="method">Playwright · tests/ui.test.mjs</td></tr><tr><th scope="row">نقرة واحدة على الإجراء الأساسي تعرض رسالة نجاح</th><td>غير محدد — أي زر؟</td><td>نعم role=status</td><td class="method">Playwright · tests/ui.test.mjs</td></tr></tbody>
+    </table>
+  </div>
+  <div class="judgement"><span class="kind">حكم بصري (ذاتي)</span><p>الزر الواحد يجعل نهاية المسار واضحة؛ الأزرار الثلاثة المتساوية تبدو خطأً في النظام اللوني أكثر من كونها خيارات.</p></div>
+  <div class="verdict"><b>القرار:</b> يُعتمد البديل لشاشات نهاية المهمة؛ لا يُطبّق على أشرطة الأدوات متعددة الإجراءات المتكافئة.<p>حتى لو فضّل صاحب مشروع ألوانًا أكثر، فإن تعدد الأزرار المصمتة بنفس الوزن يخفي الإجراء الذي ينهي المهمة.</p></div>
+</article>
+</main>
+<footer><div class="wrap">TAFi Design Skill v0.2.3 — نموذج مقارنة محلي · <a href="../two-lamps/README.md">المتجران</a> · <a href="../showcase/index.html">المعرض البصري</a> · <a href="../../SKILL.md">SKILL.md</a></div></footer>
+</body>
+</html>

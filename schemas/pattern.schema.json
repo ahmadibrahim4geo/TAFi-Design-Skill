@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tafi.local/schemas/pattern.schema.json",
+  "title": "TAFi Visual Knowledge Card",
+  "type": "object",
+  "required": ["id", "axis", "title_ar", "title_en", "synonyms", "principle", "use_characteristics", "selection_conditions", "alternatives", "implementation", "example", "evidence", "source_ids"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^axis[1-8]-[a-z0-9-]+$"},
+    "axis": {"type": "integer", "minimum": 1, "maximum": 8},
+    "axis_ar": {"type": "string"},
+    "title_ar": {"type": "string", "minLength": 3},
+    "title_en": {"type": "string", "minLength": 3},
+    "synonyms": {"type": "array", "items": {"type": "string"}},
+    "principle": {"type": "string", "minLength": 20},
+    "use_characteristics": {
+      "type": "object",
+      "required": ["actions", "content", "density", "frequency", "devices"],
+      "properties": {
+        "actions": {"type": "array", "items": {"type": "string"}},
+        "content": {"type": "array", "items": {"type": "string"}},
+        "density": {"type": "array", "items": {"enum": ["low", "medium", "high", "any"]}},
+        "frequency": {"type": "array", "items": {"enum": ["once", "occasional", "frequent", "any"]}},
+        "devices": {"type": "array", "items": {"enum": ["desktop", "laptop-short", "tablet", "mobile", "any"]}}
+      }
+    },
+    "selection_conditions": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+    "cautions": {"type": "array", "items": {"type": "string"}},
+    "alternatives": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "when"], "properties": {"name": {"type": "string"}, "when": {"type": "string"}}}},
+    "implementation": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+    "example": {
+      "type": "object",
+      "required": ["content", "changed_factor", "preview_html", "counter_html", "note"],
+      "properties": {
+        "content": {"type": "string"},
+        "changed_factor": {"type": "string"},
+        "preview_html": {"type": "string", "minLength": 50},
+        "counter_html": {"type": "string", "minLength": 50},
+        "note": {"type": "string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["behavioral", "visual", "checked_on"],
+      "properties": {
+        "behavioral": {"type": "string"},
+        "visual": {"type": "string"},
+        "checked_on": {"type": "string"}
+      }
+    },
+    "source_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "tags": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

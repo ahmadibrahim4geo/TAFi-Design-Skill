@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C15 — بعد — مرشحات مطبقة بلا ملخص ظاهر في نتائج البحث</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","IBM Plex Sans Arabic",sans-serif;background:#f6f4ef;color:#17202b;line-height:1.7;font-size:15px;padding:18px}
+h1,h2,h3,p,figure{margin-top:0}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+button,input{font:inherit}
+.tafi-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1040px;margin:0 auto 14px;font-size:12.5px;color:#46515f}
+.tafi-bar b{background:#17202b;color:#fff;padding:2px 10px;border-radius:999px}
+.tafi-bar .bad{border:1px solid #d8a49e;color:#8a1c13;background:#fdf1ef;padding:1px 8px;border-radius:6px}
+.tafi-bar .good{border:1px solid #8ebfa6;color:#0c5a3c;background:#eef7f1;padding:1px 8px;border-radius:6px}
+.tafi-frame{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #d8d3c7;border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+h2{margin:0;font-size:19px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.muted{color:#5b6675;font-size:12.5px}.btn{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid #9aa5b1;background:#fff;font-weight:700;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.card{border:1px solid #d6dce3;border-radius:10px;padding:12px}.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.chip{min-height:38px;border:1px solid #6f7b88;background:#f2f4f7;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}.clear{background:none;border:0;text-decoration:underline;color:#1f5fbf;min-height:38px;cursor:pointer;font:inherit}.card b{display:block}</style>
+</head>
+<body data-case="C15" data-phase="after" data-version="0.2.2">
+<div class="tafi-bar"><b>TAFi C15</b><span class="good">بعد الإصلاح</span><span>مثال أصلي محلي — بيانات اصطناعية</span></div>
+<main class="tafi-frame"><div class="wrap"><div class="row"><h2>نتائج البحث</h2><span class="muted" id="count" role="status" aria-live="polite">7 نتائج</span></div><div class="chips" id="chips"><button class="chip" type="button" data-cat="إضاءة">القسم: إضاءة <span aria-hidden="true">✕</span></button><button class="chip" type="button" data-cat="سعر">السعر: حتى 500 ر.س <span aria-hidden="true">✕</span></button><button class="chip" type="button" data-cat="توفر">متوفر <span aria-hidden="true">✕</span></button><button class="clear" type="button" id="clear">مسح الكل</button></div><div class="grid" id="grid"></div></div></main>
+<script>const all=[{n:'مصباح طاولة نحاسي',p:365},{n:'مصباح أرضي خشبي',p:545},{n:'مصباح معلّق زجاج',p:690}];const chips=document.getElementById('chips'),grid=document.getElementById('grid'),count=document.getElementById('count');let budget=500;function render(){const active=[...chips.querySelectorAll('.chip')];const max=chips.querySelector('[data-cat="سعر"]')?budget:Infinity;const items=all.filter(i=>i.p<=max);grid.innerHTML=items.map(i=>'<div class="card"><b>'+i.n+'</b><span class="muted">'+i.p+' ر.س</span></div>').join('')||'<p class="muted">لا نتائج.</p>';count.textContent=items.length+' نتائج';const p=new URLSearchParams(location.search);p.set('filters',active.map(c=>c.dataset.cat).join(','));history.replaceState(null,'','?'+p.toString());}chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){c.remove();render();}if(e.target.id==='clear'){chips.querySelectorAll('.chip').forEach(x=>x.remove());render();}});render();</script>
+</body>
+</html>

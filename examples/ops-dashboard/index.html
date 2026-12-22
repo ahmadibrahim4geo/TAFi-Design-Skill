@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلبات متأخرة — لوحة عمليات متجر «مدد» (تجريبي)</title>
+<style>
+:root{--ink:#16202a;--ink-2:#4b5765;--line:#d5dae0;--line-strong:#8792a0;--bg:#eef1f4;--surface:#fff;--brand:#153e75;--brand-2:#0e2c55;--ok:#125c38;--ok-bg:#e7f3ec;--warn:#6a4300;--warn-bg:#fdf1d6;--err:#8a1c13;--err-bg:#fdecea;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.65;font-size:15.5px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:12px;top:-70px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:10px}
+.wrap{width:calc(100% - 32px);margin-inline:auto}
+header.site{background:#102a4c;color:#fff;border-bottom:4px solid #e0a53a}
+.bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:7px;background:#e0a53a;color:#102a4c;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.who{margin-inline-start:auto;font-size:12.5px;color:#c9d6e6;border:1px solid #4c6587;border-radius:999px;padding:2px 11px}
+main{padding:18px 0 44px}
+.topline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+h1{font-size:clamp(23px,2.8vw,31px);line-height:1.35;margin:0;font-weight:800}
+.sub{color:var(--ink-2);font-size:13.5px;margin:2px 0 0}
+.fresh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fresh .stamp{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:9px;border:1.5px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer;font-size:14px;text-decoration:none}
+.btn:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line-strong)}.btn.sec:hover{background:#eef1f4}
+.btn.small{min-height:40px;padding:4px 12px;font-size:13px}
+.btn:disabled{background:#c4ccd6;border-color:#c4ccd6;color:#5d6976;cursor:not-allowed}
+.alert{border-radius:10px;padding:10px 13px;font-size:14px;border:1px solid;font-weight:600;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.alert[hidden]{display:none}
+.alert.stale{background:var(--warn-bg);border-color:#e2c283;color:var(--warn)}
+.alert.err{background:var(--err-bg);border-color:#e3aaa4;color:var(--err)}
+.alert.ok{background:var(--ok-bg);border-color:#a9d4b9;color:var(--ok)}
+.stale-dot{width:9px;height:9px;border-radius:50%;background:#b7791f;display:inline-block;flex:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{min-height:42px;padding:5px 13px;border-radius:999px;border:1.5px solid var(--line-strong);background:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.fchip .c{background:#e9edf1;border-radius:999px;padding:0 7px;font-size:12px;min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.fchip[aria-pressed="true"] .c{background:rgba(255,255,255,.2)}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.search input{min-height:40px;padding:6px 11px;border:1.5px solid var(--line-strong);border-radius:9px;font:inherit;width:190px;background:#fff}
+.search label{font-size:13px;color:var(--ink-2);font-weight:700}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+caption{text-align:start;padding:11px 14px;font-weight:700;color:#35414d;font-size:13.5px;border-bottom:1px solid var(--line);background:#fafbfc}
+th,td{padding:10px 12px;border-top:1px solid #e9edf1;text-align:start;vertical-align:middle}
+thead th{background:#f3f5f8;color:#3a4653;font-size:12.5px;white-space:nowrap}
+tbody tr:first-child th,tbody tr:first-child td{border-top:0}
+tbody tr.is-new{background:#f3f8ff}
+tbody tr.is-done{display:none}
+th.oid{font-family:Consolas,ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;font-weight:700;text-align:right;white-space:nowrap}
+.n{direction:ltr;unicode-bidi:isolate;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid;white-space:nowrap}
+.badge.stalled{background:var(--err-bg);border-color:#e3aaa4;color:var(--err)}
+.badge.supplier{background:var(--warn-bg);border-color:#e2c283;color:var(--warn)}
+.badge.decision{background:#eef1f8;border-color:#b9c3da;color:#27395e}
+.badge.mine{background:var(--ok-bg);border-color:#a9d4b9;color:var(--ok)}
+.assignee{font-size:13.5px;color:var(--ink-2)}.assignee.me{color:var(--ok);font-weight:700}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:26px;text-align:center;color:var(--ink-2)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:3px}
+.skeleton{padding:14px;display:grid;gap:10px}
+.skeleton[hidden]{display:none}
+.skeleton i{display:block;height:40px;border-radius:8px;background:linear-gradient(90deg,#eef1f4 25%,#e2e7ec 50%,#eef1f4 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 2px 0;font-size:13.5px;color:var(--ink-2)}
+.summary b{color:var(--ink)}
+.toast{position:sticky;bottom:12px;margin-top:12px;background:var(--ink);color:#fff;border-radius:11px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;box-shadow:0 6px 18px rgba(10,16,24,.22)}
+.toast[hidden]{display:none}
+.toast .btn{background:#fff;color:var(--ink);border-color:#fff}
+.hint{font-size:13px;color:var(--ink-2);margin:10px 2px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){.search{margin-inline-start:0;width:100%}.search input{flex:1;width:auto}.wrap{width:calc(100% - 18px)}.btn,.btn.small,.fchip,.search input{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-example="ops-dashboard" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="#main"><i aria-hidden="true">م</i> مدد — لوحة العمليات</a>
+  <span class="who">دور: مشرف المتجر · بيانات اصطناعية</span>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <div class="topline">
+    <div>
+      <h1>طلبات متأخرة تحتاج إجراءً</h1>
+      <p class="sub">مرتبة بالأطول تأخرًا أولًا. أسند الطلب لنفسك أو علّمه كمُعالج.</p>
+    </div>
+    <div class="fresh">
+      <span class="stamp" id="stamp">آخر تحديث: 10:42</span>
+      <button class="btn sec small" type="button" id="refresh">حدّث البيانات</button>
+    </div>
+  </div>
+
+  <div class="alert stale" id="stale-banner" role="status" hidden>
+    <span><span class="stale-dot" aria-hidden="true"></span> البيانات قد تكون قديمة: تعذّر التحديث الأخير. آخر تحديث ناجح كان الساعة <b id="stale-time">10:42</b>.</span>
+    <button class="btn sec small" type="button" id="stale-refresh">أعد المحاولة</button>
+  </div>
+  <div class="alert err" id="error-banner" role="alert" hidden>
+    <span id="error-text">تعذّر تحميل الطلبات.</span>
+    <button class="btn sec small" type="button" id="retry">إعادة المحاولة</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="تصفية الطلبات حسب الحالة">
+      <button class="fchip" type="button" data-filter="all" aria-pressed="true">الكل <span class="c" data-count="all">0</span></button>
+      <button class="fchip" type="button" data-filter="stalled" aria-pressed="false">متوقف <span class="c" data-count="stalled">0</span></button>
+      <button class="fchip" type="button" data-filter="supplier" aria-pressed="false">بانتظار المورد <span class="c" data-count="supplier">0</span></button>
+      <button class="fchip" type="button" data-filter="decision" aria-pressed="false">يحتاج قرارًا <span class="c" data-count="decision">0</span></button>
+    </div>
+    <div class="search">
+      <label for="q">بحث برقم الطلب أو العميل</label>
+      <input id="q" type="search" autocomplete="off" placeholder="مثال: 1042 أو نورة">
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="scroll" role="region" aria-label="جدول الطلبات المتأخرة — قابل للتمرير أفقيًا" tabindex="0">
+      <table id="orders-table">
+        <caption>الطلبات المتأخرة — اضغط «أسنده إليّ» لتصبح مسؤولًا عنه، أو «تم الحل» لإغلاقه</caption>
+        <thead>
+          <tr>
+            <th scope="col">الطلب</th>
+            <th scope="col">العميل</th>
+            <th scope="col">التأخير</th>
+            <th scope="col">الحالة</th>
+            <th scope="col">المسؤول</th>
+            <th scope="col">الإجراء</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <noscript>
+      <div class="alert err" role="alert" style="margin:12px 0 0">
+        <span>تحتاج هذه اللوحة إلى تشغيل JavaScript لتحميل الطلبات من المصدر المحلي الوهمي. لم يُرسل أي شيء إلى خادم.</span>
+      </div>
+    </noscript>
+    <div class="skeleton" id="skeleton" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="empty" id="empty" hidden>
+      <b id="empty-title">لا توجد طلبات مطابقة</b>
+      <span id="empty-text">جرّب مسح البحث أو اختيار «الكل» لعرض الطلبات المتأخرة.</span>
+      <div style="margin-top:10px"><button class="btn sec small" type="button" id="empty-reset">امسح البحث والتصفية</button></div>
+    </div>
+  </div>
+
+  <div class="summary" aria-live="polite" id="summary">
+    <span>ظاهر الآن: <b id="shown-count">0</b> من <b id="total-count">0</b></span>
+    <span>أطول تأخر: <b id="oldest">—</b></span>
+    <span>بانتظار إسناد: <b id="unassigned">0</b></span>
+  </div>
+  <p class="hint">اختصار: اضغط <kbd>/</kbd> للانتقال إلى البحث. عند فتح الصفحة تُحمَّل البيانات من مصدر محلي وهمي، وأي فشل يظهر مع زر إعادة محاولة.</p>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button class="btn small" type="button" id="undo">تراجع</button>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  var LABEL={stalled:'✕ متوقف',supplier:'! بانتظار المورد',decision:'؟ يحتاج قرارًا'};
+
+  // Synthetic fixture data: no customer data.
+  var SEED=[
+    {id:'1042',customer:'نورة العتيبي',delay:6,delayText:'6 أيام',status:'stalled',assignee:null,note:'دفعة معلّقة منذ 14 ديسمبر'},
+    {id:'1039',customer:'سلمان الحربي',delay:4,delayText:'4 أيام',status:'supplier',assignee:'ريم (المشتريات)',note:'المورد وعد بالشحن يوم 22 ديسمبر'},
+    {id:'1036',customer:'عبدالله القحطاني',delay:3,delayText:'3 أيام',status:'decision',assignee:null,note:'العميل يطلب استبدال اللون'},
+    {id:'1031',customer:'هدى الزهراني',delay:2,delayText:'يومان',status:'stalled',assignee:null,note:'بيانات العنوان ناقصة'},
+    {id:'1027',customer:'فهد الدوسري',delay:1,delayText:'يوم واحد',status:'supplier',assignee:'خالد (المستودع)',note:'بانتظار تأكيد موعد الاستلام'}
+  ];
+
+  var state={filter:'all',query:'',rows:[],loaded:false,busy:false,lastOk:'10:42',stale:false,lastAction:null};
+  var sim=new URLSearchParams(location.search).get('sim')||'';
+  var firstLoadFail=(sim==='error');
+  var staleOnce=(sim==='stale');
+  var slowFirst=(sim==='slow');
+  var forceEmpty=(sim==='empty');
+
+  var rowsEl=$('#rows'),tableWrap=$('.table-wrap'),skeleton=$('#skeleton'),empty=$('#empty'),errorBanner=$('#error-banner'),staleBanner=$('#stale-banner');
+
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+
+  function rowMatches(r){
+    if(r.resolved) return false;
+    if(state.filter!=='all' && r.status!==state.filter) return false;
+    var q=state.query.trim().toLowerCase();
+    if(!q) return true;
+    return (r.id+' '+r.customer).toLowerCase().indexOf(q)!==-1;
+  }
+  function visibleRows(){return state.rows.filter(rowMatches);}
+  function openRows(){return state.rows.filter(function(r){return !r.resolved;});}
+
+  function announce(msg){$('#toast-text').textContent=msg;show($('#toast'),true);}
+
+  function render(){
+    if(!state.loaded){rowsEl.innerHTML='';return;}
+    var list=visibleRows();
+    rowsEl.innerHTML='';
+    list.forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.dataset.id=r.id;if(r.flash)tr.className='is-new';
+      var th=document.createElement('th');th.scope='row';th.className='oid';th.textContent='#'+r.id;
+      var tdC=document.createElement('td');tdC.textContent=r.customer;
+      var tdD=document.createElement('td');tdD.className='n';tdD.textContent=r.delayText;
+      var tdS=document.createElement('td');var b=document.createElement('span');b.className='badge '+r.status;b.textContent=LABEL[r.status];tdS.appendChild(b);
+      var tdA=document.createElement('td');tdA.className='assignee'+(r.assignee==='أنت'?' me':'');tdA.textContent=r.assignee||'غير مُسند';
+      var tdX=document.createElement('td');var box=document.createElement('div');box.className='row-actions';
+      if(r.assignee!=='أنت'){
+        var ab=document.createElement('button');ab.type='button';ab.className='btn small';ab.dataset.act='assign';ab.dataset.id=r.id;
+        ab.textContent=r.assignee?'أسنده إليّ':'أسنده إليّ';
+        ab.setAttribute('aria-label','أسند الطلب '+r.id+' إليّ');box.appendChild(ab);
+      }else{
+        var ub=document.createElement('button');ub.type='button';ub.className='btn sec small';ub.dataset.act='unassign';ub.dataset.id=r.id;
+        ub.textContent='إلغاء الإسناد';ub.setAttribute('aria-label','إلغاء إسناد الطلب '+r.id);box.appendChild(ub);
+      }
+      var db=document.createElement('button');db.type='button';db.className='btn sec small';db.dataset.act='resolve';db.dataset.id=r.id;
+      db.textContent='تم الحل';db.setAttribute('aria-label','علّم الطلب '+r.id+' كمُعالج');box.appendChild(db);
+      tdX.appendChild(box);tr.append(th,tdC,tdD,tdS,tdA,tdX);rowsEl.appendChild(tr);
+    });
+
+    var open=openRows();
+    var counts={all:open.length,stalled:0,supplier:0,decision:0};
+    open.forEach(function(r){counts[r.status]++;});
+    $$('.fchip').forEach(function(c){
+      var k=c.dataset.filter;c.setAttribute('aria-pressed',k===state.filter?'true':'false');
+      $('[data-count="'+k+'"]',c).textContent=counts[k];
+    });
+    var isEmpty=!list.length;
+    show(empty,isEmpty);show(tableWrap.querySelector('.scroll'),!isEmpty);show(skeleton,false);
+    if(isEmpty){
+      if(!open.length && !state.query.trim() && state.filter==='all'){
+        $('#empty-title').textContent='لا توجد طلبات متأخرة الآن';
+        $('#empty-text').textContent='كل الطلبات عُولجت. عد لاحقًا أو اضغط «حدّث البيانات» للتحقق.';
+      }else if(!open.length && state.filter!=='all' && !state.query.trim()){
+        $('#empty-title').textContent='لا توجد طلبات في هذه الحالة';
+        $('#empty-text').textContent='جرّب «الكل» لرؤية بقية الطلبات المتأخرة.';
+      }else{
+        $('#empty-title').textContent='لا توجد طلبات مطابقة';
+        $('#empty-text').textContent='جرّب مسح البحث أو اختيار «الكل» لعرض الطلبات المتأخرة.';
+      }
+    }
+    $('#shown-count').textContent=list.length;
+    $('#total-count').textContent=open.length;
+    var oldest=open.slice().sort(function(a,b){return b.delay-a.delay;})[0];
+    $('#oldest').textContent=oldest?(oldest.delayText+' (#'+oldest.id+')'):'—';
+    $('#unassigned').textContent=open.filter(function(r){return !r.assignee;}).length;
+    $('#stamp').textContent='آخر تحديث: '+state.lastOk;
+    $('#stale-time').textContent=state.lastOk;
+    show(staleBanner,state.stale && !firstLoadFail);
+  }
+
+  function show(el,on){if(el)el.hidden=!on;}
+
+  function load(opts){
+    opts=opts||{};
+    if(state.busy) return; // ignore repeated clicks while loading
+    state.busy=true;
+    var isSimError = opts.fromRetry ? false : (firstLoadFail && !opts.afterFail) || (staleOnce && state.loaded);
+    if(isSimError && staleOnce){staleOnce=false;}
+    var delay = slowFirst && !opts.fast ? 1100 : 380;
+    show(errorBanner,false);
+    if(!state.loaded){show(tableWrap.querySelector('.scroll'),false);show(empty,false);show(skeleton,true);}
+    else{$('#refresh').disabled=true;$('#stale-refresh').disabled=true;}
+    setTimeout(function(){
+      state.busy=false;$('#refresh').disabled=false;$('#stale-refresh').disabled=false;
+      if(isSimError){
+        firstLoadFail=false; // a retry succeeds on the next attempt
+        show(skeleton,false);
+        if(state.loaded){
+          state.stale=true;render();
+          $('#error-text').textContent='تعذّر تحديث الطلبات. البيانات المعروضة من آخر تحديث ناجح.';
+          show(errorBanner,true);
+        }else{
+          show(errorBanner,true);
+          $('#error-text').textContent='تعذّر الاتصال بمصدر الطلبات (محاكاة فشل). لم نعرض بيانات قديمة كأنها حديثة.';
+        }
+        return;
+      }
+      if(!state.loaded){
+        state.rows = forceEmpty ? [] : clone(SEED);
+        state.loaded=true;
+      }
+      state.stale=false;
+      state.lastOk=opts.afterFail?'10:48':'10:45';
+      render();
+      if(!opts.silent)announce(opts.afterFail?'تم تحديث البيانات بعد إعادة المحاولة.':'تم تحديث البيانات. آخر تحديث '+state.lastOk+'.');
+    },delay);
+  }
+
+  function findRow(id){return state.rows.filter(function(r){return r.id===id;})[0];}
+
+  rowsEl.addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-act]');if(!btn)return;
+    var r=findRow(btn.dataset.id);if(!r)return;
+    var act=btn.dataset.act;
+    if(act==='assign'){
+      state.lastAction={type:'assign',id:r.id,prevAssignee:r.assignee,prevStatus:r.status};
+      r.assignee='أنت';r.flash=true;
+      render();announce('أُسند الطلب #'+r.id+' إليك. يمكنك الآن متابعته.');
+      var next=rowsEl.querySelector('tr[data-id="'+r.id+'"] button[data-act="unassign"]');
+      if(next)next.focus();
+    }else if(act==='unassign'){
+      var prev=state.lastAction&&state.lastAction.type==='assign'&&state.lastAction.id===r.id?state.lastAction.prevAssignee:null;
+      r.assignee=prev;render();
+      announce('أُلغي إسناد الطلب #'+r.id+'.');
+      var again=rowsEl.querySelector('tr[data-id="'+r.id+'"] button[data-act="assign"]');if(again)again.focus();
+    }else if(act==='resolve'){
+      r.resolved=true;
+      state.lastAction={type:'resolve',id:r.id};
+      render();announce('عُلّم الطلب #'+r.id+' كمُعالج وأُخفي من القائمة. لديك تراجع.');
+      var nextFocus=rowsEl.querySelector('button')||$('#empty-reset');if(nextFocus)nextFocus.focus();
+    }
+  });
+
+  $$('.fchip').forEach(function(c){
+    c.addEventListener('click',function(){state.filter=c.dataset.filter;render();});
+  });
+  $('#q').addEventListener('input',function(){state.query=this.value;render();});
+  $('#empty-reset').addEventListener('click',function(){
+    state.query='';$('#q').value='';state.filter='all';
+    if(sim==='empty' && state.loaded && !state.rows.length){state.rows=clone(SEED);}
+    render();$('#q').focus();
+  });
+
+  $('#refresh').addEventListener('click',function(){load({});});
+  $('#retry').addEventListener('click',function(){show(errorBanner,false);load({fromRetry:true,afterFail:true,fast:true});});
+  $('#stale-refresh').addEventListener('click',function(){hideStaleAndReload();});
+  function hideStaleAndReload(){state.stale=false;show(staleBanner,false);load({fromRetry:true,afterFail:true,fast:true});}
+
+  $('#undo').addEventListener('click',function(){
+    var a=state.lastAction;if(!a){show($('#toast'),false);return;}
+    var r=findRow(a.id);
+    if(a.type==='resolve'&&r){r.resolved=false;render();announce('أُعيد الطلب #'+r.id+' إلى القائمة.');}
+    else if(a.type==='assign'&&r){r.assignee=a.prevAssignee;render();announce('أُلغي إسناد الطلب #'+r.id+'.');}
+    state.lastAction=null;show($('#toast'),false);
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/' && document.activeElement!==$('#q') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){
+      e.preventDefault();$('#q').focus();
+    }
+    if(e.key==='Escape' && document.activeElement===$('#q')){if($('#q').value){$('#q').value='';state.query='';render();}}
+  });
+
+  load({silent:true});
+  window.TAFI_OPS={state:state};
+})();
+</script>
+</body>
+</html>

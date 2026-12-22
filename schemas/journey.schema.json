@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tafi.local/schemas/journey.schema.json",
+  "title": "TAFi Journey Decision Card",
+  "type": "object",
+  "required": ["id", "mode", "context", "actor", "entry", "goal", "actions", "evidence", "constraints", "preserve", "unknowns", "failure", "recovery", "success"],
+  "properties": {
+    "id": {"type": "string", "minLength": 3},
+    "mode": {"type": "string", "enum": ["critique", "proposal", "touch", "build", "redesign"]},
+    "context": {"type": "string", "minLength": 2, "description": "Open free-text field; never restricted to a closed industry list"},
+    "actor": {"type": "string", "minLength": 2},
+    "entry": {"type": "string", "minLength": 2},
+    "goal": {"type": "string", "minLength": 3},
+    "actions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}, "description": "Open action verbs; new verbs are accepted"},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}},
+    "constraints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "preserve": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "unknowns": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "failure": {"type": "string", "minLength": 3},
+    "recovery": {"type": "string", "minLength": 3},
+    "success": {"type": "string", "minLength": 3, "description": "Observable result; card is rejected when missing"},
+    "tags": {"type": "array", "items": {"type": "string"}, "description": "Optional suggested search tags, never required to match a closed vocabulary"}
+  },
+  "additionalProperties": true
+}

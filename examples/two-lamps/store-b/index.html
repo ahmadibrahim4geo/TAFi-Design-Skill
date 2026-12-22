@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأنوار الصناعية — تحقق من التوافق واطلب بالكمية</title>
+<style>
+:root{--ink:#17202b;--ink-2:#4d5a69;--line:#d5dbe2;--line-strong:#8794a3;--bg:#f2f4f6;--surface:#fff;--brand:#123f73;--brand-2:#0d2f57;--ok:#14603a;--ok-bg:#e8f4ec;--warn:#7a4a00;--warn-bg:#fdf1da;--err:#8a1c13;--err-bg:#fdeceb;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.65;font-size:15.5px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:12px;top:-70px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:9}.skip:focus{top:10px}
+.wrap{width:calc(100% - 32px);margin-inline:auto}
+header{background:var(--brand);color:#fff;border-bottom:4px solid #f0b449}.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 0}
+.brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}.brand svg{width:30px;height:30px}
+.context{margin-inline-start:auto;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px}
+main{padding:20px 0 44px}
+.crumb{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+h1{font-size:clamp(23px,2.8vw,31px);margin:0 0 6px;font-weight:800;line-height:1.35}
+h2{font-size:20px;margin:0 0 8px;font-weight:800}h3{font-size:16.5px;margin:0 0 6px}
+.lead{color:#34404e;margin:0 0 14px;max-width:74ch}
+.lookup{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(20,24,32,.05)}
+.lookup-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+label{font-size:13px;font-weight:700;color:var(--ink-2)}
+input,select,textarea{font:inherit;min-height:46px;padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+input[dir="ltr"]{text-align:left;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.hint{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 18px;border-radius:9px;border:1.5px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brand-2);border-color:var(--brand-2)}.btn.sec{background:#fff;color:var(--ink);border-color:var(--line-strong)}.btn.sec:hover{background:#eef1f4}.btn:disabled{background:#c3ccd6;border-color:#c3ccd6;color:#5a6673;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start;margin-top:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.panel[hidden]{display:none}
+.part-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.part-code{font-family:Consolas,ui-monospace,monospace;font-weight:700;direction:ltr;unicode-bidi:isolate;background:#eef1f4;padding:1px 7px;border-radius:5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.fact{border:1px solid var(--line);border-radius:9px;padding:9px 11px}.fact span{display:block;font-size:12px;color:var(--ink-2)}.fact b{font-size:16px;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:440px}
+caption{text-align:start;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+th,td{padding:8px 11px;border-top:1px solid #e8ecf0;text-align:start;font-size:13.5px}
+thead th{background:#f3f5f8;color:#3c4855;font-size:12.5px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+.tag.ok{background:var(--ok-bg);border-color:#a9d4b9;color:var(--ok)}.tag.no{background:var(--err-bg);border-color:#e3aaa4;color:var(--err)}
+.order{display:grid;gap:10px}
+.qty{display:flex;align-items:center;gap:0}.qty button{min-width:46px;min-height:46px;border:1.5px solid var(--line-strong);background:#fff;font-size:20px;font-weight:800;cursor:pointer}.qty button:first-child{border-radius:0 9px 9px 0}.qty button:last-child{border-radius:9px 0 0 9px}.qty input{width:78px;text-align:center;border-radius:0;border-inline:0;direction:ltr;font-weight:700}
+.msg{border-radius:9px;padding:10px 12px;font-size:13.5px;font-weight:600;border:1px solid}
+.msg.ok{background:var(--ok-bg);border-color:#a9d4b9;color:var(--ok)}.msg.warn{background:var(--warn-bg);border-color:#e4c58c;color:var(--warn)}.msg.err{background:var(--err-bg);border-color:#e3aaa4;color:var(--err)}
+.status{min-height:24px;font-weight:700;color:var(--ok);margin:8px 0 0;font-size:14px}
+.note-box{background:#eef4fb;border:1px solid #b9cfe8;border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;font-size:14px}
+.steps .n{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;margin-top:2px}
+.examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{min-height:44px;padding:4px 11px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;direction:ltr;font-family:Consolas,monospace}
+footer{border-top:1px solid var(--line);background:#e8ecf0;color:var(--ink-2);padding:18px 0;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.lookup-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-example="two-lamps-store-b" data-version="0.2.3">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0b2a4e"/><path d="M10 26l10-14 10 14" fill="none" stroke="#f0b449" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="27" r="3" fill="#fff"/></svg> الأنوار الصناعية</div>
+    <span class="context">شاشة الفني · طلب صيانة بالجملة</span>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="crumb">الطلبات › طلب قطع غيار › التحقق من التوافق</p>
+  <h1>تحقّق من توافق القطعة قبل طلب 20 وحدة</h1>
+  <p class="lead">أدخل رقم القطعة كما هو على الملصق، اختر طراز التركيبة لديك، ثم تحقق من التوافق والكمية المتاحة. الأرقام هنا اصطناعية للاختبار.</p>
+
+  <section class="lookup" aria-labelledby="lookup-h">
+    <h2 id="lookup-h" style="font-size:17px">1. ابحث برقم القطعة</h2>
+    <div class="lookup-row">
+      <div class="field">
+        <label for="part">رقم القطعة (SKU)</label>
+        <input id="part" dir="ltr" inputmode="latin" autocomplete="off" placeholder="LX-4420" aria-describedby="part-hint">
+      </div>
+      <button class="btn" type="button" id="find">اعرض القطعة</button>
+    </div>
+    <p class="hint" id="part-hint">أمثلة للاختبار: <bdi dir="ltr">LX-4420</bdi> (لمبة خطية 20 واط) · <bdi dir="ltr">LX-4412</bdi> (مصباح طوارئ).</p>
+    <div class="examples" role="group" aria-label="أمثلة سريعة">
+      <button class="chip" type="button" data-fill="LX-4420">LX-4420</button>
+      <button class="chip" type="button" data-fill="LX-4412">LX-4412</button>
+    </div>
+    <p id="lookup-msg" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel" id="part-panel" hidden aria-labelledby="part-title">
+      <div class="part-head">
+        <div><h2 id="part-title" style="font-size:18px">—</h2><p class="hint" id="part-desc" style="margin:2px 0 0"></p></div>
+        <span class="part-code" id="part-code" dir="ltr"></span>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>المخزون بالمستودع</span><b id="f-stock">—</b></div>
+        <div class="fact"><span>سعر الوحدة</span><b id="f-price">—</b></div>
+        <div class="fact"><span>الحد الأدنى للطلب</span><b id="f-min">—</b></div>
+      </div>
+      <h3>2. جدول التوافق</h3>
+      <div class="table-scroll" role="region" aria-label="جدول توافق القطعة مع التركيبات" tabindex="0">
+        <table>
+          <caption>اختر التركيبة من القائمة أدناه — الجدول يوضح التوافق والملاحظات</caption>
+          <thead><tr><th scope="col">التركيبة</th><th scope="col">الحالة</th><th scope="col">ملاحظة</th></tr></thead>
+          <tbody id="compat-body"></tbody>
+        </table>
+      </div>
+      <p class="note-box" id="compat-note">التوافق يعتمد على الملصق والطراز معًا؛ لا تعتمد على شكل القطعة وحدها.</p>
+    </section>
+
+    <aside class="panel" aria-labelledby="order-h">
+      <h2 id="order-h" style="font-size:17px">3. طلب الصيانة</h2>
+      <div class="order">
+        <div class="field">
+          <label for="fixture">طراز التركيبة</label>
+          <select id="fixture" disabled>
+            <option value="">اختر القطعة أولًا</option>
+            <option value="F-IND-120">F-IND-120 — وحدة خطية 120 سم</option>
+            <option value="F-IND-150">F-IND-150 — وحدة خطية 150 سم</option>
+            <option value="F-OUT-60">F-OUT-60 — كشاف خارجي 60 سم</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qty">الكمية المطلوبة</label>
+          <div class="qty"><button type="button" id="minus" aria-label="أنقص الكمية">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="20" value="20" disabled><button type="button" id="plus" aria-label="زد الكمية">+</button></div>
+        </div>
+        <button class="btn" type="button" id="check" disabled>تحقق من التوافق</button>
+        <p class="msg warn" id="check-msg" role="status" aria-live="polite">ابدأ بإدخال رقم القطعة لعرض التوافق.</p>
+        <button class="btn sec" type="button" id="request" disabled>أضف 20 وحدة إلى طلب الصيانة</button>
+        <p class="status" id="request-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="note-box">
+        <ol class="steps">
+          <li><span class="n">1</span><span>رقم القطعة يُدخل كما هو، بأحرف لاتينية وأرقام.</span></li>
+          <li><span class="n">2</span><span>لا يُفعَّل زر الطلب قبل توافق التركيبة المختارة.</span></li>
+          <li><span class="n">3</span><span>الطلب هنا محلي ووهمي؛ لا يُرسل لأي نظام مخزون.</span></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap">الأنوار الصناعية — مثال أصلي لمهارة TAFi Design Skill v0.2.3 · بيانات مخزون اصطناعية لأغراض الاختبار.</div></footer>
+<script>
+(function(){
+  var parts={
+    'LX-4420':{name:'لمبة خطية LED 20 واط',desc:'طول 120 سم · 4000K بارد · 2200 لومن · قاعدة G13',stock:24,price:'86.50 ر.س',min:4,compat:{'F-IND-120':['ok','مطابقة مباشرة — نفس الطول والقاعدة'],'F-IND-150':['ok','تعمل مع محول الطول المرفق (عبوة منفصلة)'],'F-OUT-60':['no','غير متوافقة: القاعدة مختلفة والحرارة لا تلائم التركيب الخارجي']}},
+    'LX-4412':{name:'مصباح طوارئ LED 8 واط',desc:'بطارية 3 ساعات · 650 لومن · تركيب جداري',stock:12,price:'142.00 ر.س',min:2,compat:{'F-IND-120':['no','غير متوافقة: المصباح جداري وليس خطيًا'],'F-IND-150':['no','غير متوافقة: لا توجد قاعدة G13'],'F-OUT-60':['ok','متوافقة مع حامل الطوارئ الخارجي']}}
+  };
+  var partInput=document.getElementById('part'),findBtn=document.getElementById('find'),lookupMsg=document.getElementById('lookup-msg'),partPanel=document.getElementById('part-panel');
+  var fixture=document.getElementById('fixture'),qty=document.getElementById('qty'),minus=document.getElementById('minus'),plus=document.getElementById('plus'),check=document.getElementById('check'),checkMsg=document.getElementById('check-msg'),request=document.getElementById('request'),requestMsg=document.getElementById('request-msg'),compatBody=document.getElementById('compat-body');
+  var active=null,verified=false;
+  function norm(v){return (v||'').trim().toUpperCase();}
+  function setMsg(el,type,text){el.className='msg '+type;el.textContent=text;}
+  function loadPart(code){
+    var p=parts[code];
+    active=null;verified=false;request.disabled=true;requestMsg.textContent='';check.disabled=true;fixture.disabled=true;qty.disabled=true;partPanel.hidden=true;
+    if(!p){fixture.innerHTML='<option value="">اختر القطعة أولًا</option>';setMsg(checkMsg,'err','لم نعثر على الرقم '+code+'. تحقق من الملصق أو جرّب LX-4420.');checkMsg.className='msg err';lookupMsg.textContent='';return;}
+    active=code;
+    document.getElementById('part-title').textContent=p.name;
+    document.getElementById('part-desc').textContent=p.desc;
+    document.getElementById('part-code').textContent=code;
+    document.getElementById('f-stock').textContent=p.stock+' وحدة';
+    document.getElementById('f-price').textContent=p.price;
+    document.getElementById('f-min').textContent=p.min+' وحدات';
+    compatBody.innerHTML='';
+    Object.keys(p.compat).forEach(function(k){
+      var c=p.compat[k],tr=document.createElement('tr');
+      var td1=document.createElement('th');td1.scope='row';td1.textContent=k;
+      var td2=document.createElement('td');var sp=document.createElement('span');sp.className='tag '+c[0];sp.textContent=c[0]==='ok'?'✓ متوافقة':'✕ غير متوافقة';td2.appendChild(sp);
+      var td3=document.createElement('td');td3.textContent=c[1];
+      tr.append(td1,td2,td3);compatBody.appendChild(tr);
+    });
+    fixture.innerHTML='<option value="">اختر التركيبة</option>'+Object.keys(p.compat).map(function(k){return '<option value="'+k+'">'+k+'</option>';}).join('');
+    fixture.disabled=false;qty.disabled=false;qty.value=20;check.disabled=false;partPanel.hidden=false;
+    lookupMsg.textContent='عُرضت القطعة '+code+'. الخطوة التالية: اختر التركيبة ثم تحقق من التوافق.';
+    setMsg(checkMsg,'warn','اختر طراز التركيبة ثم اضغط «تحقق من التوافق».');
+    fixture.focus();
+  }
+  function verify(){
+    if(!active)return;
+    var f=fixture.value;
+    if(!f){setMsg(checkMsg,'warn','اختر طراز التركيبة أولًا.');verified=false;request.disabled=true;fixture.focus();return;}
+    var c=parts[active].compat[f],q=parseInt(qty.value,10)||0,p=parts[active];
+    if(c[0]!=='ok'){verified=false;request.disabled=true;setMsg(checkMsg,'err','✕ '+c[1]+'. لا يمكن طلب هذه القطعة لهذه التركيبة.');return;}
+    if(q<p.min){verified=false;request.disabled=true;setMsg(checkMsg,'err','الحد الأدنى لهذه القطعة '+p.min+' وحدات. زد الكمية.');qty.focus();return;}
+    if(q>p.stock){verified=false;request.disabled=true;setMsg(checkMsg,'err','المتاح '+p.stock+' وحدة فقط، والكمية المطلوبة '+q+'. أنقص الكمية.');qty.focus();return;}
+    verified=true;request.disabled=false;request.textContent='أضف '+q+' وحدة إلى طلب الصيانة';
+    setMsg(checkMsg,'ok','✓ متوافقة: '+f+' — '+c[1]+'. الكمية '+q+' متاحة (المخزون '+p.stock+').');
+  }
+  findBtn.addEventListener('click',function(){loadPart(norm(partInput.value));});
+  partInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();loadPart(norm(partInput.value));}});
+  document.querySelectorAll('[data-fill]').forEach(function(b){b.addEventListener('click',function(){partInput.value=b.dataset.fill;loadPart(b.dataset.fill);});});
+  fixture.addEventListener('change',function(){verified=false;request.disabled=true;requestMsg.textContent='';setMsg(checkMsg,'warn','اضغط «تحقق من التوافق» بعد اختيار التركيبة.');});
+  qty.addEventListener('input',function(){verified=false;request.disabled=true;requestMsg.textContent='';setMsg(checkMsg,'warn','اضغط «تحقق من التوافق» لتأكيد الكمية الجديدة.');});
+  minus.addEventListener('click',function(){var v=Math.max(1,(parseInt(qty.value,10)||1)-1);qty.value=v;qty.dispatchEvent(new Event('input'));});
+  plus.addEventListener('click',function(){var v=Math.min(partInput.dataset.max||999,(parseInt(qty.value,10)||0)+1);qty.value=v;qty.dispatchEvent(new Event('input'));});
+  check.addEventListener('click',verify);
+  request.addEventListener('click',function(){
+    if(!verified)return;
+    var q=qty.value,f=fixture.value;
+    request.disabled=true;
+    requestMsg.textContent='أُضيف '+q+' وحدة من '+active+' ('+f+') إلى طلب الصيانة الوهمي. لم يُرسل الطلب لأي نظام حقيقي.';
+  });
+  partInput.addEventListener('input',function(){lookupMsg.textContent='';});
+})();
+</script>
+</body>
+</html>

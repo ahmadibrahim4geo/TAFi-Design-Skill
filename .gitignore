@@ -1,0 +1,18 @@
+# Local user project and development archives (never commit)
+tests/Storm_Drainage_Calculation_dashboard/
+TAFi_VALIDATION_RESUME_*.zip
+*.local.zip
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node / build outputs
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example

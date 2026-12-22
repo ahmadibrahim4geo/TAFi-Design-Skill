@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القائمة — مقهى أفق</title>
+<style>
+:root{--ink:#1d2733;--ink2:#53606f;--line:#d9d5cc;--bg:#f7f4ee;--brand:#7a4a1e;--focus:#0b57d0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);line-height:1.75}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header{background:#231a12;color:#f5efe6}.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0}
+.brand{font-weight:800;font-size:19px;color:#fff;text-decoration:none}
+nav ul{display:flex;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:5px 12px;border-radius:8px;color:#f0e6d8;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:#fff;color:#231a12}
+main{padding:26px 0 40px}
+h1{font-size:clamp(26px,3.4vw,38px);margin:0 0 8px;line-height:1.35}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+caption{text-align:start;padding:10px 12px;font-weight:700;color:var(--ink2)}
+th,td{padding:10px 12px;border-top:1px solid #ece8df;text-align:start}
+thead th{background:#f1ede5;font-size:13px}
+.n{direction:ltr;unicode-bidi:isolate;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0;color:var(--ink2);font-size:13.5px}
+</style>
+</head>
+<body data-fixture="a01-empty-top-inner" data-version="0.2.2">
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">مقهى أفق</a>
+  <nav aria-label="التنقل الرئيسي"><ul>
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="menu.html" aria-current="page">القائمة</a></li>
+    <li><a href="visit.html">زورونا</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <h1>القائمة</h1>
+  <p>الأسعار بالريال السعودي وتشمل الضريبة. القائمة تجريبية ولا تُنفَّذ طلبات حقيقية.</p>
+  <table>
+    <caption>المشروبات الساخنة</caption>
+    <thead><tr><th scope="col">المشروب</th><th scope="col">الحجم</th><th scope="col">السعر</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">إسبريسو</th><td>مفرد</td><td class="n">12.00 ر.س</td></tr>
+      <tr><th scope="row">فلات وايت</th><td>وسط</td><td class="n">18.00 ر.س</td></tr>
+      <tr><th scope="row">قهوة مقطّرة</th><td>كوب 250 مل</td><td class="n">22.00 ر.س</td></tr>
+    </tbody>
+  </table>
+</main>
+<footer><div class="wrap">مقهى أفق — صفحة اختبار محلية. <a href="index.html" style="color:var(--brand)">الرئيسية</a></div></footer>
+</body>
+</html>
