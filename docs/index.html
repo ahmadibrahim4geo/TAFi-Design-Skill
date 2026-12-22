@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TAFi Design Skill v0.2.3 — Interactive Invocation Workbench &amp; Guide</title>
 <meta name="description" content="Task-First Interface Design (TAFi v0.2.3): interactive bilingual invocation workbench, layout rules, examples, and honest verification status.">
+<link rel="icon" type="image/svg+xml" href="assets/tafi-logo.svg">
 <style>
 :root {
   color-scheme: light;
@@ -53,7 +54,7 @@ pre code { background: transparent; color: inherit; padding: 0; font-size: inher
 header.topbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar-in { display: flex; align-items: center; gap: 8px 18px; min-height: 60px; flex-wrap: wrap; padding-block: 6px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 17px; white-space: nowrap; min-height: 44px; }
-.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: none; }
+.brand-logo { width: 32px; height: 32px; border-radius: 8px; display: block; flex: none; }
 .ver-badge { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid #a9d0cb; border-radius: 999px; padding: 2px 9px; direction: ltr; unicode-bidi: isolate; }
 nav.main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-inline-start: 6px; }
 nav.main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
@@ -194,7 +195,7 @@ footer.foot { border-top: 1px solid var(--line); background: var(--surface); pad
 <header class="topbar">
   <div class="container topbar-in">
     <a class="brand" href="#main">
-      <span class="brand-mark" aria-hidden="true">TF</span>
+      <img class="brand-logo" src="assets/tafi-logo.svg" alt="" width="32" height="32">
       <span>TAFi Design Skill</span>
       <span class="ver-badge">v0.2.3</span>
     </a>

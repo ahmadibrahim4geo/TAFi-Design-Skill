@@ -8,8 +8,8 @@
   "source": "local development repository (not published externally)",
   "entry_instructions": "SKILL.md",
   "landing_page": "docs/index.html",
-  "file_count": 117,
-  "total_bytes": 1615228,
+  "file_count": 118,
+  "total_bytes": 1616711,
   "runtime_dependencies": [],
   "runtime_requirements": {
     "instructions_and_examples": "None — Markdown/JSON/HTML/CSS/JS opens locally in any browser. The React example ships pre-bundled (examples/framework-app/app.bundle.js; React MIT notice in THIRD_PARTY_NOTICES.md) and needs no install or network.",
@@ -36,8 +36,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9822,
-      "sha256": "3b226f6f47fee77eb71689cf64666e6686365ac7199ca195a685c3e1ff0a70dd"
+      "bytes": 9929,
+      "sha256": "afb7b6ae27777418a7dcb71454dbc334d65a72bc07d199e2f9edfc1b2d70f398"
     },
     {
       "path": "SKILL.md",
@@ -45,9 +45,14 @@
       "sha256": "b928bb37baaca1a45e1fbd3332c71cf56cb39e36de22dc9ecfcd3f381d18aeac"
     },
     {
+      "path": "docs/assets/tafi-logo.svg",
+      "bytes": 1082,
+      "sha256": "c34d2a2843bffec973a2b5e5f9d39828617219e4b0ce58b12a8319893739fa72"
+    },
+    {
       "path": "docs/index.html",
-      "bytes": 67751,
-      "sha256": "a5c2826398bf5964f914b58d5761d1ec13a8d5093597ec4e85ba323dfd7bf274"
+      "bytes": 67719,
+      "sha256": "ac9f10fcb9c02147550c9c562ebaaae3203e90c58a982d9bb96be716388d9086"
     },
     {
       "path": "examples/alternatives/index.html",
@@ -471,8 +476,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 1443,
-      "sha256": "eb1c21cee83929e1b6bbbfc36a714718fbc3ca21072966f5a8f237f413db0880"
+      "bytes": 1769,
+      "sha256": "331ab970bceebb139e5145e22b52f8d546abcd8980337b166ab47c3f9fb9aaad"
     },
     {
       "path": "knowledge/cases.jsonl",
@@ -615,5 +620,5 @@
       "sha256": "659a49902c47c1ae885412e850836fe8e96f969549b11bc74553bcd149146439"
     }
   ],
-  "generated_at": "2026-12-22T21:03:15.219Z"
+  "generated_at": "2026-12-22T21:11:03.689Z"
 }

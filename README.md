@@ -1,4 +1,4 @@
-# TAFi Design Skill
+# <img src="docs/assets/tafi-logo.svg" alt="TAFi Design Skill logo" width="36" height="36" align="center" /> TAFi Design Skill
 
 **Task-First Interface Design (`Task-First Design` / تافي)** — a general-purpose, bilingual (English/Arabic RTL) interface design skill for AI coding agents.
 
