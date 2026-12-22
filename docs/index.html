@@ -67,40 +67,45 @@ nav.main-nav a:hover { background: var(--surface-2); }
 .btn.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn.quiet:hover { background: var(--surface-2); }
 
-main { padding-block: 18px 48px; display: grid; gap: 24px; }
+main { padding-block: 14px 44px; display: grid; gap: 20px; }
 
-/* Intro strip — single concise line, immediately yields to the workbench */
-.intro-strip { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.intro-strip h1 { margin: 0; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
-.intro-strip .subtitle { margin: 0; color: var(--muted); font-size: 15px; max-width: 78ch; }
-.status-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid #d9b673; background: var(--warn-bg); color: var(--warn); white-space: nowrap; }
+/* Intro strip — single concise line, status pill sits beside the title */
+.intro-strip { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 4px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.intro-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.intro-strip h1 { margin: 0; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+.intro-strip .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 14.5px; max-width: 82ch; }
+.status-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; padding: 3px 11px; border-radius: 999px; border: 1px solid #d9b673; background: var(--warn-bg); color: var(--warn); white-space: nowrap; }
 
-/* Primary Split-Pane Workbench — fills 100% viewport width immediately above the fold */
-.workbench { display: grid; grid-template-columns: minmax(360px, 460px) minmax(0, 1fr); gap: 16px; align-items: stretch; }
-.pane { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.pane-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+/* Primary Split-Pane Workbench — fills 100% viewport width without empty stretched voids */
+.workbench { display: grid; grid-template-columns: minmax(480px, 560px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 18px; min-width: 0; display: flex; flex-direction: column; gap: 11px; }
+.pane-head { display: flex; align-items: center; justify-content: flex-start; gap: 6px 12px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .pane-head h2 { margin: 0; font-size: 17.5px; line-height: 1.3; font-weight: 800; }
-.pane-head small { color: var(--muted); font-size: 12.5px; }
+.pane-head small { color: var(--muted); font-size: 13px; }
 
-.field-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
 .field label { font-size: 13px; font-weight: 700; color: var(--muted); }
 .field select, .field textarea, .field input[type="text"] {
-  width: 100%; min-width: 0; min-height: 44px; padding: 8px 11px;
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
   border: 1.5px solid var(--line-strong); border-radius: 9px;
-  background: #fff; color: var(--ink); font: inherit; font-size: 14.5px; line-height: 1.45;
+  background: #fff; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.45;
 }
-.field textarea { min-height: 104px; resize: vertical; }
+.field select.ltr-field { direction: ltr; text-align: left; }
+.field textarea { min-height: 92px; resize: vertical; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { min-height: 44px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: start; }
 .chip:hover { background: var(--surface-2); }
 .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-.preview-box { flex: 1; min-height: 220px; background: #142026; color: #f2f4f3; border-radius: 10px; padding: 16px; font-family: var(--mono); font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #1e313b; direction: ltr; text-align: left; }
+.preview-box { min-height: 150px; background: #142026; color: #f2f4f3; border-radius: 10px; padding: 13px 15px; font-family: var(--mono); font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #1e313b; direction: ltr; text-align: left; }
+.preview-box[dir="rtl"] { font-family: var(--font); font-size: 14px; line-height: 1.6; direction: rtl; text-align: right; }
 .preview-box .prompt-task { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); font-family: var(--font); font-size: 14.5px; }
-.preview-actions { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; justify-content: space-between; }
-.live-status { font-size: 13px; font-weight: 700; color: var(--ok); min-height: 20px; }
+.preview-actions { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; justify-content: flex-start; }
+.live-status { font-size: 13.5px; font-weight: 700; color: var(--ok); min-height: 20px; }
+.rules-section { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rules-heading { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
 .honest-note { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin: 0; max-width: none; }
 
 .matched-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
@@ -162,8 +167,10 @@ footer.foot { border-top: 1px solid var(--line); background: var(--surface); pad
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .foot-links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .workbench { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
   .field-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
@@ -208,10 +215,12 @@ footer.foot { border-top: 1px solid var(--line); background: var(--surface); pad
 <main id="main" class="container" tabindex="-1">
   <div class="intro-strip">
     <div>
-      <h1 data-i18n="h1">Task-First Interface Design — Invocation Workbench</h1>
+      <div class="intro-head">
+        <h1 data-i18n="h1">Task-First Interface Design — Invocation Workbench</h1>
+        <span class="status-pill" data-i18n="pill">Local candidate · Not independently certified</span>
+      </div>
       <p class="subtitle" data-i18n="subtitle">Build an exact prompt, pick the screen archetype and agent runtime, and inspect the spatial rules before touching code. No bloated hero; the tool starts here.</p>
     </div>
-    <span class="status-pill" data-i18n="pill">Local candidate · Not independently certified</span>
   </div>
 
   <!-- Primary Full-Viewport Split-Pane Workbench -->
@@ -237,18 +246,18 @@ footer.foot { border-top: 1px solid var(--line); background: var(--surface); pad
         <div class="field">
           <label for="opt-archetype" data-i18n="lbl_archetype">Screen archetype</label>
           <select id="opt-archetype">
-            <option value="workbench" data-en="Tool / Map / Editor (full viewport)" data-ar="أداة / خريطة / محرر (كامل الشاشة)">Tool / Map / Editor (full viewport)</option>
-            <option value="dashboard" data-en="Dashboard / Table (full width)" data-ar="لوحة عمل / جدول (عرض كامل)">Dashboard / Table (full width)</option>
-            <option value="gallery" data-en="Gallery / Explorer (canvas grid)" data-ar="معرض / استكشاف (شبكة مرنة)">Gallery / Explorer (canvas grid)</option>
-            <option value="portfolio" data-en="Portfolio / CV (evidence-first)" data-ar="ملف أعمال / سيرة (الدليل أولًا)">Portfolio / CV (evidence-first)</option>
-            <option value="reading" data-en="Docs / Article (60–75ch prose)" data-ar="توثيق / مقال (60–75ch للنص)">Docs / Article (60–75ch prose)</option>
-            <option value="booking" data-en="Booking / Checkout flow" data-ar="حجز / إتمام طلب">Booking / Checkout flow</option>
+            <option value="workbench" data-en="Tool / Map / Editor" data-ar="أداة / خريطة / محرر">Tool / Map / Editor</option>
+            <option value="dashboard" data-en="Dashboard / Table" data-ar="لوحة عمل / جدول">Dashboard / Table</option>
+            <option value="gallery" data-en="Gallery / Explorer" data-ar="معرض / استكشاف">Gallery / Explorer</option>
+            <option value="portfolio" data-en="Portfolio / CV" data-ar="ملف أعمال / سيرة">Portfolio / CV</option>
+            <option value="reading" data-en="Docs / Article" data-ar="توثيق / مقال">Docs / Article</option>
+            <option value="booking" data-en="Booking / Checkout" data-ar="حجز / إتمام طلب">Booking / Checkout</option>
           </select>
         </div>
 
         <div class="field">
           <label for="opt-runtime" data-i18n="lbl_runtime">Agent runtime</label>
-          <select id="opt-runtime">
+          <select id="opt-runtime" class="ltr-field">
             <option value="antigravity">Google Antigravity</option>
             <option value="codex">OpenAI Codex</option>
             <option value="claude">Claude Code</option>
@@ -298,8 +307,8 @@ footer.foot { border-top: 1px solid var(--line); background: var(--surface); pad
         <span id="copy-status" class="live-status" role="status" aria-live="polite"></span>
       </div>
 
-      <div>
-        <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px" data-i18n="matched_heading">Active TAFi rules applied to this request</div>
+      <div class="rules-section">
+        <div class="rules-heading" data-i18n="matched_heading">Active TAFi rules applied to this request</div>
         <div id="matched-rules" class="matched-rules"></div>
       </div>
 
@@ -439,7 +448,7 @@ node scripts/verify-repo.mjs</code></pre>
           <tr><th scope="row" data-i18n="st_compare">Isolated multi-arm comparisons</th><td><span class="badge warn">Pending</span></td><td><code>isolated-v2</code>: 0/120 official, 0/16 retrospective <code>A01–A08</code>, 0/9 stability (OpenCode free tier hit HTTP 429 cooldown; multi-runtime exporter added for Antigravity/Codex/Claude).</td></tr>
           <tr><th scope="row" data-i18n="st_human">Independent human &amp; visual review</th><td><span class="badge warn">Pending</span></td><td>28 automated previews prepared across 7 samples; no independent human rater has signed off yet.</td></tr>
           <tr><th scope="row" data-i18n="st_devices">Physical devices / WebKit / AT / HC</th><td><span class="badge warn">Blocked</span></td><td>Android/iOS hardware, Safari/WebKit, spoken screen readers (Narrator/NVDA/VoiceOver/TalkBack), and real Windows High Contrast remain untested.</td></tr>
-          <tr><th scope="row" data-i18n="st_pin">Runtime fingerprint</th><td><span class="badge ok">Pinned</span></td><td><code>49e79b1b8e1cbd97d3577c1d610ab9181cd69106ff9a70c9fceb757fef9f74fc</code> (112 pinned runtime files before docs update).</td></tr>
+          <tr><th scope="row" data-i18n="st_pin">Runtime fingerprint</th><td><span class="badge ok">Pinned</span></td><td><code>720fb7d90f46f61a0ebd5b39763c29c976220210bf2081b38ac428478fa5f668</code> (112 pinned runtime files).</td></tr>
         </tbody>
       </table>
     </div>
@@ -549,10 +558,10 @@ node scripts/verify-repo.mjs</code></pre>
       rules_lead: "افصل بين عرض القراءة للنص المتصل وعرض مساحة العمل التفاعلية، وتوقف عن تحويل كل مشروع إلى Landing Page تلقائيًا.",
       diag1_h: "أداة / خريطة / محرر — كامل الشاشة (100%)",
       diag1_p: "تخطيط Split-Pane يمتد على 1440×900 و1920×1080: لوحة تحكّم مريحة + معاينة أو خريطة تملأ المساحة المتبقية دون قصّ القوائم.",
-      diag2_h: "توثيق / نص طويل — عرض قراءة 60–75ch",
+      diag2_h: "توثيق / نص طويل — عرض قراءة \u206660–75ch\u2069",
       diag2_p: "قيّد فقرات القراءة المتصلة فقط لراحة العين، بينما تمتد الجداول والأكواد والمخططات بعرض أوسع عند الحاجة.",
       diag3_h: "ممنوع: نصف شاشة أو هوامش ميتة",
-      diag3_p: "لا تحصر أداة عمل في حاوية ضيقة (980–1160px) ولا تثبتها في جانب واحد مع ترك >25–30% فراغًا أبيض ومعاينة مقصوصة.",
+      diag3_p: "لا تحصر أداة عمل في حاوية ضيقة (\u2066980–1160px\u2069) ولا تثبتها في جانب واحد مع ترك أكثر من 25–30% فراغًا أبيض ومعاينة مقصوصة.",
       modes_h: "التحكم في النطاق — ستة أوضاع صريحة",
       modes_lead: "يصنّف تافي كل طلب أولًا حتى لا يعدّل النقد أي ملف ولا تتحول اللمسة الصغيرة إلى إعادة تصميم غير مطلوبة.",
       modes_cap: "الصلاحيات والمخرجات حسب الوضع (SKILL.md §1)",
@@ -597,10 +606,26 @@ node scripts/verify-repo.mjs</code></pre>
   };
 
   var PRESETS = {
-    map: { mode: "build", archetype: "workbench", dir: "en-ltr", task: "Build an interactive panorama/map web tool where controls sit in a clean side panel and the map + live preview fill the remaining viewport width without dead white margins or horizontal scrolling." },
-    ops: { mode: "redesign", archetype: "dashboard", dir: "ar-rtl", task: "رتّب لوحة عمليات الطلبات المتأخرة لتعرض الحالة والإجراء التالي مباشرة بعرض الشاشة الكامل على سطح المكتب مع أولوية واضحة على الهاتف." },
-    cv: { mode: "build", archetype: "portfolio", dir: "bilingual", task: "Design a bilingual GIS & engineering portfolio/CV that leads with filterable project evidence and interactive case links instead of a generic dark hero + KPI strip." },
-    critique: { mode: "critique", archetype: "workbench", dir: "ar-rtl", task: "راجع الواجهة الحالية وحدّد أسباب الفراغ الجانبي الميت أو قصّ القوائم أو تغليف الأداة بـ Landing Page نمطية — بدون تعديل أي ملف." }
+    map: {
+      mode: "build", archetype: "workbench",
+      en: { dir: "en-ltr", task: "Build an interactive panorama/map web tool where controls sit in a clean side panel and the map + live preview fill the remaining viewport width without dead white margins or horizontal scrolling." },
+      ar: { dir: "ar-rtl", task: "ابنِ أداة خريطة وبانوراما تفاعلية: لوحة تحكم جانبية نظيفة، والخريطة والمعاينة الحية تملآن باقي عرض الشاشة بدون فراغ أبيض ميت أو تمرير أفقي." }
+    },
+    ops: {
+      mode: "redesign", archetype: "dashboard",
+      en: { dir: "en-ltr", task: "Reorganize the delayed-orders operations dashboard to surface status and next action immediately across the full desktop width with clean mobile priority." },
+      ar: { dir: "ar-rtl", task: "رتّب لوحة عمليات الطلبات المتأخرة لتعرض الحالة والإجراء التالي مباشرة بعرض الشاشة الكامل على سطح المكتب مع أولوية واضحة على الهاتف." }
+    },
+    cv: {
+      mode: "build", archetype: "portfolio",
+      en: { dir: "bilingual", task: "Design a bilingual GIS & engineering portfolio/CV that leads with filterable project evidence and interactive case links instead of a generic dark hero + KPI strip." },
+      ar: { dir: "bilingual", task: "صمّم ملف أعمال وسيرة ذاتية ثنائية اللغة يبدأ بفهرس مشاريع قابل للتصفية وأدلة عمل حية بدل قالب Landing Page الداكن وعدّادات KPI النمطية." }
+    },
+    critique: {
+      mode: "critique", archetype: "workbench",
+      en: { dir: "en-ltr", task: "Critique the current interface and rank causes of dead side margins, clipped selects, or landing-page wrapping — zero file edits." },
+      ar: { dir: "ar-rtl", task: "راجع الواجهة الحالية وحدّد أسباب الفراغ الجانبي الميت أو قصّ القوائم أو تغليف الأداة بـ Landing Page نمطية — بدون تعديل أي ملف." }
+    }
   };
 
   var RUNTIME_PATHS = {
@@ -612,9 +637,9 @@ node scripts/verify-repo.mjs</code></pre>
 
   var RULES_DB = {
     workbench: [
-      { id: "axis3-column-span", en: "Full-Viewport Split-Pane (100%)", ar: "توزيع كامل الشاشة Split-Pane", noteEn: "Controls 320–380px + preview minmax(0,1fr); no narrow max-width wrapper.", noteAr: "لوحة تحكم 320–380px + معاينة تملأ الباقي بلا حاوية ضيقة." },
+      { id: "axis3-column-span", en: "Full-Viewport Split-Pane (100%)", ar: "توزيع كامل الشاشة Split-Pane", noteEn: "Controls 320–380px + preview minmax(0,1fr); no narrow max-width wrapper.", noteAr: "لوحة تحكم \u2066320–380px\u2069 + معاينة تملأ الباقي بلا حاوية ضيقة." },
       { id: "axis2-data-over-decoration", en: "Tool-First Entry (No Hero Bias)", ar: "الأداة أولًا (بلا Hero افتراضي)", noteEn: "Open directly on the working surface above the fold.", noteAr: "ابدأ بمساحة العمل فوق الطية مباشرة." },
-      { id: "axis1-whitespace-structure", en: "Zero Dead Side Margins", ar: "صفر فراغ جانبي ميت", noteEn: "Diagnose and eliminate >25–30% unused horizontal space on 1440/1920px.", noteAr: "أزل الفراغ الأفقي غير المبرّر (>25–30%) على الشاشات الواسعة." }
+      { id: "axis1-whitespace-structure", en: "Zero Dead Side Margins", ar: "صفر فراغ جانبي ميت", noteEn: "Diagnose and eliminate >25–30% unused horizontal space on 1440/1920px.", noteAr: "أزل الفراغ الأفقي غير المبرّر (أكثر من 25–30%) على الشاشات الواسعة." }
     ],
     dashboard: [
       { id: "axis2-data-over-decoration", en: "Actionable Rows First", ar: "الصفوف القابلة للتصرف أولًا", noteEn: "Status + next action before charts or decorative KPI cards.", noteAr: "الحالة والإجراء قبل الرسوم أو عدّادات الزينة." },
@@ -659,6 +684,8 @@ node scripts/verify-repo.mjs</code></pre>
   };
 
   var currentLang = new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en";
+  var activePreset = "map";
+  var taskIsPreset = true;
 
   function applyLang(lang) {
     currentLang = lang;
@@ -673,6 +700,11 @@ node scripts/verify-repo.mjs</code></pre>
       opt.textContent = opt.getAttribute(lang === "ar" ? "data-ar" : "data-en");
     });
     els.langBtn.textContent = dict.toggle_label;
+    if (taskIsPreset && PRESETS[activePreset]) {
+      var lp = PRESETS[activePreset][lang];
+      els.dir.value = lp.dir;
+      els.task.value = lp.task;
+    }
     try {
       var p = new URLSearchParams(location.search);
       if (lang === "ar") p.set("lang", "ar"); else p.delete("lang");
@@ -687,40 +719,72 @@ node scripts/verify-repo.mjs</code></pre>
     var arch = els.archetype.value;
     var rt = els.runtime.value;
     var dir = els.dir.value;
-    var taskText = els.task.value.trim() || PRESETS.map.task;
+    var useArabicPrompt = dir === "ar-rtl" || (dir === "bilingual" && currentLang === "ar");
+    var fallbackTask = PRESETS.map[useArabicPrompt ? "ar" : "en"].task;
+    var taskText = els.task.value.trim() || fallbackTask;
     var path = RUNTIME_PATHS[rt];
-    els.skillPath.innerHTML = "<code>" + path + "</code>";
+    els.skillPath.innerHTML = "";
+    var pathCode = document.createElement("code");
+    pathCode.textContent = path;
+    els.skillPath.appendChild(pathCode);
 
-    var modeRule = mode === "critique"
-      ? "Mode: critique (ZERO file edits; return 3–5 impact-ranked findings with fixes)."
-      : mode === "suggestion"
-        ? "Mode: suggestion (2–3 directions in a separate preview file; do not overwrite the original)."
-        : mode === "touch"
-          ? "Mode: touch (localized change only; no full redesign or reference sweep)."
-          : mode === "redesign"
-            ? "Mode: redesign (inventory protected assets before editing and verify parity afterwards)."
-            : "Mode: build (deliver working UI with empty/loading/error/success states + test evidence).";
+    var header;
+    if (useArabicPrompt) {
+      var modeRuleAr = mode === "critique"
+        ? "الوضع: نقد (صفر تعديل على الملفات؛ اكتب 3–5 ملاحظات مرتبة بالأثر مع إصلاحات مقترحة)."
+        : mode === "suggestion"
+          ? "الوضع: اقتراح (2–3 اتجاهات بصرية في ملف معاينة منفصل دون الكتابة فوق الأصل)."
+          : mode === "touch"
+            ? "الوضع: لمسة موضعية (تعديل الجزء المطلوب فقط دون إعادة تصميم)."
+            : mode === "redesign"
+              ? "الوضع: إعادة تصميم (جرد الأصول المحمية قبل التعديل والتحقق من سلامتها بعده)."
+              : "الوضع: بناء (واجهة عاملة بحالات فارغ/تحميل/خطأ/نجاح + دليل اختبار فعلي).";
+      var layoutRuleAr = arch === "reading"
+        ? "التخطيط: عرض قراءة (\u206660–75ch\u2069 للفقرات المتصلة فقط؛ اترك الجداول والأكواد أوسع)."
+        : "التخطيط: مساحة عمل بعرض الشاشة الكامل (100% / \u2066Split-Pane\u2069 / شبكة مرنة؛ بلا حاوية ضيقة في الوسط وبلا فراغ جانبي ميت يتجاوز 25–30%، وبلا قصّ للقوائم أو قالب \u2066Landing Page\u2069 افتراضي).";
+      header = [
+        "فعّل مهارة تافي \u2066TAFi Design Skill v0.2.3\u2069 من \u2066" + path + "SKILL.md\u2069",
+        "",
+        "- " + modeRuleAr,
+        "- نوع الشاشة: " + arch,
+        "- " + layoutRuleAr,
+        "- اللغة/الاتجاه: \u2066" + dir + "\u2069 (خصائص CSS منطقية وعزل \u2066bdi\u2069 للنصوص والأرقام المختلطة)",
+        "- دورة الجودة: ابنِ ← التقط لقطات شاشة فعلية (\u20661440×900\u2069، \u20661920×1080\u2069، \u20661366×700\u2069، \u2066390×844\u2069، \u2066320px\u2069) ← فعّل وضع النقد على اللقطات ← أصلح وأعد الالتقاط",
+        "- الصدق: وضّح ما اختُبر فعلًا وما لم يُختبر (لا تدّعِ مراجعة بشرية أو أجهزة لم تُختبر)",
+        "",
+        "المهمة:"
+      ].join("\n");
+    } else {
+      var modeRule = mode === "critique"
+        ? "Mode: critique (ZERO file edits; return 3–5 impact-ranked findings with fixes)."
+        : mode === "suggestion"
+          ? "Mode: suggestion (2–3 directions in a separate preview file; do not overwrite the original)."
+          : mode === "touch"
+            ? "Mode: touch (localized change only; no full redesign or reference sweep)."
+            : mode === "redesign"
+              ? "Mode: redesign (inventory protected assets before editing and verify parity afterwards)."
+              : "Mode: build (deliver working UI with empty/loading/error/success states + test evidence).";
+      var layoutRule = arch === "reading"
+        ? "Layout: reading measure (60–75ch for continuous prose only; let tables/code expand wider)."
+        : "Layout: full-viewport adaptive workspace (100% width / Split-Pane / auto-fit grid; avoid narrow centered containers and >25–30% dead side margins; no clipped <select> or header text; no default landing-page hero).";
+      header = [
+        "Invoke TAFi Design Skill v0.2.3 (tafi-design-skill) from " + path + "SKILL.md",
+        "",
+        "- " + modeRule,
+        "- Screen archetype: " + arch,
+        "- " + layoutRule,
+        "- Language / direction: " + dir + " (logical CSS properties, bdi isolation for mixed tokens)",
+        "- Critique loop: Build -> capture screenshots (1440×900, 1920×1080, 1366×700, 390×844, 320px) -> run critique mode on the screenshots -> fix & re-capture",
+        "- Report what was actually tested vs. not tested (no claimed human/device verification)",
+        "",
+        "Task:"
+      ].join("\n");
+    }
 
-    var layoutRule = arch === "reading"
-      ? "Layout: reading measure (60–75ch for continuous prose only; let tables/code expand wider)."
-      : "Layout: full-viewport adaptive workspace (100% width / Split-Pane / auto-fit grid; avoid narrow centered containers and >25–30% dead side margins; no clipped <select> or header text; no default landing-page hero).";
-
-    var header = [
-      "Invoke TAFi Design Skill v0.2.3 (tafi-design-skill) from " + path + "SKILL.md",
-      "",
-      "- " + modeRule,
-      "- Screen archetype: " + arch,
-      "- " + layoutRule,
-      "- Language / direction: " + dir + " (logical CSS properties, bdi isolation for mixed tokens)",
-      "- Verify viewports: 1440×900, 1920×1080 (wide tools), 1366×700, 390×844, and 320px reflow",
-      "- Report what was actually tested vs. not tested (no claimed human/device verification)",
-      "",
-      "Task:"
-    ].join("\n");
-
+    els.output.dir = useArabicPrompt ? "rtl" : "ltr";
     els.output.innerHTML = "";
     var headEl = document.createElement("div");
-    headEl.dir = "ltr";
+    headEl.dir = useArabicPrompt ? "rtl" : "ltr";
     headEl.textContent = header;
     var taskEl = document.createElement("div");
     taskEl.className = "prompt-task";
@@ -752,17 +816,21 @@ node scripts/verify-repo.mjs</code></pre>
   function selectPreset(key) {
     var p = PRESETS[key];
     if (!p) return;
+    activePreset = key;
+    taskIsPreset = true;
+    var lp = p[currentLang] || p.en;
     els.mode.value = p.mode;
     els.archetype.value = p.archetype;
-    els.dir.value = p.dir;
-    els.task.value = p.task;
+    els.dir.value = lp.dir;
+    els.task.value = lp.task;
     document.querySelectorAll("#presets .chip").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === key));
     });
     render();
   }
 
-  [els.mode, els.archetype, els.runtime, els.dir, els.task].forEach(function (el) {
+  els.task.addEventListener("input", function () { taskIsPreset = false; render(); });
+  [els.mode, els.archetype, els.runtime, els.dir].forEach(function (el) {
     el.addEventListener("input", render);
     el.addEventListener("change", render);
   });
@@ -821,7 +889,8 @@ node scripts/verify-repo.mjs</code></pre>
     });
   });
 
-  els.task.value = PRESETS.map.task;
+  els.task.value = PRESETS.map[currentLang].task;
+  els.dir.value = PRESETS.map[currentLang].dir;
   applyLang(currentLang);
 })();
 </script>

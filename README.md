@@ -102,7 +102,7 @@ node scripts/verify-repo.mjs
 
 ## Quality Status & Disclosed Limits
 
-In the separate development harness (`0.2.3`, runtime pin `49e79b1b8e1cbd97d3577c1d610ab9181cd69106ff9a70c9fceb757fef9f74fc`):
+In the separate development harness (`0.2.3`, runtime pin `720fb7d90f46f61a0ebd5b39763c29c976220210bf2081b38ac428478fa5f668`):
 
 - **Automated local suites (7/7 passing):** **388 passed, 0 failed, 10 blocked** (`structure: 22`, `knowledge: 29`, `routing: 9/1`, `ui: 59/1`, `a11y: 142/3`, `visual: 93/5`, `evaluation: 34`).
 - **Browser verification on Windows:** Chrome `159`, Edge `159` (native 200% zoom 7/7), and Firefox `159` (WebDriver BiDi Enter/Space journeys 8/8 each + native 200% page & text-only zoom 14/14).

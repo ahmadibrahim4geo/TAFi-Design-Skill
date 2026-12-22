@@ -9,7 +9,7 @@
   "entry_instructions": "SKILL.md",
   "landing_page": "docs/index.html",
   "file_count": 117,
-  "total_bytes": 1608687,
+  "total_bytes": 1615228,
   "runtime_dependencies": [],
   "runtime_requirements": {
     "instructions_and_examples": "None — Markdown/JSON/HTML/CSS/JS opens locally in any browser. The React example ships pre-bundled (examples/framework-app/app.bundle.js; React MIT notice in THIRD_PARTY_NOTICES.md) and needs no install or network.",
@@ -37,17 +37,17 @@
     {
       "path": "README.md",
       "bytes": 9822,
-      "sha256": "cf92387f4eb460c65b75a24be0a45b56bb27c296d019cefa2276864de71c4597"
+      "sha256": "3b226f6f47fee77eb71689cf64666e6686365ac7199ca195a685c3e1ff0a70dd"
     },
     {
       "path": "SKILL.md",
-      "bytes": 18977,
-      "sha256": "cebb48b6821c8576a89371ae01e89a951eeca6297a30079341590b702ba9f0a0"
+      "bytes": 20452,
+      "sha256": "b928bb37baaca1a45e1fbd3332c71cf56cb39e36de22dc9ecfcd3f381d18aeac"
     },
     {
       "path": "docs/index.html",
-      "bytes": 63128,
-      "sha256": "bdc49b51c539d216ca4276f1502d9d0d62fb21d396784b378d515dce966f3852"
+      "bytes": 67751,
+      "sha256": "a5c2826398bf5964f914b58d5761d1ec13a8d5093597ec4e85ba323dfd7bf274"
     },
     {
       "path": "examples/alternatives/index.html",
@@ -521,8 +521,8 @@
     },
     {
       "path": "references/devices-and-viewports.md",
-      "bytes": 8017,
-      "sha256": "b6ec3860d14c17b9d3660ac1e547fb656bbf54139a8eb4468cb3508a3f6082b1"
+      "bytes": 8460,
+      "sha256": "d11909d6339c421b9bb8a9fb6befe0d9d396fa12180b3ca7da16db5766ba293a"
     },
     {
       "path": "references/flows.md",
@@ -615,5 +615,5 @@
       "sha256": "659a49902c47c1ae885412e850836fe8e96f969549b11bc74553bcd149146439"
     }
   ],
-  "generated_at": "2026-12-22T20:48:39.398Z"
+  "generated_at": "2026-12-22T21:03:15.219Z"
 }
