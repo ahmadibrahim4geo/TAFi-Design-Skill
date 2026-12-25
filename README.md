@@ -4,7 +4,7 @@
 
 TAFi starts from **who is acting, what they need to do, what evidence informs the decision, what constraints apply, and what must not break** — rather than defaulting to generic landing-page templates or narrow centered containers. It covers web tools, workbenches, maps, dashboards, stores, multi-page sites, booking flows, documentation, and mobile/RTL layouts.
 
-- **Current version:** `0.2.3` (local candidate — *not yet independently certified*)
+- **Current version:** `0.2.4` (local candidate — *not yet independently certified*)
 - **Identifier:** `tafi-design-skill`
 - **Runtime dependencies:** None for instructions and static examples; **Node 18+** (zero npm dependencies) for the optional local knowledge retriever `scripts/retrieve.mjs`.
 - **Interactive overview & invocation workbench:** [docs/index.html](docs/index.html)
@@ -41,7 +41,7 @@ Copy the runtime files listed in `runtime-manifest.json` (`SKILL.md`, `reference
 | **Google Antigravity** | `.agents/skills/tafi-design-skill/` (or global skills folder) | Skill files compatible; desktop host detected locally (no headless CLI) |
 | **OpenAI Codex** | `.agents/skills/tafi-design-skill/` | Skill files compatible; fresh auto-invocation test pending |
 | **Claude Code** | `.claude/skills/tafi-design-skill/` | Skill files compatible; fresh auto-invocation test pending |
-| **OpenCode** | `.opencode/skills/tafi-design-skill/` | Prior short session loads observed; isolated `v0.2.3` cohort pending |
+| **OpenCode** | `.opencode/skills/tafi-design-skill/` | Prior short session loads observed; isolated `v0.2.4` cohort pending |
 | **Prompt Fallback (any model)** | Paste `SKILL.md` + 1–2 relevant cards from `knowledge/patterns.jsonl` | Supported via [references/integrations.md](references/integrations.md) |
 
 > If a host requires a slug identifier without spaces, keep the folder name `tafi-design-skill` and retain `TAFi Design Skill` as the brand title.
@@ -78,17 +78,25 @@ node scripts/verify-repo.mjs
 |---|---|
 | `SKILL.md` | Concise entry instructions (131 lines), scope table, conditional loading index, and delivery contract |
 | `references/` | 18 conditional guides (task analysis, flows, IA, content/trust, visual design, art direction, alternatives, components, motion, design system, visual assets, Arabic/RTL, platforms, devices/viewports, research method, glossary, integrations, acceptance examples) |
-| `knowledge/` | 48 visual pattern cards (`6 × 8` axes), 16 before/after learning cases (`C01–C16`), and 31 documented sources with honest fetch/limit metadata |
+| `knowledge/` | 48 visual pattern cards (`6 × 8` axes), 16 before/after learning cases (`C01–C16`), and 32 documented sources with honest fetch/limit metadata |
 | `schemas/` | JSON Schemas for journeys, patterns, cases, sources, and evaluations |
 | `scripts/retrieve.mjs` | Zero-dependency Arabic/English knowledge retriever and case validator |
 | `scripts/verify-repo.mjs` | Deterministic CI verification script for frontmatter, manifest hashes, schemas, links, and retrieval probes |
 | `examples/` | Original offline HTML/CSS/JS examples, the 48-card Visual Atlas, 16 before/after pairs, acceptance fixtures (`A01`, `A04`, `A05`, `A06`), and a pre-bundled React 18 example |
-| `docs/index.html` | Interactive bilingual invocation workbench & project overview (self-contained, dogfoods TAFi `0.2.3`) |
+| `docs/index.html` | Interactive bilingual invocation workbench & project overview (self-contained, dogfoods TAFi `0.2.4`) |
 | `index.html` | Root portal redirecting GitHub Pages `/` cleanly to `docs/index.html` |
-| `runtime-manifest.json` | SHA-256 inventory of the 115 runtime bundle files |
-| `CHANGELOG.md` | Release history and `0.2.3` updates |
+| `runtime-manifest.json` | SHA-256 inventory of the 118 runtime bundle files |
+| `CHANGELOG.md` | Release history and `0.2.4` updates |
 
 ---
+
+## What Changed in `0.2.4`
+
+- **Anti-AI-Clutter & Visual Hygiene:** Adapted verifiable anti-slop discipline inspired by Google's `gemini-frontend-design` (Apache-2.0, documented as source `S32`) while preserving TAFi's Task-First scope control and Arabic/RTL guards: no pre-heading `.eyebrow`/`.kicker` labels, no decorative non-interactive badges/chips (capsule or bordered box), no fake `01`/`02` prefixes or `LIVE`/`SCROLL` cues, no nested card-in-card cages, and max one primary CTA per content section (using segmented toggles, tabs, radios, switches, or `<select>` for choices).
+- **3-Size Body Typography Discipline (with Arabic/RTL Guard):** At most 2 font families (`tabular-nums` instead of a 3rd monospace font unless building a code/terminal tool), at most 3 body font sizes below the hero (4th compact step only for dense dashboards/tables; hero `h1` and navbar brand wordmark exempt), zero `< 13px` text above the fold, consistent paragraph/list sizing, and an explicit guard restricting tight display tracking (`-0.02em..-0.05em`) and `0.9–1.0` line-height strictly to Latin scripts so Arabic ligatures and diacritics never break.
+- **Non-Split Hero Directions & Palette Restraint:** When a page genuinely earns a hero, abandon the `50/50` split + bottom KPI strip template (`<= 25` words, borderless `y = 0` header bleed with clean scroll separation, 4 spatial directions, and sustained craft below the fold) and look beyond automatic beige+terracotta or dark+neon-purple palettes.
+- **Copy, Motion, Generated Imagery & Below-the-Fold Critique:** Benefit-led headings without `<br><em>` splits or generated em-dash/AI filler (preserving user copy verbatim); explicit CSS transition properties (`140–240ms` ease-out, zero `transition: all`, zero `ease-in`, zero idle bobbing, hero headlines never stuck at `opacity: 0`); aspect-ratio-matched generated imagery with clean negative space; and desktop **scrolled below-the-fold** screenshot checks in `SKILL.md` §7.
+- **Knowledge & Atlas Sync:** Added `S32` to `knowledge/sources.jsonl`, enriched `axis2-data-over-decoration`, `axis4-type-scale`, `axis4-numerals-context`, and `axis8-state-change-motion` (still 48 cards), synced `examples/visual-atlas/data.js`, and added anti-clutter/typography retrieval cues in `scripts/retrieve.mjs`.
 
 ## What Changed in `0.2.3`
 
@@ -102,7 +110,7 @@ node scripts/verify-repo.mjs
 
 ## Quality Status & Disclosed Limits
 
-In the separate development harness (`0.2.3`, runtime pin `720fb7d90f46f61a0ebd5b39763c29c976220210bf2081b38ac428478fa5f668`):
+In the separate development harness (`0.2.4`, runtime pin `86b918d133a5de4896400060309e4fad66e135354e672b5c5016fcb0847939c6`):
 
 - **Automated local suites (7/7 passing):** **388 passed, 0 failed, 10 blocked** (`structure: 22`, `knowledge: 29`, `routing: 9/1`, `ui: 59/1`, `a11y: 142/3`, `visual: 93/5`, `evaluation: 34`).
 - **Browser verification on Windows:** Chrome `159`, Edge `159` (native 200% zoom 7/7), and Firefox `159` (WebDriver BiDi Enter/Space journeys 8/8 each + native 200% page & text-only zoom 14/14).

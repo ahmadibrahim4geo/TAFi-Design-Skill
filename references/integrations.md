@@ -19,7 +19,7 @@
 | تنفيذ الأوامر | `node scripts/retrieve.mjs`، `npm test`، أدوات الفحص | اختر البطاقات يدويًا من `references/visual-design.md`، واختبر يدويًا |
 | توليد الصور | أصول مساندة عند الحاجة | استخدم أصول المشروع أو رسومًا برمجية/SVG أو بدائل نصية؛ لا مختلق صور مضللة |
 | الاختبارات | Playwright/axe أو أدوات المشروع | قائمة تحقق يدوية من `devices-and-viewports.md` مع تصريح بحدود التحقق |
-| مهارات مساندة | `frontend-design`, `UI/UX Pro Max`, `Impeccable` | المنهج مكتفٍ ذاتيًا؛ تجاهلها دون توقف |
+| مهارات مساندة | `frontend-design`, `gemini-frontend-design`, `UI/UX Pro Max`, `Impeccable` | المنهج مكتفٍ ذاتيًا؛ تجاهلها دون توقف |
 
 ## 3. الوكلاء (حالة التحقق)
 
@@ -45,6 +45,7 @@
 | المهارة | الدور | عند الغياب |
 |---|---|---|
 | frontend-design | اتجاه جريء ورفض الشكل المكرر | استخدم `references/art-direction.md` و`alternatives.md` |
+| gemini-frontend-design | انضباط طباعي 3 مقاسات ومنع زينة الـAI (رخصة Apache-2.0 من Google Gemini) | مدمجة مكيّفةً مع حماية العربي/RTL ومنهج المهمة في `visual-design.md` و`art-direction.md` و`design-system.md` و`motion.md` |
 | UI/UX Pro Max | مصدر بيانات ألوان/خطوط/إرشادات | استخدم `references/visual-design.md` والبطاقات |
 | Impeccable | `shape`/`audit`/`critique`/`polish` | استخدم `components.md` و`motion.md` وقائمة الاختبار في `SKILL.md` |
 

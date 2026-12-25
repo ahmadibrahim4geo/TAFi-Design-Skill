@@ -69,6 +69,8 @@ const CUES = [
   { re: /(كود|نسخ|برمجه|api|developer|code|copy)/, tags: ['code', 'bilingual', 'pairing', 'documentation', 'tabs'], prop: { content: ['documentation'] }, why: 'يشير إلى كود/أمر داخل واجهة' },
   { re: /(كامل الشاشه|عرض الشاشه|مساحات فاضيه|فراغ جانبي|محشور|في النص|في المنتصف|نصف الشاشه|split.?pane|full.?width|full.?viewport|dead.?space|half.?screen|narrow container)/i, tags: ['full-width', 'split-pane', 'dead-space', 'grid', 'span', 'مساحات فاضية', 'كامل الشاشة', 'عرض الشاشة'], prop: { content: ['workbench', 'map tool', 'gallery'] }, why: 'يشير إلى استغلال كامل مساحة الشاشة ومنع الفراغ الجانبي الميت' },
   { re: /(landing.?page|صفحه هبوط|هبوط نمطيه|بورتفوليو|سيره ذاتيه|portfolio|cv|github|بانوراما|منشئ اوامر|موجه اوامر|workbench|prompt builder|tool.?first)/i, tags: ['tool-first', 'no-landing', 'workbench', 'portfolio', 'cv', 'أداة'], prop: { content: ['workbench', 'prompt builder', 'map tool', 'portfolio'] }, why: 'يشير إلى أداة أو ملف أعمال لا يناسبه قالب Landing Page النمطي' },
+  { re: /(eyebrow|kicker|ai.?slop|card.?in.?card|button wall|شارات زخرفيه|كبسولات زخرفيه|بطاقات متداخله|جدار ازرار|ترقيم وهمي|زينة نمطيه)/i, tags: ['anti-clutter', 'no-badges', 'no-eyebrow', 'data-over-decoration', 'زينة', 'شارات'], prop: {}, why: 'يشير إلى إزالة الزينة النمطية والشارات والبطاقات المتداخلة' },
+  { re: /(3.?size|three.?size|font.?famil|tabular.?nums|مقاسات الخط|سلم الخطوط|عائلات خطيه|انضباط الخط|حجم الخط فوق الطيه)/i, tags: ['type-scale', 'typography', 'numerals', 'tabular-nums', 'سلم طباعي'], prop: {}, why: 'يشير إلى انضباط سلم الخطوط والأحجام والأرقام الجدولية' },
 ];
 
 function loadJsonl(rel) {
